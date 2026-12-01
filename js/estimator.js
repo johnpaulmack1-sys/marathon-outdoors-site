@@ -26,7 +26,6 @@
     ['seating', 'Seating wall', 'Low wall around a patio'],
     ['steps', 'Steps & stairs', 'Stone or paver steps'],
     ['firepit', 'Fire pit', 'Built-in fire feature'],
-    ['kitchen', 'Outdoor kitchen', 'Island, grill or bar'],
     ['lighting', 'Landscape lighting', 'Paths, walls, steps, accents'],
     ['drainage', 'Drainage fix', 'Standing water or erosion'],
     ['turf', 'Turf or gravel area', 'Artificial turf or gravel'],
@@ -42,7 +41,7 @@
       patioSize: 'medium', patioL: 16, patioW: 20,
       walkLen: 30, walkWidth: 4,
       wallLen: 30, wallHeight: 'mid',
-      seatLen: 16, steps: 4, kitchen: 'medium',
+      seatLen: 16, steps: 4,
       fixtures: 10, drainLen: 60, crawl: false,
       turfKind: 'turf', turfSqFt: 300,
     },
@@ -92,7 +91,6 @@
     if (state.types.has('seating')) items.push([`Seating wall · ${d.seatLen} ft`, times(P.seatingWallPerLinearFt, d.seatLen)]);
     if (state.types.has('steps')) items.push([`Steps · ${d.steps}`, times(P.stepEach, d.steps)]);
     if (state.types.has('firepit')) items.push(['Fire pit', P.firePit]);
-    if (state.types.has('kitchen')) items.push([`Outdoor kitchen · ${d.kitchen}`, P.kitchen[d.kitchen]]);
     if (state.types.has('drainage')) {
       let r = times(P.drainagePerLinearFt, d.drainLen);
       if (d.crawl) r = [r[0] + P.crawlspaceDrainage[0], r[1] + P.crawlspaceDrainage[1]];
@@ -169,7 +167,6 @@
           d.wallHeight === 'tall' ? 'Walls over 3–4 ft may need an engineer. Tom will confirm on site.' : '');
         if (S.types.has('seating')) h += field('Seating wall length', `<div class="q-row">${num('seatLen', d.seatLen, 'ft')}</div>`);
         if (S.types.has('steps')) h += field('Number of steps', `<div class="q-row">${num('steps', d.steps, 'steps', 1, 60)}</div>`);
-        if (S.types.has('kitchen')) h += field('Outdoor kitchen', chips('d.kitchen', [['small', 'Small · grill island'], ['medium', 'Medium · island + counter'], ['large', 'Large · full kitchen']], d.kitchen));
         if (S.types.has('lighting')) h += field('Lights', `<div class="q-row">${num('fixtures', d.fixtures, 'fixtures', 1, 200)}</div>`, 'A typical front yard uses 8–15 lights.');
         if (S.types.has('drainage')) h += field('Drainage', `<div class="q-row">${num('drainLen', d.drainLen, 'ft of drain')}</div>`);
         if (S.types.has('turf')) h += field('Turf or gravel', chips('d.turfKind', [['turf', 'Artificial turf'], ['gravel', 'Gravel']], d.turfKind) + `<div class="q-row">${num('turfSqFt', d.turfSqFt, 'sq ft')}</div>`);

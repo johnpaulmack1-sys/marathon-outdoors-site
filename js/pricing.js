@@ -36,11 +36,6 @@ window.MO_PRICING = {
   // ---- Per-item prices ----
   stepEach: [400, 800],
   firePit: [2500, 5000],
-  kitchen: {
-    small:  [8000, 14000],
-    medium: [14000, 25000],
-    large:  [25000, 45000],
-  },
   lightingPerFixture: [250, 400],
   lightingTransformer: [800, 1200],    // added once if any lighting is chosen
   drainagePerLinearFt: [30, 55],
