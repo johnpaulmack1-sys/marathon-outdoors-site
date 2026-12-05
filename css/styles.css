@@ -45,7 +45,8 @@
   --panel: #000;          /* matches the logo's black background exactly */
   --light: #f2f2f0;
   --white: #fff;
-  --grey: #8a8a87;
+  --grey: #8a8a87;          /* only on dark backgrounds */
+  --grey-dark: #6b6b68;     /* gray text on white/light backgrounds (5.3:1 contrast) */
   --grey-light: #bdbdb9;
   --line: rgba(255, 255, 255, 0.14);
   --accent: #8ab8fe;     /* the blue from the logo's square */
@@ -495,7 +496,8 @@ p { margin: 0; }
 .placeholder-text { color: #9a9a96; border: 1px dashed #c4c4c0; padding: 16px; flex: 1; }
 .review footer { margin-top: auto; display: grid; gap: 4px; }
 .review footer strong { font: 700 16px/1.2 var(--label); letter-spacing: 0.08em; text-transform: uppercase; }
-.review footer span { color: var(--grey); font-size: 14px; }
+.review footer span { color: var(--grey-dark); font-size: 14px; }
+.review-grid:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 4px; }
 .reviews-foot { margin-top: 44px; }
 
 /* ---------- 5. projects ---------- */

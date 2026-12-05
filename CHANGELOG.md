@@ -3,6 +3,13 @@
 All notable changes to the Marathon Outdoors website. Newest first.
 Entries before 2026-12-03 were rebuilt from the git history.
 
+## 2026-12-05 — First GitHub test run (Chrome, Firefox, Safari)
+- 672 tests: 293 passed, 3 failed. Firefox passed everything.
+- Fixed: gray review labels too faint (3.46:1 → 5.3:1 contrast, new `--grey-dark`); swipeable review row on
+  phones now keyboard-reachable (labeled, focusable region).
+- Test fixes: Safari phone test no longer uses a mouse wheel; axe scan reveals all sections before checking.
+- Cache-buster bumped to `v=10`.
+
 ## 2026-12-03 — Automated tests, bug fixes, runbook (Maintenance Plan part 2 + step 5)
 - Added Playwright tests for testing layers 1–6 (`tests/`): hand-worked price table, 5,000-project fuzz test,
   25 simulated customers, device sizes, quality scans, form/abuse tests. GitHub Actions runs them on every push in

@@ -9,9 +9,10 @@
 |---|---|
 | Automated tests written | 6 test files covering layers 1–6 of the Maintenance and Testing Plan, plus a task card for layer 7 |
 | Local run (12/3, Chrome engine, 4 screen sizes) | **First run: 153 passed, 22 failed.** After fixes: **174 passed, 0 failed** |
-| Bugs found | **10** (plus 1 mistake in a test) |
-| Bugs fixed | **10 of 10** |
-| Still to run | Firefox and Safari, axe accessibility scan, Lighthouse, outside photo links (run automatically on GitHub); real people |
+| Bugs found | **12** (plus 3 mistakes in tests) |
+| Bugs fixed | **12 of 12** |
+| First GitHub run (12/5, Chrome + Firefox + Safari, 8 browser/size combinations) | **672 tests: 293 passed, 3 failed** → 1 real accessibility problem + 2 test mistakes, all fixed |
+| Still to run | Real people (layer 7) |
 
 The test count includes tests that are skipped on purpose (for example, the pure math tests run on one screen size,
 not four) and 7 placeholder tests for spec items that aren't built yet (address, timeline, photo upload, Stripe
@@ -46,7 +47,11 @@ Safari (WebKit), plus Lighthouse and an HTML validator.
 | 8 | Phone check only counted digits ("call me 9195550199 x2 asap" accepted) | Layer 6 | Only digits, spaces and ( ) - . + allowed; 10–11 digits |
 | 9 | Slideshow dots were marked as a tab list without tabs (screen readers announce a broken control) | Layer 5 | Marked as a button group; current photo announced |
 | 10 | "Remove old patio" assumed 200 sq ft unless a patio was chosen, so *adding* a small patio lowered the price (not reachable yet; no removal question) | Layer 2 | Removal area is never smaller than 200 sq ft |
+| 11 | Gray review labels ("Backyard transformation · Google review") too faint: 3.46:1 contrast, minimum is 4.5:1 | Layer 5, axe on GitHub | Darker gray `--grey-dark` (5.3:1) for text on light backgrounds |
+| 12 | The swipeable review row on phones couldn't be reached or scrolled with a keyboard | Layer 5, axe on GitHub | Row is now a labeled, focusable region; arrow keys scroll it |
 | — | My test flagged the word "passwords" inside a note in `site.json` as a secret | Layer 5 | Test fixed to ignore notes (not a site bug) |
+| — | Safari phone/tablet test scrolled with a mouse wheel, which mobile Safari doesn't have | Layer 4, GitHub | Test scrolls the page directly (not a site bug) |
+| — | The laptop axe scan ran before the reviews faded in, so it missed bug 11 | Layer 5 | Scan now reveals every section first |
 
 Before vs. after: of the 11 sample projects recorded before any changes, 10 give exactly the same estimate; the
 only change is the 500 sq ft gravel area, from "$5,000 – $5,000" to "$5,000 – $6,000" (bug 1).
@@ -59,7 +64,8 @@ note (E-8), Tom's real prices (E-4). Each already has a placeholder test that wi
 
 ## Still to do before 12/14
 
-- [ ] Push to GitHub and record the first Firefox/Safari, axe and Lighthouse results here.
+- [x] Pushed to GitHub; first Firefox/Safari/axe results recorded above (12/5).
+- [ ] Copy the Lighthouse scores here from the Actions run's `lighthouse-report` artifact.
 - [ ] Real-people tests (layer 7) with 3–5 people, then Tom on his phone. Fill in the results table.
 - [ ] Once Tom gives his pricing method: add 3+ of his real past jobs to `tests/1-estimator.spec.js`.
 - [ ] Connect Formspree/Stripe in test mode and confirm a real email and test payment arrive (see MAINTENANCE.md).

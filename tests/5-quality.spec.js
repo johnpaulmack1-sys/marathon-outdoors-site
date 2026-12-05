@@ -93,6 +93,9 @@ test.describe('axe accessibility scan', () => {
     test.skip(!AxeBuilder, '@axe-core/playwright not installed here; runs on GitHub');
     test.skip(!['chrome-laptop', 'chrome-android'].includes(info.project.name));
     await openSite(page);
+    // Show every section first (they fade in on scroll), so the scan checks the whole page.
+    await page.evaluate(() => document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible')));
+    await page.waitForTimeout(1000);
     const r = await new AxeBuilder({ page }).analyze();
     const bad = r.violations.filter((v) => ['serious', 'critical'].includes(v.impact)).map((v) => `${v.id}: ${v.help} (${v.nodes.length})`);
     expect(bad).toEqual([]);

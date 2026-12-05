@@ -117,7 +117,7 @@ python3 -m http.server 8000     # then visit http://localhost:8000
 
 Commit and push to `main`; GitHub Pages republishes automatically (once Pages is enabled on `main` / root).
 **Bump the cache-buster** `?v=N` on `css/styles.css` and `js/content.js` in `index.html` whenever CSS or JS changes
-(currently `v=9`). content.js passes the same version to the scripts and data files it loads.
+(currently `v=10`). content.js passes the same version to the scripts and data files it loads.
 
 ## Testing
 
@@ -149,6 +149,7 @@ When you fix a bug, add a test that would have caught it, and log it in `docs/TE
 - Animations: add class `reveal` (and `style="--d:N"` for stagger). Everything must respect `prefers-reduced-motion`.
 - Estimator HTML is built with template strings; **always pass user text through `esc()`**.
 - Mobile-first check: no sideways scrolling at 375px.
+- Gray text on light backgrounds uses `--grey-dark` (passes 4.5:1); `--grey` is for dark backgrounds only.
 
 ## Never do
 
@@ -176,7 +177,7 @@ most are scheduled for Phase 7 "Must-haves" (12/8–12/12). Remove each item her
 5. **Single page only.** The spec's separate Estimator, Booking, Our Method, Reviews and Projects pages are sections or a pop-up here.
 6. Placeholder phone/email in `data/site.json` (one place now). Hero photos and the "5.0 on Google" hero line are still in index.html.
 7. Comment says the estimator opens from `#quote-form`, but the code checks `#get-quote`.
-8. GitHub Actions results (Firefox, Safari, axe, Lighthouse) not seen yet. Check the Actions tab after the first push.
+8. Lighthouse and HTML-validator scores are report-only; read them in the Actions run's `lighthouse-report` artifact.
 9. "Remove old patio" has a price but no question asks it (`S.removal` is always "no").
 10. A second, older repo `johnpaulmack1-sys/Marathon-Outdoors` exists (last pushed 11/23). This repo is the live one.
 

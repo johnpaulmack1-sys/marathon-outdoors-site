@@ -51,7 +51,7 @@ test('every menu link can be reached and scrolls to its section', async ({ page 
 test('phones get the sticky Call / Quote bar with a working phone link', async ({ page }) => {
   await openSite(page);
   test.skip(page.viewportSize().width > 900, 'phone/tablet only');
-  await page.mouse.wheel(0, 2000);
+  await page.evaluate(() => window.scrollTo(0, 2000));   // (mobile Safari has no mouse wheel)
   await expect(page.locator('.mobile-bar')).toHaveClass(/is-shown/);
   await expect(page.locator('.mb-call')).toHaveAttribute('href', /^tel:\d{10}$/);
 });
