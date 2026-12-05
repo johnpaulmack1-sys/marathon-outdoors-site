@@ -1,0 +1,21 @@
+{
+  "_note": "Business details and connections. PLACEHOLDERS for the class demo. Only change phone/email to Tom's real ones with his OK. Never put passwords or secret keys here.",
+
+  "phone": "(555) 000-0000",
+  "email": "hello@example.com",
+  "townsServed": "Cary · Apex · Durham · Chapel Hill · Wake County, NC",
+
+  "consultFee": 150,
+  "_stripe_note": "Paste Tom's Stripe Payment Link here (test mode for the demo).",
+  "stripePaymentLink": "",
+  "_form_note": "Paste a Formspree endpoint here (e.g. https://formspree.io/f/abcdwxyz) so requests email Tom.",
+  "formEndpoint": "",
+
+  "_zips_note": "ZIP codes that count as in the service area: Cary, Apex, Morrisville, Holly Springs, Durham, Chapel Hill, Raleigh (Wake County).",
+  "serviceZips": [
+    "27511", "27513", "27518", "27519", "27523", "27502", "27539", "27540", "27560",
+    "27701", "27703", "27705", "27707", "27713", "27514", "27516", "27517",
+    "27601", "27603", "27604", "27605", "27606", "27607", "27608", "27609", "27610",
+    "27612", "27613", "27614", "27615", "27616", "27617", "27526", "27529", "27587", "27597"
+  ]
+}

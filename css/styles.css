@@ -1001,3 +1001,12 @@ textarea.q-input { resize: vertical; }
   .js .intro, .js .reveal { opacity: 1; transform: none; animation: none; transition: none; }
   .rain { display: none; }
 }
+
+/* ---------- content loaded from /data (js/content.js) ---------- */
+.footer-contact a { color: inherit; text-decoration: none; }
+.footer-contact a:hover { text-decoration: underline; }
+.data-error { grid-column: 1 / -1; opacity: .7; }
+
+/* estimator: small question under a size box, and the hidden anti-spam field */
+.q-sublabel { margin-top: 14px; }
+.q-hp { display: none !important; }

@@ -1,0 +1,15 @@
+{
+  "name": "marathon-outdoors-site",
+  "private": true,
+  "description": "Marathon Outdoors website: the site itself needs no install. These packages are only for the automated tests.",
+  "scripts": {
+    "test": "playwright test",
+    "test:quick": "playwright test tests/1-estimator.spec.js tests/2-fuzz.spec.js tests/5-quality.spec.js --project=chrome-laptop",
+    "report": "playwright show-report",
+    "serve": "python3 -m http.server 8000"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.0",
+    "@playwright/test": "^1.49.0"
+  }
+}

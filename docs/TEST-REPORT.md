@@ -1,0 +1,79 @@
+# Marathon Outdoors website: test report
+
+**Prepared by:** John Paul Mack · **Course:** Design Thinking with Claude and Claude Code (Mr. Govert)
+**Status:** DRAFT, first full run 2026-12-03. Final version due 2026-12-14.
+
+## Summary
+
+| | |
+|---|---|
+| Automated tests written | 6 test files covering layers 1–6 of the Maintenance and Testing Plan, plus a task card for layer 7 |
+| Local run (12/3, Chrome engine, 4 screen sizes) | **First run: 153 passed, 22 failed.** After fixes: **174 passed, 0 failed** |
+| Bugs found | **10** (plus 1 mistake in a test) |
+| Bugs fixed | **10 of 10** |
+| Still to run | Firefox and Safari, axe accessibility scan, Lighthouse, outside photo links (run automatically on GitHub); real people |
+
+The test count includes tests that are skipped on purpose (for example, the pure math tests run on one screen size,
+not four) and 7 placeholder tests for spec items that aren't built yet (address, timeline, photo upload, Stripe
+confirmation, budget note, Tom's real past jobs, gallery links). Those turn into real tests as each feature is built.
+
+## What was tested
+
+| Layer | File | What it checks | Result 12/3 |
+|---|---|---|---|
+| 1. Estimator unit tests | `tests/1-estimator.spec.js` | 10 projects worked out by hand; zero, negative, blank, text and huge sizes; missing project type; bad ZIP; "go smaller" suggestion | Passed after fixes |
+| 2. Randomized (fuzz) tests | `tests/2-fuzz.spec.js` | 5,000 random projects. Rules that must always hold: no NaN, never $0, always a real range, never below the minimum, rounded to $500, bigger/harder/more work never costs less | Passed after fixes |
+| 3. Simulated customers | `tests/3-personas.spec.js`, `personas.json` | 25 customer personas driven through the real site on 4 screen sizes: estimate shown matches the math, budget paths (yes / close / no), contact, pay, confirmation, exactly one request to Tom with the right details | 25 / 25 on all 4 sizes after fixes |
+| 4. Devices and browsers | `tests/4-devices.spec.js` | No sideways scrolling; estimator fits the screen; every menu link works (hamburger on phones); phone call bar; "reduce motion" stops the slideshow. Screenshots saved for review | Passed (Chrome engine: laptop, tablet, Android, iPhone size) |
+| 5. Quality scans | `tests/5-quality.spec.js` + GitHub | Title, description, language; heading order; alt text; duplicate ids; broken on-page links; console errors; ARIA roles; labeled inputs; data files valid and sensible; axe scan; outside links | Passed (axe + outside links run on GitHub) |
+| 6. Form and abuse | `tests/6-form.spec.js` | Required fields; bad phone/email; one request only (Enter spam, Back + Continue); form service down; honeypot; code injection; 20,000-character note | Passed after fixes |
+| 7. Real people | `docs/USER-TEST-CARD.md` | 3–5 classmates/parents, then Tom on his phone, with the patio task card | **Not done yet** |
+
+All tests also run automatically on GitHub on every change (`.github/workflows/tests.yml`), in Chrome, Firefox and
+Safari (WebKit), plus Lighthouse and an HTML validator.
+
+## What failed, and what was fixed
+
+| # | Bug | Found by | Fix |
+|---|---|---|---|
+| 1 | Estimates near the $5,000 minimum could collapse to one number ("$5,000 – $5,000"), and a bigger or steeper project could show a *lower* top price ($5,000–6,000 → $5,000–5,500) | Layers 1 & 2 (30+ random cases) | Low end is never below the minimum; high end is never below minimum × 1.2 |
+| 2 | Pressing Enter while the request was sending sent it again each time: **6 duplicate emails** to Tom in the test | Layer 6 | Ignore Continue/Enter while sending |
+| 3 | Going Back from the payment screen and pressing Continue sent a duplicate request | Layer 6 | Don't resend an identical request |
+| 4 | No spam protection ("honeypot" field) | Layer 6 | Hidden `_gotcha` field; if a bot fills it, nothing is sent |
+| 5 | No maximum sizes: a 99,999 × 99,999 ft patio was accepted (spec E-6) | Layer 1 | Each box has a maximum (e.g. 150 ft patio sides, 60 steps, 200 lights) with a "call Tom for bigger projects" message |
+| 6 | "Go a size smaller" could suggest a *bigger*, more expensive patio (custom 10×10 → "medium" 320 sq ft) | Layer 1 | Always suggest the next preset that is actually smaller, or none |
+| 7 | Crawlspace drainage had a price but no question ever asked about it | Layer 3 (persona "wet crawlspace") | Added "Wet crawlspace too?" Yes/No |
+| 8 | Phone check only counted digits ("call me 9195550199 x2 asap" accepted) | Layer 6 | Only digits, spaces and ( ) - . + allowed; 10–11 digits |
+| 9 | Slideshow dots were marked as a tab list without tabs (screen readers announce a broken control) | Layer 5 | Marked as a button group; current photo announced |
+| 10 | "Remove old patio" assumed 200 sq ft unless a patio was chosen, so *adding* a small patio lowered the price (not reachable yet; no removal question) | Layer 2 | Removal area is never smaller than 200 sq ft |
+| — | My test flagged the word "passwords" inside a note in `site.json` as a secret | Layer 5 | Test fixed to ignore notes (not a site bug) |
+
+Before vs. after: of the 11 sample projects recorded before any changes, 10 give exactly the same estimate; the
+only change is the 500 sq ft gravel area, from "$5,000 – $5,000" to "$5,000 – $6,000" (bug 1).
+
+## Known gaps (not built yet, from the spec)
+
+Request address and timeline (spec §6), photo upload (C-4), Formspree and Stripe connected (C-3, C-9) with a
+confirmation page (C-5), gallery page/lightbox so "View All Projects" and "Learn More" go somewhere (P-2), budget
+note (E-8), Tom's real prices (E-4). Each already has a placeholder test that will be switched on when it's built.
+
+## Still to do before 12/14
+
+- [ ] Push to GitHub and record the first Firefox/Safari, axe and Lighthouse results here.
+- [ ] Real-people tests (layer 7) with 3–5 people, then Tom on his phone. Fill in the results table.
+- [ ] Once Tom gives his pricing method: add 3+ of his real past jobs to `tests/1-estimator.spec.js`.
+- [ ] Connect Formspree/Stripe in test mode and confirm a real email and test payment arrive (see MAINTENANCE.md).
+
+## Real people (layer 7)
+
+| Tester | Device | Time | Finished without help? | Biggest problem |
+|---|---|---|---|---|
+| | | | | |
+
+## How to rerun
+
+```
+npm install && npx playwright install
+npx playwright test
+npx playwright show-report
+```

@@ -1,0 +1,59 @@
+# Changelog
+
+All notable changes to the Marathon Outdoors website. Newest first.
+Entries before 2026-12-03 were rebuilt from the git history.
+
+## 2026-12-03 — Automated tests, bug fixes, runbook (Maintenance Plan part 2 + step 5)
+- Added Playwright tests for testing layers 1–6 (`tests/`): hand-worked price table, 5,000-project fuzz test,
+  25 simulated customers, device sizes, quality scans, form/abuse tests. GitHub Actions runs them on every push in
+  Chrome, Firefox and Safari, plus Lighthouse and an HTML validator.
+- First run: 153 passed / 22 failed → 10 bugs. All fixed; second run 174 passed / 0 failed. Details in `docs/TEST-REPORT.md`.
+- Fixed: minimum-job math (one-number ranges; bigger jobs showing lower prices); duplicate emails from Enter
+  and from Back + Continue; no spam honeypot; no maximum sizes; "go smaller" suggesting bigger; crawlspace price
+  never asked; loose phone check; slideshow-dot accessibility; removal area shrinking.
+- New "Wet crawlspace too?" question under Drainage. Size boxes now have maximums with a "call Tom" message.
+- Added `docs/MAINTENANCE.md` (handoff runbook), `docs/TEST-REPORT.md`, `docs/USER-TEST-CARD.md`.
+- Added `.gitignore`; stopped tracking `.DS_Store`. Cache-buster bumped to `v=9`.
+
+## 2026-12-03 — Content moved out of the code (Maintenance Plan steps 2–3)
+- New `data/` folder: `rates.json` (prices), `site.json` (phone, email, towns, fee, Stripe/Formspree, service ZIPs),
+  `reviews.json` (rating + 6 reviews), `projects.json` (4 tiles). Values copied exactly; estimator results checked identical on 11 test cases.
+- New `js/content.js` loads the data files, fills the page, then starts the estimator and animations.
+  If a price file has a typo, the page still works and quote buttons call Tom.
+- Removed `js/pricing.js`. Reviews, project tiles and the 3 hard-coded phone numbers removed from `index.html` / `estimator.js`.
+- Material descriptions moved from `estimator.js` into `rates.json`. Added `window.MO_estimate()` for automated tests.
+- Footer phone number is now a tap-to-call link.
+- Added the `/wrap-up` Claude Code command (`.claude/commands/wrap-up.md`).
+- Found: estimates can collapse to one number at the minimum job (e.g. $5,000 – $5,000). Logged in CLAUDE.md, not fixed yet.
+- Cache-buster bumped to `v=8`.
+
+## 2026-12-03 — Documentation rebuilt
+- Added `CLAUDE.md` (instructions and file map for Claude Code), rewrote `README.md` for a person, added this `CHANGELOG.md`.
+- Recorded known issues and gaps against the Solution Specification in `CLAUDE.md`.
+
+## 2026-12-01 — Removed outdoor kitchen (`ec25550`)
+- Dropped "Outdoor kitchen" as a project type from the estimator, its size question, and its prices in `pricing.js`.
+- Cache-buster bumped to `v=7`.
+
+## 2026-11-27 — Estimator questionnaire revised (`b9bcf5c`)
+- Reworked estimator steps and wording; adjusted pricing settings and estimator styles.
+
+## 2026-11-26 — Quote estimator added (`18992de`)
+- New step-by-step estimator pop-up (`js/estimator.js`) opened by any `data-quote` button.
+- All prices moved into `js/pricing.js` (sample numbers, `demoPricing: true`).
+- Budget-fit question with three paths: book, see ways to lower the price, or send info to Tom with no fee.
+- $150 consultation step (demo button until a Stripe Payment Link is added); Formspree hook ready but empty.
+- Estimator styles and full-screen mobile layout added to `css/styles.css`; README section added.
+
+## 2026-11-23 — Real content and polish (`adcae27`, `1eedbed`, `3afad86`, `a06868d`)
+- Real project photos and Tom's family/Olympic Trials photos (loaded from his Squarespace site).
+- Real Google reviews with reviewer photos; 5.0 rating, 21 reviews.
+- Logo blue accent `#8ab8fe`; hero title changed to "Enhanced Outdoor Living".
+- Night lit-stairs photo as the first hero slide.
+- `main.js`: added procedurally drawn stone textures for the open-graded cross-section diagram.
+
+## 2026-11-23 — First version (`c53f577`, `b0a856b`)
+- Repository created.
+- One-page site: hero slideshow, Services, Open-Graded Method diagram, Reviews, Projects, Meet the Owner, call to action, footer.
+- Black-and-white layout modeled on Mulder Outdoors; HiJO / Antonio / Satoshi fonts.
+- Scroll reveal animations, header scroll effect, reduced-motion support.

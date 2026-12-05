@@ -2,10 +2,12 @@
    Marathon Outdoors: QUOTE ESTIMATOR
    A step-by-step pop-up (<dialog>) that:
      1. asks a few quick questions about the project,
-     2. shows a ballpark price range (prices live in js/pricing.js),
+     2. shows a ballpark price range (prices live in data/rates.json),
      3. asks if that range works for the visitor's budget,
      4. collects contact info and the $150 consultation.
    Any element with [data-quote] opens it.
+   Loaded by js/content.js after window.MO_PRICING is built from
+   data/rates.json + data/site.json.
    ========================================================= */
 {
   const P = window.MO_PRICING;
@@ -50,7 +52,8 @@
     zip: '', timeline: '',
     fit: null, budget: '', sendAnyway: false,
     c: { name: '', phone: '', email: '', address: '', notes: '' },
-    est: null, sent: false,
+    hp: '',                       // honeypot: real people never see or fill this
+    est: null, sent: false, sentKey: '',
   });
   let S = fresh();
   let step = 'intro';
@@ -101,7 +104,7 @@
       items.push([`${d.turfKind === 'turf' ? 'Artificial turf' : 'Gravel area'} · ${d.turfSqFt} sq ft`, times(rate, d.turfSqFt)]);
     }
     if (state.removal === 'yes') {
-      const a = patioArea || 200;
+      const a = Math.max(patioArea, 200);   // assume at least 200 sq ft of old patio/concrete
       items.push([`Remove old patio/concrete · ~${a} sq ft`, times(P.removalPerSqFt, a)]);
     }
     // site adjustments apply to construction, not to lighting
@@ -117,12 +120,17 @@
       lo += r[0]; hi += r[1];
     }
     if (mult > 1) items.push([`Slope / access adjustment (+${Math.round((mult - 1) * 100)}%)`, siteExtra]);
-    let raisedToMin = false;
-    if (hi < P.minimumJob) { lo = P.minimumJob; hi = P.minimumJob * 1.2; raisedToMin = true; }
-    else if (lo < P.minimumJob) lo = P.minimumJob;
+    // Minimum job: the low end is never below the minimum, and the high end is never below minimum × 1.2,
+    // so small jobs still show a range and a bigger/harder job never shows a lower top number.
+    const raisedToMin = lo < P.minimumJob;
+    lo = Math.max(lo, P.minimumJob);
+    hi = Math.max(hi, P.minimumJob * 1.2);
     const R = P.roundTo;
     return { items, low: Math.floor(lo / R) * R, high: Math.ceil(hi / R) * R, raisedToMin };
   }
+
+  // For automated tests: run the price math on any answers without clicking through the pop-up.
+  window.MO_estimate = (answers) => estimate({ ...fresh(), ...answers, d: { ...fresh().d, ...(answers.d || {}) }, types: new Set(answers.types) });
 
   // ---------- small template helpers ----------
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -133,7 +141,9 @@
   const chips = (group, list, cur) =>
     `<div class="q-chips" role="group">${list.map(([v, l]) =>
       `<button type="button" class="q-chip${cur === v ? ' is-on' : ''}" data-pick="${group}" data-value="${v}" aria-pressed="${cur === v}">${l}</button>`).join('')}</div>`;
-  const num = (key, val, unit, min = 1, max = 5000) =>
+  // Largest size the online estimator accepts for each box (bigger jobs: call Tom).
+  const MAX = { patioL: 150, patioW: 150, walkLen: 1000, wallLen: 1000, seatLen: 300, steps: 60, fixtures: 200, drainLen: 2000, turfSqFt: 20000 };
+  const num = (key, val, unit, min = 1, max = MAX[key] || 5000) =>
     `<label class="q-num"><input type="number" inputmode="numeric" min="${min}" max="${max}" value="${val}" data-num="${key}"><span>${unit}</span></label>`;
   const field = (label, html, hint = '') =>
     `<div class="q-field"><div class="q-label">${label}</div>${html}${hint ? `<p class="q-hint">${hint}</p>` : ''}</div>`;
@@ -166,19 +176,26 @@
         if (S.types.has('retaining')) h += field('Retaining wall', `<div class="q-row">${num('wallLen', d.wallLen, 'ft long')}</div>` + chips('d.wallHeight', [['low', 'Under 2 ft tall'], ['mid', '2–3 ft tall'], ['tall', 'Over 3 ft']], d.wallHeight),
           d.wallHeight === 'tall' ? 'Walls over 3–4 ft may need an engineer. Tom will confirm on site.' : '');
         if (S.types.has('seating')) h += field('Seating wall length', `<div class="q-row">${num('seatLen', d.seatLen, 'ft')}</div>`);
-        if (S.types.has('steps')) h += field('Number of steps', `<div class="q-row">${num('steps', d.steps, 'steps', 1, 60)}</div>`);
-        if (S.types.has('lighting')) h += field('Lights', `<div class="q-row">${num('fixtures', d.fixtures, 'fixtures', 1, 200)}</div>`, 'A typical front yard uses 8–15 lights.');
-        if (S.types.has('drainage')) h += field('Drainage', `<div class="q-row">${num('drainLen', d.drainLen, 'ft of drain')}</div>`);
+        if (S.types.has('steps')) h += field('Number of steps', `<div class="q-row">${num('steps', d.steps, 'steps')}</div>`);
+        if (S.types.has('lighting')) h += field('Lights', `<div class="q-row">${num('fixtures', d.fixtures, 'fixtures')}</div>`, 'A typical front yard uses 8–15 lights.');
+        if (S.types.has('drainage')) h += field('Drainage', `<div class="q-row">${num('drainLen', d.drainLen, 'ft of drain')}</div>` +
+          `<div class="q-label q-sublabel">Wet crawlspace too?</div>` + chips('d.crawl', [[false, 'No'], [true, 'Yes, crawlspace too']], d.crawl));
         if (S.types.has('turf')) h += field('Turf or gravel', chips('d.turfKind', [['turf', 'Artificial turf'], ['gravel', 'Gravel']], d.turfKind) + `<div class="q-row">${num('turfSqFt', d.turfSqFt, 'sq ft')}</div>`);
         if (S.types.has('firepit')) h += field('Fire pit', '<p class="q-note">Included. Tom will help you pick the style.</p>');
         return h;
       },
-      valid: () => [...dlg.querySelectorAll('[data-num]')].every((i) => +i.value > 0) || 'Please fill in each size with a number above 0.',
+      valid: () => {
+        for (const i of dlg.querySelectorAll('[data-num]')) {
+          if (!(+i.value > 0)) return 'Please fill in each size with a number above 0.';
+          if (+i.value > +i.max) return `That's larger than we can estimate online (up to ${(+i.max).toLocaleString('en-US')} ${i.nextElementSibling.textContent}). For bigger projects, call Tom at ${P.phone}.`;
+        }
+        return true;
+      },
     },
     material: {
       render: () => head('Which material?', 'This is the biggest factor in price.') +
         `<div class="q-grid two">${Object.entries(P.materials).map(([v, m]) =>
-          opt('material', v, m.label, { gravel: '$ · relaxed, drains well', standard: '$ · durable, many colors', brick: '$$ · classic, timeless', premium: '$$ · modern, clean look', natural: '$$$ · one-of-a-kind', unsure: 'Tom will help you choose' }[v], S.material === v)).join('')}</div>`,
+          opt('material', v, m.label, m.desc || '', S.material === v)).join('')}</div>`,
       valid: () => true,
     },
     site: {
@@ -219,8 +236,9 @@
           const e = estimate({ ...S, material: 'standard' });
           ideas.push(['material:standard', 'Switch to concrete pavers', `Same layout, durable concrete pavers: ${money(e.low)} – ${money(e.high)}`]);
         }
-        if (S.types.has('patio') && S.d.patioSize !== 'small') {
-          const smaller = { large: 'medium', medium: 'small', custom: 'medium' }[S.d.patioSize];
+        const area = S.d.patioSize === 'custom' ? S.d.patioL * S.d.patioW : PATIO_SIZES[S.d.patioSize];
+        const smaller = Object.keys(PATIO_SIZES).reverse().find((k) => PATIO_SIZES[k] < area);   // biggest preset that is still smaller
+        if (S.types.has('patio') && smaller) {
           const e = estimate({ ...S, d: { ...S.d, patioSize: smaller } });
           ideas.push([`patio:${smaller}`, 'Go a size smaller', `A ${smaller} patio: ${money(e.low)} – ${money(e.high)}`]);
         }
@@ -252,13 +270,15 @@
           ${input('name', 'Full name', 'text', 'name')}
           ${input('phone', 'Phone', 'tel', 'tel')}
           ${input('email', 'Email', 'email', 'email')}
+          <div class="q-hp" aria-hidden="true"><label>Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" data-text="hp"></label></div>
           <label class="q-field full"><span class="q-label">Anything else? (optional)</span>
             <textarea class="q-input" rows="3" data-text="c.notes" placeholder="Slope, drainage, existing patio, HOA…">${esc(S.c.notes)}</textarea></label>
         </div>`,
       valid: () => {
         const c = S.c;
         if (c.name.trim().length < 2) return 'Please enter your name.';
-        if (c.phone.replace(/\D/g, '').length < 10) return 'Please enter a 10-digit phone number.';
+        const digits = c.phone.replace(/\D/g, '');
+        if (!/^[\d\s().+-]+$/.test(c.phone.trim()) || digits.length < 10 || digits.length > 11) return 'Please enter a 10-digit phone number.';
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.email)) return 'Please enter a valid email.';
         return true;
       },
@@ -281,7 +301,7 @@
         S.sendAnyway ? 'Tom has your project details and will reach out if he can help.' : 'Tom has your project details and will reach out to schedule your on-site consultation.') +
         `<div class="q-summary"><div><span>Your estimate</span><strong>${money(S.est.low)} – ${money(S.est.high)}</strong></div>
           <div><span>Project</span><strong>${[...S.types].map((t) => TYPES.find(([v]) => v === t)[1]).join(', ')}</strong></div></div>
-         <p class="q-sub">Questions? Call <a href="tel:5550000000">(555) 000-0000</a>.</p>`,
+         <p class="q-sub">Questions? Call <a href="tel:${P.phone.replace(/\D/g, '')}">${esc(P.phone)}</a>.</p>`,
       valid: () => true,
     },
   };
@@ -329,6 +349,7 @@
   }
   function go(to, dir = 1) { step = to; render(dir); }
   function next() {
+    if (nextBtn.disabled) return;   // already sending: ignore extra clicks and Enter presses
     const ok = STEPS[step].valid();
     if (ok !== true) { body.querySelector('.q-error').textContent = ok; return; }
     if (step === 'done') { close(); return; }
@@ -344,7 +365,7 @@
 
   // ---------- submit ----------
   async function submit() {
-    nextBtn.disabled = true; nextBtn.textContent = 'Sending…';
+    const advance = () => { const f = flow(); go(f[f.indexOf('contact') + 1], 1); };
     const payload = {
       _subject: `Quote request: ${S.c.name} (${money(S.est.low)}–${money(S.est.high)})`,
       name: S.c.name, phone: S.c.phone, email: S.c.email, address: S.c.address, zip: S.zip, notes: S.c.notes,
@@ -353,6 +374,12 @@
       timeline: S.timeline, estimate: `${money(S.est.low)} – ${money(S.est.high)}`,
       budgetFit: S.fit, budget: S.budget || 'not given', path: S.sendAnyway ? 'over budget, sent info' : 'booking',
     };
+    // Already sent exactly this request (visitor went Back and Continue again): don't email Tom twice.
+    const key = JSON.stringify(payload);
+    if (S.sent && S.sentKey === key) return advance();
+    // A bot filled the hidden honeypot field: act like it worked, but send nothing.
+    if (S.hp) { console.info('[Estimator] spam blocked by honeypot'); return advance(); }
+    nextBtn.disabled = true; nextBtn.textContent = 'Sending…';
     try {
       if (P.formEndpoint) {
         const r = await fetch(P.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) });
@@ -361,10 +388,9 @@
         console.info('[Estimator demo] Request that would be emailed to Tom:', payload);
         await new Promise((r) => setTimeout(r, 500));
       }
-      S.sent = true;
+      S.sent = true; S.sentKey = key;
       nextBtn.disabled = false;
-      const f = flow();
-      go(f[f.indexOf('contact') + 1], 1);
+      advance();
     } catch {
       nextBtn.disabled = false; nextBtn.textContent = 'Try again';
       body.querySelector('.q-error').textContent = 'Something went wrong sending your request. Please try again or call us.';

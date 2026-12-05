@@ -1,0 +1,194 @@
+# CLAUDE.md — Marathon Outdoors website
+
+> **Rule #1: At the end of every task, update CLAUDE.md, CHANGELOG.md, and any affected docs (README.md) before committing.**
+> If you changed a file, a price, a section, or a flow, the docs must say so in the same commit.
+
+## What this is
+
+A one-page marketing website for **Marathon Outdoors LLC**, a hardscaping and outdoor-lighting company owned by
+**Tom Nobles** (Cary / Apex, NC). Built by **John Paul Mack** as a class project
+(*Design Thinking with Claude and Claude Code*, Fall 2026, Mr. Govert).
+
+Goals: reposition Tom as a hardscaping + lighting specialist, explain his **open-graded base** method,
+show real projects and Google reviews, and pre-screen consultation requests with a price estimator
+and a $150 consultation fee.
+
+Status: **class demo.** Contact info is placeholder, prices are samples, payment and form email are not yet connected.
+
+Key dates: prototype review with Tom **12/7/2026** · final site **12/14/2026** · Tom's feedback **12/15/2026**.
+The full requirements live in the project's Solution Specification (`solution-spec.md`, not in this repo).
+
+## Stack
+
+- Plain **HTML + CSS + vanilla JavaScript**. No framework, no build step, no package manager, no database.
+- Hosting target: **GitHub Pages** from the `main` branch of `johnpaulmack1-sys/marathon-outdoors-site`
+  (not yet verified as enabled — check repo Settings → Pages).
+- Planned services (not connected yet): **Formspree** (emails requests), **Stripe Payment Link** in test mode ($150 fee).
+
+## File map
+
+```
+index.html          The page layout: header/nav, 7 sections, footer, mobile action bar, and the
+                    empty <dialog id="quote-dialog">. Reviews and project tiles are empty containers
+                    filled from /data; contact details use data-site="..." hooks.
+css/styles.css      All styling (~1000 lines). Sections in order: fonts → :root variables →
+                    site sections → "QUOTE ESTIMATOR" (line ~662) → responsive @media (≤900px, ≤420px)
+                    → prefers-reduced-motion.
+data/rates.json     DATA. Every estimator price range, minimum job, rounding, material labels/descriptions,
+                    slope/access multipliers.
+data/site.json      DATA. Phone, email, towns served, consult fee, Stripe link, Formspree endpoint, service ZIPs.
+data/reviews.json   DATA. Google rating, review count, Google link, review cards (name, project, text, photos).
+data/projects.json  DATA. Project tiles (title, caption, photo URL). First 4 fill the staggered layout.
+js/content.js       Loads the 4 JSON files, fills reviews/projects/contact into the page, builds
+                    window.MO_PRICING = {...rates, ...site}, then loads estimator.js and main.js.
+js/estimator.js     The quote estimator pop-up: steps, price math (estimate()), validation, submit.
+                    Exposes window.MO_estimate(answers) so tests can check the math without clicking.
+js/main.js          Header scroll state, mobile menu, hero slideshow + parallax, scroll reveals,
+                    method-diagram animation trigger, procedurally drawn SVG stone textures.
+assets/fonts/       HiJO Black (titles), Antonio Bold (labels/nav/buttons), Satoshi (body). Fontshare license.
+assets/img/         logo.png (transparent), logo.webp (original). No project photos stored locally.
+.claude/commands/wrap-up.md   The /wrap-up end-of-session command.
+tests/              Playwright tests, layers 1–6 of the Maintenance & Testing Plan (see "Testing" below).
+playwright.config.js  Test browsers/sizes. package.json  Test packages only (the site needs no install).
+.github/workflows/tests.yml  Runs all tests on GitHub on every push (Chrome, Firefox, Safari) + Lighthouse + HTML validator.
+lighthouserc.json, .htmlvalidate.json   Settings for those two scans.
+docs/MAINTENANCE.md   Handoff runbook.  docs/TEST-REPORT.md  Test results (due 12/14).
+docs/USER-TEST-CARD.md  Task card + observer sheet for real-person tests.
+README.md           Human-facing guide.  CHANGELOG.md  Dated history.  CLAUDE.md  This file.
+```
+
+Load order: `index.html` loads **only** `content.js`. It fetches `/data`, renders content, then appends
+`estimator.js` → `main.js` (main.js must run after rendering so new `.reveal` elements animate).
+If `rates.json` or `site.json` fails to load (e.g. a JSON typo), the estimator stays off and every
+`[data-quote]` button becomes a `tel:` link so no lead is lost; the console names the file, line and column.
+The data files need a web server — opening `index.html` from disk (`file://`) can't fetch them.
+
+## Page sections (index.html, top to bottom)
+
+| # | id | Content |
+|---|----|---------|
+| 1 | (hero) | 3-photo slideshow, black panel, logo, "Enhanced Outdoor Living", Request a Quote / See Our Work, 5.0 on Google |
+| 2 | `#services` | Two cards: Hardscapes, Outdoor Lighting |
+| 3 | `#method` | "The Open-Graded Method": animated cross-sections (traditional vs. Marathon) + 3 benefits |
+| 4 | `#reviews` | 5.0 badge, "21 reviews on Google", 6 real Google reviews (copied Nov 2026) |
+| 5 | `#projects` | 4 staggered project tiles |
+| 6 | `#owner` | Meet the Owner: Tom's bio, family photo, Olympic Trials bib |
+| 7 | `#quote` | Closing call to action ($150 fee, credited if hired) |
+
+Nav: Projects · Services · Reviews · Meet the Owner · Request a Quote. Footer repeats nav + placeholder contact.
+On phones (≤900px) a hamburger menu and a sticky "Call Tom / Request a Quote" bar appear.
+
+## The quote estimator (js/estimator.js)
+
+- Opened by **any element with `data-quote`** (click handler on `document`). Also opens if the URL hash is `#get-quote`.
+- State lives in one object `S` (reset by `fresh()`); current step in `step`. `flow()` builds the step list dynamically.
+- Steps: `intro → type → details → material* → site → estimate → [options | over] → contact → pay → done`
+  - `material` only if Patio or Walkway is chosen. `site` = slope, machine access, ZIP (service-area check).
+  - At `estimate` the visitor answers "Does this work for your budget?":
+    **yes** → contact → pay → done · **close** → `options` (cheaper material / smaller patio / phase it) → contact → pay
+    · **no** → `over` (budget question; "send my info to Tom" with no fee, or start smaller).
+- Project types: patio, walkway, retaining wall, seating wall, steps, fire pit, lighting, drainage, turf/gravel.
+- **Math (`estimate()`):** sum each item's [low, high] range → multiply construction (not lighting) by
+  slope × access multipliers → add lighting (per fixture + one transformer) → apply minimum job
+  (low = max(low, min); high = max(high, min × 1.2)) → floor low / ceil high to `roundTo` ($500).
+  This keeps every estimate a real range and guarantees bigger/harder jobs never show a lower price (fuzz-tested).
+  Old-patio removal area is max(patio area, 200 sq ft).
+- Still hard-coded in estimator.js: patio preset sizes (small 120 / medium 320 / large 600 sq ft),
+  wall heights (1.5 / 2.5 / 3.5 ft), default input values, budget ranges, and `MAX` size limits per box
+  (patio sides 150 ft, walkway/wall 1,000 ft, 60 steps, 200 lights…). Phone comes from `P.phone` (site.json).
+- Drainage asks "Wet crawlspace too?" (adds `crawlspaceDrainage`).
+- "Go a size smaller" suggests the largest preset that is actually smaller than the current patio, or nothing.
+- **Submit:** if `P.formEndpoint` is set, POSTs JSON to it; otherwise logs the payload to the console (demo).
+  Sends **once**: Continue/Enter are ignored while sending, and an identical request isn't resent after Back.
+  Hidden honeypot `_gotcha` (`S.hp`): if filled, nothing is sent but the bot sees success.
+  Phone must be digits/spaces/( ) - . + with 10–11 digits.
+- **Pay:** if `P.stripePaymentLink` is set, opens Stripe in a new tab with `?prefilled_email=` and jumps to "done"
+  after 400 ms (it does not confirm payment happened); otherwise shows a "(demo)" button.
+
+## Run locally
+
+No install, but you **must** serve the folder (double-clicking index.html won't load /data):
+
+```
+python3 -m http.server 8000     # then visit http://localhost:8000
+```
+
+## Deploy
+
+Commit and push to `main`; GitHub Pages republishes automatically (once Pages is enabled on `main` / root).
+**Bump the cache-buster** `?v=N` on `css/styles.css` and `js/content.js` in `index.html` whenever CSS or JS changes
+(currently `v=9`). content.js passes the same version to the scripts and data files it loads.
+
+## Testing
+
+Tests live in `tests/` (Playwright). Every push to GitHub runs them all (Actions tab); **keep them green**.
+
+| File | Layer |
+|---|---|
+| `1-estimator.spec.js` | Hand-worked price table + bad-input checks. **Update expected numbers if rates.json changes.** |
+| `2-fuzz.spec.js` | 5,000 random projects vs. rules that must always hold |
+| `3-personas.spec.js` + `personas.json` | 25 simulated customers through the whole journey |
+| `4-devices.spec.js` | No sideways scroll, menu, phone bar, reduced motion, screenshots per size |
+| `5-quality.spec.js` | SEO basics, alt text, links, ARIA, labels, data-file sanity, axe (if installed), outside links |
+| `6-form.spec.js` | Required fields, send-once, form-service-down, honeypot, injection, huge input |
+
+Run: `npm install && npx playwright install && npx playwright test`. Without internet set `OFFLINE=1`
+(skips outside-link checks). With only a system Chrome: `CHROME_PATH=/path/to/chrome npx playwright test`.
+`test.fixme(...)` marks spec items not built yet. When you build one, replace the fixme with a real test.
+Tests reach the price math through `window.MO_estimate(answers)` and fake the form service at `https://formspree.test/...`.
+When you fix a bug, add a test that would have caught it, and log it in `docs/TEST-REPORT.md`.
+
+## Coding conventions
+
+- Plain-English comments at the top of each file and section; keep that style.
+- Black & white design (Mulder Outdoors layout reference), square corners, accent blue `#8ab8fe` from the logo.
+  Colors and fonts are CSS variables in `:root` — use them, don't hard-code new colors.
+- Fonts: HiJO Black for titles (lacks curly apostrophe, "·", "©", dashes — Antonio covers them), Antonio for labels, Satoshi for body.
+- Photos are set with a CSS variable: `style="--img:url('...')"` (optional `--pos` for focal point) on `.photo` / `.slide`,
+  with `role="img"` and an `aria-label` for accessibility. `<img>` tags need `alt`.
+- Animations: add class `reveal` (and `style="--d:N"` for stagger). Everything must respect `prefers-reduced-motion`.
+- Estimator HTML is built with template strings; **always pass user text through `esc()`**.
+- Mobile-first check: no sideways scrolling at 375px.
+
+## Never do
+
+- **Never put prices, contact details, reviews or project photos in code.** They live in `data/*.json`.
+  New content Tom might change goes in a data file too.
+- Keep the JSON files valid (no comments, no trailing commas). Notes for humans go in `"_note"` keys.
+- Never commit real credentials, API keys, or Stripe secret keys. Only the public Payment Link and Formspree URL go in `site.json`.
+- Never use live (real-money) Stripe mode in the class demo.
+- Never put Tom's real phone/email in the site without his OK (placeholders are intentional for the demo).
+- Never copy Mulder Outdoors' text, logo, photos, or fonts — layout ideas only.
+- Never add a review that isn't a real Google review Tom approved.
+- Never remove the "estimate, not a quote" framing from the estimator.
+
+## Not built yet / known issues (as of 2026-12-03)
+
+The site is mid-build (prototype review 12/7, final 12/14), so many spec items are simply **not built yet** —
+most are scheduled for Phase 7 "Must-haves" (12/8–12/12). Remove each item here when it's done.
+
+1. **Address, timeline and photo upload are never asked.** `S.c.address`, `S.timeline`, `S.removal`, `S.water` exist in state and are
+   sent in the payload but no step collects them.
+   Spec section 6 requires address + timeline; C-4 requires photo upload.
+2. **Form email and Stripe not connected** (`formEndpoint` and `stripePaymentLink` in `site.json` are empty). Payment flow marks "done" without confirmation; no Stripe return/confirmation page.
+3. **Photos are hot-linked** from Tom's Squarespace site and Google (lh3.googleusercontent.com). If either changes, images break. Should be downloaded into `assets/img/`.
+4. **Dead-end links:** Outdoor Lighting "Learn More" → `#services` (same section); "View All Projects" and all project tiles → `#projects`. No gallery page or lightbox yet.
+5. **Single page only.** The spec's separate Estimator, Booking, Our Method, Reviews and Projects pages are sections or a pop-up here.
+6. Placeholder phone/email in `data/site.json` (one place now). Hero photos and the "5.0 on Google" hero line are still in index.html.
+7. Comment says the estimator opens from `#quote-form`, but the code checks `#get-quote`.
+8. GitHub Actions results (Firefox, Safari, axe, Lighthouse) not seen yet. Check the Actions tab after the first push.
+9. "Remove old patio" has a price but no question asks it (`S.removal` is always "no").
+10. A second, older repo `johnpaulmack1-sys/Marathon-Outdoors` exists (last pushed 11/23). This repo is the live one.
+
+## Ownership and accounts
+
+Currently everything is under John Paul's GitHub (`johnpaulmack1-sys`). Plan: transfer repo, hosting, form service and Stripe
+to Tom's business account with John Paul as collaborator. Tom enters his own passwords; none go in code or here.
+
+## End-of-session prompt
+
+Every session ends with **`/wrap-up`** (defined in `.claude/commands/wrap-up.md`), or this prompt:
+
+> "Wrap up: summarize what changed, update CLAUDE.md and CHANGELOG, and list anything unfinished."
+
+Keep sessions small: one feature per session, one commit per working step.

@@ -1,78 +1,119 @@
 # Marathon Outdoors website
 
-Desktop layout v1 for Tom Nobles' hardscaping and outdoor lighting business.
-It's a plain HTML/CSS/JS site, ready for GitHub Pages.
+The website for **Marathon Outdoors**, Tom Nobles' hardscaping and outdoor lighting business in Cary and Apex, NC.
+Built by John Paul Mack as a class project in Fall 2026.
 
-## Files
+It's a simple website: a few plain files, no special software needed. Anyone who can edit a text file can
+update prices, and anyone comfortable with basic HTML can update photos and reviews.
+
+> **Right now it's a demo.** The phone number and email are placeholders, the prices are sample numbers,
+> and the payment and email-to-Tom features aren't switched on yet.
+
+## What's on the site
+
+One long page, top to bottom:
+
+1. **Welcome** – rotating project photos, "Enhanced Outdoor Living", and buttons to get a quote or see work
+2. **Services** – Hardscapes and Outdoor Lighting
+3. **The Open-Graded Method** – an animated diagram showing why Tom's patios drain instead of trapping water
+4. **Reviews** – Tom's 5.0 Google rating and six real customer reviews
+5. **Projects** – photos of finished work
+6. **Meet the Owner** – Tom's story
+7. **Request a Quote** – the final call to action, then contact details
+
+Every **Request a Quote** button opens the **quote estimator**: a short questionnaire that gives the visitor a
+ballpark price range, asks whether it fits their budget, and then collects their contact info and the $150
+consultation fee (credited to the project if they hire Tom).
+
+## What's in the folder
+
+| File or folder | What it is |
+|---|---|
+| `index.html` | The page itself: all the words, photos and reviews |
+| `css/styles.css` | How it looks: colors, fonts, layout, phone version |
+| `data/rates.json` | **All the prices** for the estimator. Safe to edit. |
+| `data/site.json` | Phone, email, towns served, $150 fee, payment and email settings. Safe to edit. |
+| `data/reviews.json` | The Google rating and the review cards. Safe to edit. |
+| `data/projects.json` | The project photo tiles. Safe to edit. |
+| `js/content.js` | Reads the `data` files and puts them on the page |
+| `js/estimator.js` | How the estimator works (questions and math). Don't edit unless you know JavaScript. |
+| `js/main.js` | Animations, slideshow and phone menu |
+| `assets/fonts/` | The three fonts the site uses |
+| `assets/img/` | The logo |
+| `CLAUDE.md` | Detailed notes for Claude Code (the AI tool used to build this) |
+| `CHANGELOG.md` | A dated list of every change |
+| `docs/MAINTENANCE.md` | **Start here if you're taking over the site:** hosting, accounts, rollback, who to call |
+| `docs/TEST-REPORT.md` | What's been tested, what broke, what was fixed |
+| `docs/USER-TEST-CARD.md` | Task card for testing the site with real people |
+| `tests/` | Automated tests (run on GitHub after every change) |
+| `.claude/commands/wrap-up.md` | The `/wrap-up` command to run at the end of every Claude Code session |
+
+## How to look at it on your own computer
+
+Open a terminal in this folder and run:
 
 ```
-index.html          the home page (all sections)
-css/styles.css      all styling
-js/main.js          header scroll effect + hero slideshow
-assets/fonts/       HiJO Black (titles), Antonio Bold (subtitles/labels), Satoshi (body)
-assets/img/         logo.png (transparent background), logo.webp (original); add project photos here
+python3 -m http.server 8000
 ```
 
-## Page sections (top to bottom, about 6–7 screens on desktop)
+then go to http://localhost:8000. (Double-clicking `index.html` won't work: the browser won't let the page read the `data` files that way.)
 
-1. **Hero:** photo slideshow under a 45% black overlay, black panel with the logo and "ELEVATED OUTDOOR LIVING"
-2. **Services:** Hardscapes and Outdoor Lighting cards
-3. **The Open-Graded Method:** animated cross-sections (traditional base vs. Marathon's open-graded base) and three benefits
-4. **Reviews:** 5.0 Google rating and three review cards (paste real reviews in)
-5. **Projects:** staggered photo tiles
-6. **Meet the Owner:** Tom's photo and story
-7. **Request a Quote:** call to action, then the footer
+## How to put changes live
 
-Nav: Projects · Services · Reviews · Meet the Owner · Request a Quote
+The site is hosted free on **GitHub Pages**. Save your change, commit it, and push to the `main` branch; the
+live site updates within a minute or two.
 
-## Animations
+If you changed a CSS or JS file, also bump the version number in `index.html` (for example `?v=8` → `?v=9`)
+on the stylesheet and on `content.js`, so visitors' browsers load the new version.
 
-- Hero text slides up on load; hero photos drift slower than the page (parallax).
-- Anything with the `reveal` class fades up when it scrolls into view. `style="--d:1"` adds a short delay so items in a row come in one after another.
-- The method diagram starts its rain animation when it's on screen: water drains through the open-graded stone and pools in the traditional base while two pavers shift.
-- All motion turns off for visitors who set "reduce motion" on their device.
+## Common updates
 
-## Swapping in real photos
+All of Tom's content lives in the four files in the `data` folder. You don't need to touch any code.
 
-Hero slides: put a photo in `assets/img/`, then in `index.html` change
+**The one rule for these files:** change only what's inside the quotes or the numbers. Keep every `"`, `,`, `[` `]` and `{` `}`
+exactly where it is. If something breaks after an edit, paste the file into [jsonlint.com](https://jsonlint.com) and it will
+point to the mistake. (If a price file ever has a typo, the site doesn't go down: the reviews and photos still show,
+and "Request a Quote" calls Tom instead of opening the estimator.)
 
-```html
-<div class="slide placeholder is-active" style="--img:none">
-  <span class="ph-label">Hero photo 1 · patio at dusk</span>
-</div>
-```
+**Change a price.** Open `data/rates.json`. Every price is a range written as `[low, high]` in dollars,
+for example `"perSqFt": [18, 26]`. When Tom's real prices are in, change `"demoPricing": true` to `false`
+to remove the "sample pricing" note.
 
-to
+**Change the phone number or email.** Open `data/site.json` and change `"phone"` or `"email"`. This updates the footer,
+the "Call Tom" button on phones and the estimator, all at once.
 
-```html
-<div class="slide is-active" style="--img:url('assets/img/hero-1.jpg')"></div>
-```
+**Turn on email to Tom.** Create a free Formspree form, then paste its address into `"formEndpoint"` in `data/site.json`.
 
-Do the same for any `.photo placeholder` box: remove `placeholder`, add
-`style="--img:url('assets/img/your-photo.jpg')"`, and delete the `ph-label` span.
+**Turn on the $150 payment.** Create a Stripe Payment Link (test mode for the demo), then paste it into
+`"stripePaymentLink"` in `data/site.json`.
 
-## Notes
+**Add or change a review.** Open `data/reviews.json`. Copy one review (from its `{` to its `}`), paste it after a comma,
+and change the name, project and text. Photos are optional. Update `"reviewCount"` to match Google.
+Only use real Google reviews Tom has approved.
 
-- Fonts: HiJO Black for all titles, Antonio Bold for subtitles, labels, nav and buttons, Satoshi for body text (free, Fontshare license).
-  HiJO has no curly apostrophe, "·", "©" or dashes; the browser draws those in Antonio automatically.
-- Placeholder contact info (555 number, example.com email) is for the class demo.
+**Add or change a project photo.** Open `data/projects.json`. Each project has a `"title"` (big word on the photo),
+a `"caption"` (short description, also read aloud by screen readers) and a `"photo"` (the picture's web address, or
+`assets/img/your-photo.jpg` if you put the file in the `assets/img` folder). The first four make up the home page grid.
 
-## Photos
+**Swap a hero (top of page) photo.** These are still in `index.html`; look for `class="slide"` and change the address
+inside `--img:url('...')` and the `aria-label` description next to it.
 
-Project photos, Tom's family photo and his Olympic Trials bib load from Marathon Outdoors' current Squarespace site (images.squarespace-cdn.com). If that site is ever taken down, download the photos into `assets/img/` and change each `--img:url(...)` / `src` to the local file.
+## Tests
 
-Accent color: `#8ab8fe`, the blue from the logo's square.
+Every time a change is pushed to GitHub, about 170 automated tests run in Chrome, Firefox and Safari at phone,
+tablet and laptop sizes (repo → **Actions** tab). They check the estimator's math, walk 25 pretend customers
+through the whole quote-and-book process, look for layout, accessibility and link problems, and make sure each
+request reaches Tom exactly once. A green check means the change is safe. To run them yourself, see `docs/MAINTENANCE.md`.
 
-## Quote estimator
+## Good to know
 
-Every "Request a Quote" / "Get an Estimate" button has a `data-quote` attribute, which opens the estimator pop-up (`<dialog id="quote-dialog">` at the bottom of `index.html`).
+- Most photos are loaded straight from Tom's current Squarespace website and from Google. If that site ever
+  goes away, the photos will disappear here too. Download them into `assets/img/` to be safe.
+- Fonts: HiJO Black (titles), Antonio Bold (labels and buttons), Satoshi (body text), all free from Fontshare.
+- The look is black and white with one accent blue (`#8ab8fe`) taken from the logo.
+- Everything that moves on the page switches off for visitors who turn on "reduce motion" on their device.
 
-- `js/pricing.js` holds **all the prices** (sample numbers for now). Tom can edit this one file without touching the logic.
-  - Set `demoPricing: false` when real prices are in.
-  - Put the Formspree URL in `formEndpoint` so requests are emailed to Tom.
-  - Put the Stripe Payment Link in `stripePaymentLink` for the $150 consultation.
-- `js/estimator.js` holds the steps: project type → sizes → material → yard → ZIP/timeline → **estimate** → "Does this work for your budget?"
-  - **Yes** → contact info → pay $150 → done
-  - **Close** → ways to lower the price (cheaper material, smaller size, phases) → contact → pay
-  - **No** → budget question → send info to Tom with no fee, or start over smaller
-- Styles are in `css/styles.css` under "QUOTE ESTIMATOR". It goes full screen on phones.
+## Who to contact
+
+- **Tom Nobles**, owner, Marathon Outdoors – [add Tom's business email]
+- **John Paul Mack**, built the site – johnpaulmack1@gmail.com

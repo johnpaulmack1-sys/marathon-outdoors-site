@@ -1,0 +1,25 @@
+{
+  "_note": "Project tiles on the home page, in order. The first 4 fill the staggered layout. 'caption' is also used as the photo's description for screen readers.",
+  "projects": [
+    {
+      "title": "Patios",
+      "caption": "Patio with fire pit, seating wall & sun sail",
+      "photo": "https://images.squarespace-cdn.com/content/v1/65f473b0e1353c75dc67d899/c3e3a868-4328-44dc-a740-19c609350d24/Kevin+Patio+Arial.JPG?format=1500w"
+    },
+    {
+      "title": "Steps & Stairs",
+      "caption": "Stair treads with fire pit and seating wall",
+      "photo": "https://images.squarespace-cdn.com/content/v1/65f473b0e1353c75dc67d899/84643521-4885-46d8-ab46-7208fcb7dc7a/Mill+Valley+Stairs.JPG?format=1500w"
+    },
+    {
+      "title": "Walkways",
+      "caption": "Herringbone paver walkway with landings",
+      "photo": "https://images.squarespace-cdn.com/content/v1/65f473b0e1353c75dc67d899/10875d74-0bc5-4efc-95f9-2cb311d00f47/Pam+Steps+Looking+Down.JPG?format=1500w"
+    },
+    {
+      "title": "Seating Walls",
+      "caption": "Patio with seating walls",
+      "photo": "https://images.squarespace-cdn.com/content/v1/65f473b0e1353c75dc67d899/bafc0ca5-4f9e-475a-ab2e-323fdec242aa/Pam+Back+Patio.JPG?format=1500w"
+    }
+  ]
+}

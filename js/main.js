@@ -39,9 +39,11 @@
   const show = (i) => {
     slides[current].classList.remove('is-active');
     dots[current].classList.remove('is-active');
+    dots[current].removeAttribute('aria-current');
     current = (i + slides.length) % slides.length;
     slides[current].classList.add('is-active');
     dots[current].classList.add('is-active');
+    dots[current].setAttribute('aria-current', 'true');
   };
   const start = () => {
     if (reduceMotion) return;

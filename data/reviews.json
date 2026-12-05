@@ -1,0 +1,80 @@
+{
+  "_note": "Real Google reviews only, with Tom's OK. Copied Nov 2026. Each review: name, project, stars, text, optional photos (1 photo, or 2 with captions Before/After).",
+  "rating": "5.0",
+  "reviewCount": 21,
+  "googleLink": "https://www.google.com/search?q=Marathon+Outdoors+LLC+Apex+NC+reviews",
+  "reviews": [
+    {
+      "name": "Megan F.",
+      "project": "Backyard transformation",
+      "stars": 5,
+      "text": "Tom and Marathon Outdoors was absolutely amazing to work with. He listens, he has incredible vision and is extremely meticulous. His work is impeccable and he is fast. I would not recommend anyone more than Tom with Marathon. Small or large job, he is the best! He transformed our backyard into an oasis that we can be used to every day. Call him!",
+      "photos": [
+        {
+          "src": "https://lh3.googleusercontent.com/grass-cs/AABkmLffAd-KRU_bQtaoTKz5GTUDWMN3o6Z0crfXH8JP7iZ3eoMA0ADXusfBIvIocCHhvCNzOMz2jtAJF_b_Ae7IyPXo_BHbX7HH7nm_H91VUHuQjYHv5ZT5v07Ih_lmwG5gCyhvpnrOOsqWI8tN=w800",
+          "alt": "Backyard fire pit area (photo posted by Megan F. on Google)"
+        }
+      ]
+    },
+    {
+      "name": "Monica S.",
+      "project": "Stairs & fire pit area",
+      "stars": 5,
+      "text": "Tom did a fantastic job on our stairs and firepit area. It started as a complete blank canvas (see last photo). He provided design ideas with helpful suggestions re lighting. Highest recommendation.",
+      "photos": [
+        {
+          "src": "https://lh3.googleusercontent.com/grass-cs/AABkmLerxf4yohbpCZb89rmSznb-FBxYUsbRrmSP1M0qgFGoYZiYhlLWgPKEQOHab4ex_1AbNX-nL0F0Bp9x2XBJHTtj22tmkP0Pi3UB7i2bwF9EATnjo45VclM3zX2U0x0C_bUZjSEliQ=w800",
+          "alt": "Before (photo posted by Monica S. on Google)",
+          "caption": "Before"
+        },
+        {
+          "src": "https://lh3.googleusercontent.com/grass-cs/AABkmLf8P-KCcknCbpukv_l73o5KB8eWdp5un5z1OTL-igx6F_M8DzB4XVsR8bIqGMSneS1tsOZOgNgk6e0k-pY_zU9ll5G-LS9mMFEPbxkPTAZIfrksll9YC0ndO8SFd6kNLnmqc9XfTg=w800",
+          "alt": "After (photo posted by Monica S. on Google)",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "name": "Dan B.",
+      "project": "Drainage, fire pit & lighting",
+      "stars": 5,
+      "text": "Tom came up with several ideas to review with us. Once we selected the plan, Tom was on time and finished exactly on budget. He was also flexible as we added additional lighting. Tom is passionate about his work and it shows in his attention to detail. …",
+      "photos": [
+        {
+          "src": "https://lh3.googleusercontent.com/grass-cs/AABkmLeqWRAPp0268-qvDg8KS1sktBDjCf4RFt6Kra2rIQ6sVWuBrYmAT9-Xs24wLH1O0XLe3HbqUd_1a2hLTszUlVCt0es7Gz4iv_WF58tKbcdfZoEP2b1PIxrAArTX59gKSjjyvZ9p=w800",
+          "alt": "Turf, fire pit and lighting (photo posted by Dan B. on Google)"
+        }
+      ]
+    },
+    {
+      "name": "Raki P.",
+      "project": "Hardscape, outdoor island & seating wall",
+      "stars": 5,
+      "text": "We recently hired Tom to transform our backyard, and we couldn't be happier with the results. Tom did an outstanding job from start to finish. … The quality of his craftsmanship is evident in the beautiful hardscape, the well-designed outdoor island, and the perfectly constructed seating wall.",
+      "photos": [
+        {
+          "src": "https://lh3.googleusercontent.com/grass-cs/AABkmLcpiJGF6uNNP5aKqwCzWyY2-gQkeZUXihItU4GcbDrX3oklL40vZXJjTN18LUlTGeheJqv90NW0_zP3DPlg47RvHicVm2E2jIOAEkpue5tB7Sd7VUGlf36m_VwDNLuE3UdzMJn1jQ=w800",
+          "alt": "Outdoor island (photo posted by Raki P. on Google)"
+        }
+      ]
+    },
+    {
+      "name": "Jonathan B.",
+      "project": "Split-rail fence",
+      "stars": 5,
+      "text": "My wife and I have employed Tom for a couple of projects, most recently installing a split-rail fence with PVC coated wire backing. Tom was very thorough and finished the project by himself in only 2 days! We (and our pups) love our new fence. Thank you Tom and Marathon Outdoors!",
+      "photos": [
+        {
+          "src": "https://lh3.googleusercontent.com/grass-cs/AABkmLdzzH7HekwT2bBnS6iTcKwS26MWSWsGjbEeCcgKl2oCZmboSro-XEI_1-oVyfQFE_l5WTA7J3BYVbsDKyHzzwkBDOt9u47GRQDgXmiPoM7q-hBIS57F6GFFjYCIaeU66NETZtB6Dg=w800",
+          "alt": "Split-rail fence (photo posted by Jonathan B. on Google)"
+        }
+      ]
+    },
+    {
+      "name": "Kate W.",
+      "project": "Steps & drainage",
+      "stars": 5,
+      "text": "We had an extremely hazardously steep side yard that he installed some beautiful steps which we use constantly. … I appreciate that he offered solutions within the budget we'd planned for. We will definitely be using him again!"
+    }
+  ]
+}

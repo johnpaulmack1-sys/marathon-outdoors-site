@@ -1,0 +1,8 @@
+# macOS
+.DS_Store
+
+# test tools (installed with npm install; results are rebuilt each run)
+node_modules/
+test-results/
+playwright-report/
+.lighthouseci/

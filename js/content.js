@@ -1,0 +1,101 @@
+/* =========================================================
+   Marathon Outdoors: CONTENT LOADER
+   Reads the editable data files in /data, fills them into the page,
+   then starts the estimator and the page animations.
+
+     data/rates.json     estimator prices
+     data/site.json      phone, email, towns, fee, Stripe/Formspree, service ZIPs
+     data/reviews.json   Google rating + review cards
+     data/projects.json  project photo tiles
+
+   Needs a web server (GitHub Pages, or `python3 -m http.server` locally).
+   Opening index.html by double-clicking can't read the data files.
+   ========================================================= */
+(async () => {
+  // Version from this script's own ?v=N, reused so all files update together.
+  const V = (document.currentScript?.src.match(/[?&]v=([^&]+)/) || [])[1] || Date.now();
+
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) =>
+    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  async function load(name) {
+    try {
+      const r = await fetch(`data/${name}.json?v=${V}`, { cache: 'no-cache' });
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      return await r.json();
+    } catch (err) {
+      // A typo in a data file (missing comma or quote) shows up here.
+      console.error(`Could not load data/${name}.json: ${err.message}. ` +
+        'Check the file for a missing comma, quote or bracket (paste it into jsonlint.com).');
+      return null;
+    }
+  }
+  const [rates, site, reviews, projects] = await Promise.all(
+    ['rates', 'site', 'reviews', 'projects'].map(load));
+
+  const problem = (el, what) => {
+    if (el) el.innerHTML = `<p class="data-error">Sorry, the ${what} couldn't load. Please refresh the page.</p>`;
+  };
+
+  // ---------- business details: anything marked data-site="..." ----------
+  if (site) {
+    const telHref = 'tel:' + site.phone.replace(/\D/g, '');
+    document.querySelectorAll('[data-site="phone"]').forEach((el) => { el.textContent = site.phone; });
+    document.querySelectorAll('[data-site="phone-link"]').forEach((el) => { el.href = telHref; });
+    document.querySelectorAll('[data-site="email"]').forEach((el) => { el.textContent = site.email; });
+    document.querySelectorAll('[data-site="towns"]').forEach((el) => { el.textContent = site.townsServed; });
+  }
+
+  // ---------- reviews ----------
+  const grid = document.querySelector('.review-grid');
+  if (reviews) {
+    document.querySelectorAll('[data-reviews="rating"]').forEach((el) => { el.textContent = reviews.rating; });
+    document.querySelectorAll('[data-reviews="count"]').forEach((el) => { el.textContent = `${reviews.reviewCount} reviews on Google`; });
+    document.querySelectorAll('[data-reviews="link"]').forEach((el) => { el.href = reviews.googleLink; });
+    grid.innerHTML = reviews.reviews.map((r, i) => {
+      const photos = r.photos || [];
+      const pics = photos.length
+        ? `<div class="review-photos${photos.length > 1 ? ' two' : ''}">${photos.map((p) =>
+            `<figure><img src="${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy" referrerpolicy="no-referrer">` +
+            `${p.caption ? `<figcaption>${esc(p.caption)}</figcaption>` : ''}</figure>`).join('')}</div>`
+        : '';
+      return `<blockquote class="review reveal${photos.length ? ' has-photo' : ''}" style="--d:${i % 3}">
+          ${pics}
+          <span class="stars" aria-hidden="true">${'★'.repeat(r.stars)}</span>
+          <p class="review-text">“${esc(r.text)}”</p>
+          <footer><strong>${esc(r.name)}</strong><span>${esc(r.project)} · Google review</span></footer>
+        </blockquote>`;
+    }).join('');
+  } else problem(grid, 'reviews');
+
+  // ---------- projects ----------
+  const tiles = document.querySelector('.project-grid');
+  if (projects) {
+    const delay = [0, 1, 1, 2];   // stagger used by the 4-tile layout
+    tiles.innerHTML = projects.projects.map((p, i) =>
+      `<a href="#projects" class="tile t${(i % 4) + 1} reveal" style="--d:${delay[i % 4]}">
+         <div class="photo dark" role="img" aria-label="${esc(p.caption)}" style="--img:url('${esc(p.photo)}')"></div>
+         <div class="tile-caption"><h3>${esc(p.title)}</h3><span>${esc(p.caption)}</span></div>
+       </a>`).join('');
+  } else problem(tiles, 'project photos');
+
+  // ---------- estimator settings ----------
+  if (rates && site) window.MO_PRICING = { ...rates, ...site };
+
+  // ---------- start the estimator, then the page animations (order matters) ----------
+  const addScript = (src) => new Promise((resolve) => {
+    const s = document.createElement('script');
+    s.src = `${src}?v=${V}`;
+    s.onload = resolve;
+    s.onerror = () => { console.error(`Could not load ${src}`); resolve(); };
+    document.body.appendChild(s);
+  });
+  if (window.MO_PRICING) await addScript('js/estimator.js');
+  else {
+    // Never leave a dead button: if the estimator can't start, "Request a Quote" calls Tom instead.
+    console.error('Estimator is off because rates.json or site.json did not load. Quote buttons now call Tom.');
+    const tel = site ? 'tel:' + site.phone.replace(/\D/g, '') : document.querySelector('.mb-call')?.getAttribute('href');
+    document.querySelectorAll('[data-quote]').forEach((a) => { a.removeAttribute('data-quote'); if (tel) a.href = tel; });
+  }
+  await addScript('js/main.js');
+})();

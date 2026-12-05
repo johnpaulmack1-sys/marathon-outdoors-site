@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Marathon Outdoors | Hardscaping & Outdoor Lighting in Cary, NC</title>
   <meta name="description" content="Marathon Outdoors builds patios, retaining walls, walkways, outdoor living spaces and outdoor lighting on an open-graded stone base in Cary, Apex, Durham and Chapel Hill, NC.">
-  <link rel="stylesheet" href="css/styles.css?v=7">
+  <link rel="stylesheet" href="css/styles.css?v=9">
   <!-- Turns on the scroll animations only when JavaScript runs -->
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -59,8 +59,8 @@
         </div>
       </div>
 
-      <div class="hero-dots" role="tablist" aria-label="Hero photos">
-        <button class="dot is-active" aria-label="Photo 1"></button>
+      <div class="hero-dots" role="group" aria-label="Choose a hero photo">
+        <button class="dot is-active" aria-label="Photo 1" aria-current="true"></button>
         <button class="dot" aria-label="Photo 2"></button>
         <button class="dot" aria-label="Photo 3"></button>
       </div>
@@ -172,55 +172,20 @@
       <div class="reviews-head">
         <h2 class="section-title reveal">Reviews</h2>
         <div class="rating-badge reveal" style="--d:1">
-          <span class="rating-num">5.0</span>
+          <span class="rating-num" data-reviews="rating">5.0</span>
           <span class="rating-meta">
             <span class="stars" aria-hidden="true">★★★★★</span>
-            <span>21 reviews on Google</span>
+            <span data-reviews="count">21 reviews on Google</span>
           </span>
         </div>
       </div>
 
-      <!-- Real Google reviews for Marathon Outdoors LLC (copied Nov 2026), with the photos reviewers posted on Google. Long reviews are shortened with "…". -->
+      <!-- Review cards are filled in from data/reviews.json by js/content.js. -->
       <div class="review-grid">
-        <blockquote class="review reveal has-photo" style="--d:0">
-          <div class="review-photos"><figure><img src="https://lh3.googleusercontent.com/grass-cs/AABkmLffAd-KRU_bQtaoTKz5GTUDWMN3o6Z0crfXH8JP7iZ3eoMA0ADXusfBIvIocCHhvCNzOMz2jtAJF_b_Ae7IyPXo_BHbX7HH7nm_H91VUHuQjYHv5ZT5v07Ih_lmwG5gCyhvpnrOOsqWI8tN=w800" alt="Backyard fire pit area (photo posted by Megan F. on Google)" loading="lazy" referrerpolicy="no-referrer"></figure></div>
-          <span class="stars" aria-hidden="true">★★★★★</span>
-          <p class="review-text">“Tom and Marathon Outdoors was absolutely amazing to work with. He listens, he has incredible vision and is extremely meticulous. His work is impeccable and he is fast. I would not recommend anyone more than Tom with Marathon. Small or large job, he is the best! He transformed our backyard into an oasis that we can be used to every day. Call him!”</p>
-          <footer><strong>Megan F.</strong><span>Backyard transformation · Google review</span></footer>
-        </blockquote>
-        <blockquote class="review reveal has-photo" style="--d:1">
-          <div class="review-photos two"><figure><img src="https://lh3.googleusercontent.com/grass-cs/AABkmLerxf4yohbpCZb89rmSznb-FBxYUsbRrmSP1M0qgFGoYZiYhlLWgPKEQOHab4ex_1AbNX-nL0F0Bp9x2XBJHTtj22tmkP0Pi3UB7i2bwF9EATnjo45VclM3zX2U0x0C_bUZjSEliQ=w800" alt="Before (photo posted by Monica S. on Google)" loading="lazy" referrerpolicy="no-referrer"><figcaption>Before</figcaption></figure><figure><img src="https://lh3.googleusercontent.com/grass-cs/AABkmLf8P-KCcknCbpukv_l73o5KB8eWdp5un5z1OTL-igx6F_M8DzB4XVsR8bIqGMSneS1tsOZOgNgk6e0k-pY_zU9ll5G-LS9mMFEPbxkPTAZIfrksll9YC0ndO8SFd6kNLnmqc9XfTg=w800" alt="After (photo posted by Monica S. on Google)" loading="lazy" referrerpolicy="no-referrer"><figcaption>After</figcaption></figure></div>
-          <span class="stars" aria-hidden="true">★★★★★</span>
-          <p class="review-text">“Tom did a fantastic job on our stairs and firepit area. It started as a complete blank canvas (see last photo). He provided design ideas with helpful suggestions re lighting. Highest recommendation.”</p>
-          <footer><strong>Monica S.</strong><span>Stairs &amp; fire pit area · Google review</span></footer>
-        </blockquote>
-        <blockquote class="review reveal has-photo" style="--d:2">
-          <div class="review-photos"><figure><img src="https://lh3.googleusercontent.com/grass-cs/AABkmLeqWRAPp0268-qvDg8KS1sktBDjCf4RFt6Kra2rIQ6sVWuBrYmAT9-Xs24wLH1O0XLe3HbqUd_1a2hLTszUlVCt0es7Gz4iv_WF58tKbcdfZoEP2b1PIxrAArTX59gKSjjyvZ9p=w800" alt="Turf, fire pit and lighting (photo posted by Dan B. on Google)" loading="lazy" referrerpolicy="no-referrer"></figure></div>
-          <span class="stars" aria-hidden="true">★★★★★</span>
-          <p class="review-text">“Tom came up with several ideas to review with us. Once we selected the plan, Tom was on time and finished exactly on budget. He was also flexible as we added additional lighting. Tom is passionate about his work and it shows in his attention to detail. …”</p>
-          <footer><strong>Dan B.</strong><span>Drainage, fire pit &amp; lighting · Google review</span></footer>
-        </blockquote>
-        <blockquote class="review reveal has-photo" style="--d:0">
-          <div class="review-photos"><figure><img src="https://lh3.googleusercontent.com/grass-cs/AABkmLcpiJGF6uNNP5aKqwCzWyY2-gQkeZUXihItU4GcbDrX3oklL40vZXJjTN18LUlTGeheJqv90NW0_zP3DPlg47RvHicVm2E2jIOAEkpue5tB7Sd7VUGlf36m_VwDNLuE3UdzMJn1jQ=w800" alt="Outdoor island (photo posted by Raki P. on Google)" loading="lazy" referrerpolicy="no-referrer"></figure></div>
-          <span class="stars" aria-hidden="true">★★★★★</span>
-          <p class="review-text">“We recently hired Tom to transform our backyard, and we couldn't be happier with the results. Tom did an outstanding job from start to finish. … The quality of his craftsmanship is evident in the beautiful hardscape, the well-designed outdoor island, and the perfectly constructed seating wall.”</p>
-          <footer><strong>Raki P.</strong><span>Hardscape, outdoor island &amp; seating wall · Google review</span></footer>
-        </blockquote>
-        <blockquote class="review reveal has-photo" style="--d:1">
-          <div class="review-photos"><figure><img src="https://lh3.googleusercontent.com/grass-cs/AABkmLdzzH7HekwT2bBnS6iTcKwS26MWSWsGjbEeCcgKl2oCZmboSro-XEI_1-oVyfQFE_l5WTA7J3BYVbsDKyHzzwkBDOt9u47GRQDgXmiPoM7q-hBIS57F6GFFjYCIaeU66NETZtB6Dg=w800" alt="Split-rail fence (photo posted by Jonathan B. on Google)" loading="lazy" referrerpolicy="no-referrer"></figure></div>
-          <span class="stars" aria-hidden="true">★★★★★</span>
-          <p class="review-text">“My wife and I have employed Tom for a couple of projects, most recently installing a split-rail fence with PVC coated wire backing. Tom was very thorough and finished the project by himself in only 2 days! We (and our pups) love our new fence. Thank you Tom and Marathon Outdoors!”</p>
-          <footer><strong>Jonathan B.</strong><span>Split-rail fence · Google review</span></footer>
-        </blockquote>
-        <blockquote class="review reveal" style="--d:2">
-          <span class="stars" aria-hidden="true">★★★★★</span>
-          <p class="review-text">“We had an extremely hazardously steep side yard that he installed some beautiful steps which we use constantly. … I appreciate that he offered solutions within the budget we'd planned for. We will definitely be using him again!”</p>
-          <footer><strong>Kate W.</strong><span>Steps &amp; drainage · Google review</span></footer>
-        </blockquote>
       </div>
 
       <div class="reviews-foot reveal">
-        <a href="https://www.google.com/search?q=Marathon+Outdoors+LLC+Apex+NC+reviews" class="link-underline dark" target="_blank" rel="noopener">Read All Reviews on Google</a>
+        <a data-reviews="link" href="https://www.google.com/search?q=Marathon+Outdoors+LLC+Apex+NC+reviews" class="link-underline dark" target="_blank" rel="noopener">Read All Reviews on Google</a>
       </div>
     </section>
 
@@ -231,24 +196,8 @@
         <a href="#projects" class="link-underline">View All Projects</a>
       </div>
 
-      <!-- Staggered grid of Tom's project photos (from marathonoutdoorsnc.com). -->
+      <!-- Project tiles are filled in from data/projects.json by js/content.js. -->
       <div class="project-grid">
-        <a href="#projects" class="tile t1 reveal" style="--d:0">
-          <div class="photo dark" role="img" aria-label="Patio with fire pit, seating wall &amp; sun sail" style="--img:url('https://images.squarespace-cdn.com/content/v1/65f473b0e1353c75dc67d899/c3e3a868-4328-44dc-a740-19c609350d24/Kevin+Patio+Arial.JPG?format=1500w')"></div>
-          <div class="tile-caption"><h3>Patios</h3><span>Patio with fire pit, seating wall &amp; sun sail</span></div>
-        </a>
-        <a href="#projects" class="tile t2 reveal" style="--d:1">
-          <div class="photo dark" role="img" aria-label="Stair treads with fire pit and seating wall" style="--img:url('https://images.squarespace-cdn.com/content/v1/65f473b0e1353c75dc67d899/84643521-4885-46d8-ab46-7208fcb7dc7a/Mill+Valley+Stairs.JPG?format=1500w')"></div>
-          <div class="tile-caption"><h3>Steps &amp; Stairs</h3><span>Stair treads with fire pit and seating wall</span></div>
-        </a>
-        <a href="#projects" class="tile t3 reveal" style="--d:1">
-          <div class="photo dark" role="img" aria-label="Herringbone paver walkway with landings" style="--img:url('https://images.squarespace-cdn.com/content/v1/65f473b0e1353c75dc67d899/10875d74-0bc5-4efc-95f9-2cb311d00f47/Pam+Steps+Looking+Down.JPG?format=1500w')"></div>
-          <div class="tile-caption"><h3>Walkways</h3><span>Herringbone paver walkway with landings</span></div>
-        </a>
-        <a href="#projects" class="tile t4 reveal" style="--d:2">
-          <div class="photo dark" role="img" aria-label="Patio with seating walls" style="--img:url('https://images.squarespace-cdn.com/content/v1/65f473b0e1353c75dc67d899/bafc0ca5-4f9e-475a-ab2e-323fdec242aa/Pam+Back+Patio.JPG?format=1500w')"></div>
-          <div class="tile-caption"><h3>Seating Walls</h3><span>Patio with seating walls</span></div>
-        </a>
       </div>
     </section>
 
@@ -301,9 +250,9 @@
         <a data-quote href="#quote">Request a Quote</a>
       </nav>
       <div class="footer-contact">
-        <p>(555) 000-0000</p>
-        <p>hello@example.com</p>
-        <p>Cary · Apex · Durham · Chapel Hill · Wake County, NC</p>
+        <p><a data-site="phone-link" href="tel:5550000000"><span data-site="phone">(555) 000-0000</span></a></p>
+        <p data-site="email">hello@example.com</p>
+        <p data-site="towns">Cary · Apex · Durham · Chapel Hill · Wake County, NC</p>
       </div>
     </div>
     <div class="footer-bottom">
@@ -312,9 +261,9 @@
     </div>
   </footer>
 
-  <!-- Sticky action bar (phones only). Replace the placeholder number with Tom's. -->
+  <!-- Sticky action bar (phones only). The phone number comes from data/site.json. -->
   <div class="mobile-bar" aria-label="Quick actions">
-    <a href="tel:5550000000" class="mb-call">Call Tom</a>
+    <a data-site="phone-link" href="tel:5550000000" class="mb-call">Call Tom</a>
     <a data-quote href="#quote" class="mb-quote">Request a Quote</a>
   </div>
 
@@ -336,8 +285,7 @@
     </div>
   </dialog>
 
-  <script src="js/pricing.js?v=7"></script>
-  <script src="js/estimator.js?v=7"></script>
-  <script src="js/main.js?v=7"></script>
+  <!-- content.js reads the files in /data, fills the page, then loads estimator.js and main.js. -->
+  <script src="js/content.js?v=9"></script>
 </body>
 </html>
