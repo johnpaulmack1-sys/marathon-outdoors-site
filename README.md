@@ -6,8 +6,10 @@ Built by John Paul Mack as a class project in Fall 2026.
 It's a simple website: a few plain files, no special software needed. Anyone who can edit a text file can
 update prices, and anyone comfortable with basic HTML can update photos and reviews.
 
-> **Right now it's a demo.** The phone number and email are placeholders, the prices are sample numbers,
-> and the payment and email-to-Tom features aren't switched on yet.
+> **Right now it's a demo.** The phone number and email are placeholders and the prices are sample numbers.
+> Quote requests (with photos) are emailed to John Paul's test inbox, and payment runs in Stripe test mode.
+
+**Live site:** https://johnpaulmack1-sys.github.io/marathon-outdoors-site/
 
 ## What's on the site
 
@@ -22,8 +24,9 @@ One long page, top to bottom:
 7. **Request a Quote** – the final call to action, then contact details
 
 Every **Request a Quote** button opens the **quote estimator**: a short questionnaire that gives the visitor a
-ballpark price range, asks whether it fits their budget, and then collects their contact info and the $150
-consultation fee (credited to the project if they hire Tom).
+ballpark price range, asks whether it fits their budget, and then collects their contact info, optional photos of
+their yard, and the $150 consultation fee (credited to the project if they hire Tom). Each request is emailed to Tom
+with the photos attached and a reference number that also appears on the Stripe payment.
 
 ## What's in the folder
 
@@ -82,9 +85,11 @@ to remove the "sample pricing" note.
 **Change the phone number or email.** Open `data/site.json` and change `"phone"` or `"email"`. This updates the footer,
 the "Call Tom" button on phones and the estimator, all at once.
 
-**Turn on email to Tom.** Create a free Formspree form, then paste its address into `"formEndpoint"` in `data/site.json`.
+**Change where requests are emailed.** In `data/site.json`, `"formEndpoint"` is `https://formsubmit.co/ajax/` followed by
+the email address. The first request to a new address sends an "Activate Form" email: click it once. That email also
+gives a random code you can use instead of the address so it isn't visible on the site.
 
-**Turn on the $150 payment.** Create a Stripe Payment Link (test mode for the demo), then paste it into
+**Turn on the $150 payment.** Create a Stripe Payment Link (steps in `docs/MAINTENANCE.md`), then paste it into
 `"stripePaymentLink"` in `data/site.json`.
 
 **Add or change a review.** Open `data/reviews.json`. Copy one review (from its `{` to its `}`), paste it after a comma,

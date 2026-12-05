@@ -56,10 +56,15 @@ Safari (WebKit), plus Lighthouse and an HTML validator.
 Before vs. after: of the 11 sample projects recorded before any changes, 10 give exactly the same estimate; the
 only change is the 500 sq ft gravel area, from "$5,000 – $5,000" to "$5,000 – $6,000" (bug 1).
 
+## 12/5 additions
+Photo upload (C-4) and the Stripe return page (C-5/C-9) were built and their placeholder tests replaced with real ones:
+photos attach to the email, big photos are shrunk, a 6th photo and non-photos are refused, photos can be removed, Pay
+goes to Stripe with the customer's email and matching reference, and returning shows the paid confirmation.
+Local run after the changes: **190 passed, 0 failed**.
+
 ## Known gaps (not built yet, from the spec)
 
-Request address and timeline (spec §6), photo upload (C-4), Formspree and Stripe connected (C-3, C-9) with a
-confirmation page (C-5), gallery page/lightbox so "View All Projects" and "Learn More" go somewhere (P-2), budget
+Request address and timeline (spec §6), the real Stripe test-mode Payment Link (C-9), gallery page/lightbox so "View All Projects" and "Learn More" go somewhere (P-2), budget
 note (E-8), Tom's real prices (E-4). Each already has a placeholder test that will be switched on when it's built.
 
 ## Still to do before 12/14

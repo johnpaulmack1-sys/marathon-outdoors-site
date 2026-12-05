@@ -53,7 +53,9 @@
     fit: null, budget: '', sendAnyway: false,
     c: { name: '', phone: '', email: '', address: '', notes: '' },
     hp: '',                       // honeypot: real people never see or fill this
-    est: null, sent: false, sentKey: '',
+    photos: [],                   // [{ name, blob }] already shrunk for email
+    id: '',                       // request reference, also sent to Stripe so Tom can match payment to request
+    est: null, sent: false, sentKey: '', paid: false,
   });
   let S = fresh();
   let step = 'intro';
@@ -143,8 +145,10 @@
       `<button type="button" class="q-chip${cur === v ? ' is-on' : ''}" data-pick="${group}" data-value="${v}" aria-pressed="${cur === v}">${l}</button>`).join('')}</div>`;
   // Largest size the online estimator accepts for each box (bigger jobs: call Tom).
   const MAX = { patioL: 150, patioW: 150, walkLen: 1000, wallLen: 1000, seatLen: 300, steps: 60, fixtures: 200, drainLen: 2000, turfSqFt: 20000 };
-  const num = (key, val, unit, min = 1, max = MAX[key] || 5000) =>
-    `<label class="q-num"><input type="number" inputmode="numeric" min="${min}" max="${max}" value="${val}" data-num="${key}"><span>${unit}</span></label>`;
+  // A number box with a caption saying exactly what to measure, and the unit next to the number.
+  const num = (key, val, what, unit, min = 1, max = MAX[key] || 5000) =>
+    `<label class="q-numfield"><span class="q-numcap">${what}</span>` +
+    `<span class="q-num"><input type="number" inputmode="numeric" min="${min}" max="${max}" value="${val}" data-num="${key}"><span class="q-unit">${unit}</span></span></label>`;
   const field = (label, html, hint = '') =>
     `<div class="q-field"><div class="q-label">${label}</div>${html}${hint ? `<p class="q-hint">${hint}</p>` : ''}</div>`;
   const head = (title, sub = '') =>
@@ -153,13 +157,7 @@
   // ---------- steps ----------
   const STEPS = {
     intro: {
-      render: () => `<p class="q-kicker">Before we book your consultation</p>` +
-        head('A quick questionnaire first', 'Every Marathon Outdoors project starts here. It takes about two minutes.') +
-        `<ul class="q-points">
-           <li><strong>You get a ballpark price now</strong><span>No waiting on a call to learn what your project might cost.</span></li>
-           <li><strong>We make sure it’s a good fit</strong><span>Tom visits projects whose scope and budget line up, so every consultation is worth your time and his.</span></li>
-           <li><strong>Tom arrives prepared</strong><span>He’ll already know your project before he walks your yard.</span></li>
-         </ul>`,
+      render: () => head('Get a ballpark price', 'Answer a few quick questions (about 2 minutes). If the price works for you, book a visit with Tom.'),
       valid: () => true,
     },
     type: {
@@ -169,18 +167,21 @@
     },
     details: {
       render: () => {
-        const d = S.d; let h = head('Tell us the size', 'Rough numbers are fine. Tom will measure on site.');
-        if (S.types.has('patio')) h += field('Patio size', chips('d.patioSize', [['small', 'Small · ~10×12'], ['medium', 'Medium · ~16×20'], ['large', 'Large · 20×30+'], ['custom', 'I know my size']], d.patioSize) +
-          (d.patioSize === 'custom' ? `<div class="q-row">${num('patioL', d.patioL, 'ft long')}${num('patioW', d.patioW, 'ft wide')}</div>` : ''));
-        if (S.types.has('walkway')) h += field('Walkway', `<div class="q-row">${num('walkLen', d.walkLen, 'ft long')}</div>` + chips('d.walkWidth', [[3, '3 ft wide'], [4, '4 ft wide'], [5, '5 ft wide']], d.walkWidth));
-        if (S.types.has('retaining')) h += field('Retaining wall', `<div class="q-row">${num('wallLen', d.wallLen, 'ft long')}</div>` + chips('d.wallHeight', [['low', 'Under 2 ft tall'], ['mid', '2–3 ft tall'], ['tall', 'Over 3 ft']], d.wallHeight),
+        const d = S.d; let h = head('Tell us the size', 'All sizes are in feet. Rough numbers are fine; Tom measures on site.');
+        if (S.types.has('patio')) h += field('Patio size (length × width)', chips('d.patioSize', [['small', 'Small · about 10 × 12 ft'], ['medium', 'Medium · about 16 × 20 ft'], ['large', 'Large · 20 × 30 ft or more'], ['custom', 'I know my size']], d.patioSize) +
+          (d.patioSize === 'custom' ? `<div class="q-row">${num('patioL', d.patioL, 'Patio length', 'feet')}${num('patioW', d.patioW, 'Patio width', 'feet')}</div>` : ''));
+        if (S.types.has('walkway')) h += field('Walkway', `<div class="q-row">${num('walkLen', d.walkLen, 'Walkway length, end to end', 'feet')}</div>` +
+          `<div class="q-label q-sublabel">Walkway width</div>` + chips('d.walkWidth', [[3, '3 ft wide'], [4, '4 ft wide'], [5, '5 ft wide']], d.walkWidth));
+        if (S.types.has('retaining')) h += field('Retaining wall', `<div class="q-row">${num('wallLen', d.wallLen, 'Wall length, along the ground', 'feet')}</div>` +
+          `<div class="q-label q-sublabel">Wall height, ground to top</div>` + chips('d.wallHeight', [['low', 'Under 2 ft'], ['mid', '2 to 3 ft'], ['tall', 'Over 3 ft']], d.wallHeight),
           d.wallHeight === 'tall' ? 'Walls over 3–4 ft may need an engineer. Tom will confirm on site.' : '');
-        if (S.types.has('seating')) h += field('Seating wall length', `<div class="q-row">${num('seatLen', d.seatLen, 'ft')}</div>`);
-        if (S.types.has('steps')) h += field('Number of steps', `<div class="q-row">${num('steps', d.steps, 'steps')}</div>`);
-        if (S.types.has('lighting')) h += field('Lights', `<div class="q-row">${num('fixtures', d.fixtures, 'fixtures')}</div>`, 'A typical front yard uses 8–15 lights.');
-        if (S.types.has('drainage')) h += field('Drainage', `<div class="q-row">${num('drainLen', d.drainLen, 'ft of drain')}</div>` +
+        if (S.types.has('seating')) h += field('Seating wall', `<div class="q-row">${num('seatLen', d.seatLen, 'Seating wall length', 'feet')}</div>`, 'Built at seat height, about 18–24 inches tall.');
+        if (S.types.has('steps')) h += field('Steps', `<div class="q-row">${num('steps', d.steps, 'Number of steps (count each rise)', 'steps')}</div>`);
+        if (S.types.has('lighting')) h += field('Lighting', `<div class="q-row">${num('fixtures', d.fixtures, 'Number of lights', 'lights')}</div>`, 'A typical front yard uses 8–15 lights.');
+        if (S.types.has('drainage')) h += field('Drainage', `<div class="q-row">${num('drainLen', d.drainLen, 'Length of drain line needed', 'feet')}</div>` +
           `<div class="q-label q-sublabel">Wet crawlspace too?</div>` + chips('d.crawl', [[false, 'No'], [true, 'Yes, crawlspace too']], d.crawl));
-        if (S.types.has('turf')) h += field('Turf or gravel', chips('d.turfKind', [['turf', 'Artificial turf'], ['gravel', 'Gravel']], d.turfKind) + `<div class="q-row">${num('turfSqFt', d.turfSqFt, 'sq ft')}</div>`);
+        if (S.types.has('turf')) h += field('Turf or gravel area', chips('d.turfKind', [['turf', 'Artificial turf'], ['gravel', 'Gravel']], d.turfKind) +
+          `<div class="q-row">${num('turfSqFt', d.turfSqFt, 'Area (length × width)', 'square feet')}</div>`, 'Example: a 20 × 15 ft area is 300 square feet.');
         if (S.types.has('firepit')) h += field('Fire pit', '<p class="q-note">Included. Tom will help you pick the style.</p>');
         return h;
       },
@@ -270,9 +271,12 @@
           ${input('name', 'Full name', 'text', 'name')}
           ${input('phone', 'Phone', 'tel', 'tel')}
           ${input('email', 'Email', 'email', 'email')}
-          <div class="q-hp" aria-hidden="true"><label>Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" data-text="hp"></label></div>
-          <label class="q-field full"><span class="q-label">Anything else? (optional)</span>
-            <textarea class="q-input" rows="3" data-text="c.notes" placeholder="Slope, drainage, existing patio, HOA…">${esc(S.c.notes)}</textarea></label>
+          <div class="q-hp" aria-hidden="true"><label>Leave this empty <input type="text" name="_honey" tabindex="-1" autocomplete="off" data-text="hp"></label></div>
+          <div class="q-field full"><span class="q-label">Anything else? (optional)</span>
+            <label class="q-sr" for="q-notes">Notes for Tom</label>
+            <textarea id="q-notes" class="q-input" rows="3" data-text="c.notes" placeholder="Slope, drainage, existing patio, HOA…">${esc(S.c.notes)}</textarea>
+            ${photoPicker()}
+          </div>
         </div>`,
       valid: () => {
         const c = S.c;
@@ -289,8 +293,8 @@
            <div class="q-pay-row"><span>On-site consultation with Tom</span><strong>${money(P.consultFee)}</strong></div>
            <p class="q-sub">Credited toward your project if you hire Marathon Outdoors. Tom measures, checks drainage and access, and gives you a written quote.</p>
            ${P.stripePaymentLink
-             ? `<a class="q-primary" href="${esc(P.stripePaymentLink)}?prefilled_email=${encodeURIComponent(S.c.email)}" target="_blank" rel="noopener" data-paid>Pay ${money(P.consultFee)} securely</a>
-                <p class="q-hint">Opens Stripe's secure checkout in a new tab.</p>`
+             ? `<a class="q-primary" href="${esc(stripeUrl())}" data-stripe>Pay ${money(P.consultFee)} securely</a>
+                <p class="q-hint">You'll pay on Stripe's secure checkout page, then come right back here.${P.stripePaymentLink.includes('/test_') ? ' <strong>Test mode:</strong> use card 4242 4242 4242 4242, any future date, any CVC.' : ''}</p>`
              : `<button type="button" class="q-primary" data-paid>Pay ${money(P.consultFee)} (demo)</button>
                 <p class="q-demo">Demo: payment connects to Stripe once Tom's account is set up.</p>`}
          </div>`,
@@ -300,11 +304,66 @@
       render: () => head(S.sendAnyway ? 'Got it. Thank you!' : 'You’re all set!',
         S.sendAnyway ? 'Tom has your project details and will reach out if he can help.' : 'Tom has your project details and will reach out to schedule your on-site consultation.') +
         `<div class="q-summary"><div><span>Your estimate</span><strong>${money(S.est.low)} – ${money(S.est.high)}</strong></div>
-          <div><span>Project</span><strong>${[...S.types].map((t) => TYPES.find(([v]) => v === t)[1]).join(', ')}</strong></div></div>
+          <div><span>Project</span><strong>${[...S.types].map((t) => TYPES.find(([v]) => v === t)[1]).join(', ')}</strong></div>
+          ${S.paid ? `<div><span>Consultation fee</span><strong>${money(P.consultFee)} paid ✓</strong></div>` : ''}
+          ${S.id ? `<div><span>Reference</span><strong>${esc(S.id)}</strong></div>` : ''}</div>
          <p class="q-sub">Questions? Call <a href="tel:${P.phone.replace(/\D/g, '')}">${esc(P.phone)}</a>.</p>`,
       valid: () => true,
     },
   };
+  // ---------- photos ("Anything else?") ----------
+  const MAX_PHOTOS = 5;
+  function photoPicker() {
+    const list = S.photos.map((p, i) =>
+      `<li><span>${esc(p.name)}</span><span class="q-photo-size">${Math.max(1, Math.round(p.blob.size / 1024))} KB</span>` +
+      `<button type="button" class="q-link" data-remove-photo="${i}" aria-label="Remove ${esc(p.name)}">Remove</button></li>`).join('');
+    return `<div class="q-photos">
+        <label class="q-photo-btn${S.photos.length >= MAX_PHOTOS ? ' is-full' : ''}">
+          <input type="file" accept="image/*" multiple data-photos ${S.photos.length >= MAX_PHOTOS ? 'disabled' : ''}>
+          <span>+ Add photos of your yard</span></label>
+        <p class="q-hint">Optional, up to ${MAX_PHOTOS} photos. They help Tom see slope, access and what's there now.</p>
+        ${list ? `<ul class="q-photo-list">${list}</ul>` : ''}
+      </div>`;
+  }
+  // Shrink a photo to max 1600 px JPEG so five phone photos fit in one email (10 MB limit).
+  async function shrink(file) {
+    try {
+      const img = await createImageBitmap(file);
+      const k = Math.min(1, 1600 / Math.max(img.width, img.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      const blob = await new Promise((r) => c.toBlob(r, 'image/jpeg', 0.82));
+      if (blob) return { name: file.name.replace(/\.[^.]+$/, '') + '.jpg', blob };
+    } catch { /* browser can't read this format; fall back to the original if it's small */ }
+    if (file.size <= 3 * 1024 * 1024) return { name: file.name, blob: file };
+    return null;
+  }
+  async function addPhotos(input) {
+    const err = body.querySelector('.q-error');
+    const files = [...input.files];
+    input.value = '';
+    const room = MAX_PHOTOS - S.photos.length;
+    const notImages = files.filter((f) => f.type && !f.type.startsWith('image/'));
+    const imgs = files.filter((f) => !f.type || f.type.startsWith('image/')).slice(0, room);
+    const label = body.querySelector('.q-photo-btn span');
+    if (label) label.textContent = 'Adding…';
+    const added = (await Promise.all(imgs.map(shrink))).filter(Boolean);
+    S.photos.push(...added);
+    render(0);
+    const msgs = [];
+    if (notImages.length) msgs.push('Only photos can be attached.');
+    if (files.length - notImages.length > room) msgs.push(`Up to ${MAX_PHOTOS} photos; extra ones were left off.`);
+    if (added.length < imgs.length) msgs.push('One photo couldn\'t be read. Try a JPG or PNG.');
+    body.querySelector('.q-error').textContent = msgs.join(' ');
+  }
+  function stripeUrl() {
+    const u = new URL(P.stripePaymentLink);
+    u.searchParams.set('prefilled_email', S.c.email);
+    u.searchParams.set('client_reference_id', S.id);
+    return u.toString();
+  }
+
   function budgetChips() {
     return chips('budget', [['<10k', 'Under $10k'], ['10-25k', '$10k–25k'], ['25-50k', '$25k–50k'], ['50k+', '$50k+']], S.budget);
   }
@@ -366,34 +425,49 @@
   // ---------- submit ----------
   async function submit() {
     const advance = () => { const f = flow(); go(f[f.indexOf('contact') + 1], 1); };
-    const payload = {
+    if (!S.id) S.id = 'MO-' + Date.now().toString(36).toUpperCase();
+    // Field names become the rows of the email Tom gets.
+    const fields = {
       _subject: `Quote request: ${S.c.name} (${money(S.est.low)}–${money(S.est.high)})`,
-      name: S.c.name, phone: S.c.phone, email: S.c.email, address: S.c.address, zip: S.zip, notes: S.c.notes,
-      projects: [...S.types].join(', '), material: needsMaterial() ? S.material : 'n/a',
-      sizes: JSON.stringify(S.d), slope: S.slope, access: S.access, removal: S.removal, water: S.water,
-      timeline: S.timeline, estimate: `${money(S.est.low)} – ${money(S.est.high)}`,
-      budgetFit: S.fit, budget: S.budget || 'not given', path: S.sendAnyway ? 'over budget, sent info' : 'booking',
+      _template: 'table', _captcha: 'false', _replyto: S.c.email,
+      reference: S.id,
+      name: S.c.name, phone: S.c.phone, email: S.c.email, zip: S.zip,
+      projects: [...S.types].join(', '), material: needsMaterial() ? P.materials[S.material].label : 'n/a',
+      sizes: S.est.items.map(([l]) => l).join('; '),
+      slope: S.slope, access: S.access,
+      estimate: `${money(S.est.low)} – ${money(S.est.high)}`,
+      budgetFit: { yes: 'Yes, works', close: 'Close, a little high', no: 'More than planned' }[S.fit] || S.fit,
+      budget: S.budget || 'not given',
+      path: S.sendAnyway ? 'Over budget: sent info, no fee' : `Booking: next step is the ${money(P.consultFee)} payment`,
+      notes: S.c.notes || '(none)',
+      photos: S.photos.length ? `${S.photos.length} attached` : 'none',
     };
     // Already sent exactly this request (visitor went Back and Continue again): don't email Tom twice.
-    const key = JSON.stringify(payload);
+    const key = JSON.stringify(fields) + S.photos.map((p) => p.name + p.blob.size).join();
     if (S.sent && S.sentKey === key) return advance();
     // A bot filled the hidden honeypot field: act like it worked, but send nothing.
     if (S.hp) { console.info('[Estimator] spam blocked by honeypot'); return advance(); }
-    nextBtn.disabled = true; nextBtn.textContent = 'Sending…';
+    nextBtn.disabled = true; nextBtn.textContent = S.photos.length ? 'Sending photos…' : 'Sending…';
     try {
       if (P.formEndpoint) {
-        const r = await fetch(P.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) });
-        if (!r.ok) throw new Error('send failed');
+        const fd = new FormData();
+        Object.entries(fields).forEach(([k, v]) => fd.append(k, v));
+        fd.append('_honey', '');
+        S.photos.forEach((p, i) => fd.append(i ? `attachment${i + 1}` : 'attachment', p.blob, p.name));
+        const r = await fetch(P.formEndpoint, { method: 'POST', headers: { Accept: 'application/json' }, body: fd });
+        const res = await r.json().catch(() => ({}));
+        if (!r.ok || String(res.success) === 'false') throw new Error(res.message || `HTTP ${r.status}`);
       } else {
-        console.info('[Estimator demo] Request that would be emailed to Tom:', payload);
+        console.info('[Estimator demo] Request that would be emailed to Tom:', fields, S.photos);
         await new Promise((r) => setTimeout(r, 500));
       }
       S.sent = true; S.sentKey = key;
       nextBtn.disabled = false;
       advance();
-    } catch {
+    } catch (err) {
+      console.error('[Estimator] request not sent:', err.message);
       nextBtn.disabled = false; nextBtn.textContent = 'Try again';
-      body.querySelector('.q-error').textContent = 'Something went wrong sending your request. Please try again or call us.';
+      body.querySelector('.q-error').textContent = `Something went wrong sending your request. Please try again or call ${P.phone}.`;
     }
   }
 
@@ -403,7 +477,9 @@
     if (e.target === dlg) { close(); return; }   // click on the dark backdrop
     if (!b) return;
     if (b.matches('.q-close')) return close();
-    if (b.matches('[data-paid]')) { setTimeout(() => go('done', 1), b.tagName === 'A' ? 400 : 0); return; }
+    if (b.matches('[data-paid]')) { S.paid = false; go('done', 1); return; }   // demo button (no Stripe link yet)
+    if (b.matches('[data-stripe]')) { saveForReturn(); return; }               // link continues to Stripe in this tab
+    if (b.dataset.removePhoto != null) { S.photos.splice(+b.dataset.removePhoto, 1); render(0); return; }
     if (b.dataset.multi === 'types') {
       const v = b.dataset.value;
       S.types.has(v) ? S.types.delete(v) : S.types.add(v);
@@ -426,6 +502,7 @@
       render(0);
     }
   });
+  dlg.addEventListener('change', (e) => { if (e.target.matches('[data-photos]')) addPhotos(e.target); });
   dlg.addEventListener('input', (e) => {
     const t = e.target;
     if (t.dataset.num) S.d[t.dataset.num] = Math.max(0, +t.value || 0);
@@ -470,6 +547,31 @@
     e.preventDefault();
     open();
   });
-  // allow opening from a link like .../#quote-form
+  // allow opening from a link like .../#get-quote
   if (location.hash === '#get-quote') open();
+
+  // ---------- coming back from Stripe ----------
+  // Before going to Stripe we save the summary in this browser tab. Stripe's payment link sends the visitor
+  // back to  ...?paid=1&session_id=...  and we show the "You're all set" screen with the payment marked.
+  function saveForReturn() {
+    try {
+      sessionStorage.setItem('mo-booking', JSON.stringify({ est: S.est, types: [...S.types], id: S.id }));
+    } catch { /* private browsing: the confirmation just won't show the summary */ }
+  }
+  const params = new URLSearchParams(location.search);
+  if (params.get('paid') === '1') {
+    let saved = null;
+    try { saved = JSON.parse(sessionStorage.getItem('mo-booking') || 'null'); sessionStorage.removeItem('mo-booking'); } catch { /* ignore */ }
+    S = fresh();
+    if (saved) { S.est = saved.est; S.types = new Set(saved.types); S.id = saved.id; }
+    S.paid = true; S.sent = true;
+    history.replaceState(null, '', location.pathname);   // tidy the address bar
+    if (S.est) { step = 'done'; document.documentElement.classList.add('q-open'); dlg.showModal(); render(0); }
+    else {
+      // Paid in another browser/tab: still confirm, without the summary.
+      S.est = { low: 0, high: 0, items: [] };
+      step = 'done'; document.documentElement.classList.add('q-open'); dlg.showModal(); render(0);
+      body.querySelector('.q-summary')?.remove();
+    }
+  }
 }

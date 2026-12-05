@@ -10,8 +10,8 @@ Last updated 2026-12-03.
 | Code | GitHub: `johnpaulmack1-sys/marathon-outdoors-site` | **Move to Tom's account** (see "Accounts" below) |
 | Hosting | GitHub Pages, from the `main` branch | Same GitHub account |
 | Address | `https://<account>.github.io/marathon-outdoors-site/` (class demo, no custom domain) | — |
-| Request emails | Formspree (not connected yet) | Tom's business email |
-| $150 payments | Stripe Payment Link, test mode (not connected yet) | Tom's Stripe account |
+| Request emails | FormSubmit (free, no account), currently to johnpaulmack1@gmail.com for the demo | Switch to Tom's email |
+| $150 payments | Stripe Payment Link, test mode (being set up) | Tom's Stripe account |
 | Photos | Tom's Squarespace site + Google reviews (linked, not copied) | Tom |
 
 ## Making a change
@@ -33,19 +33,35 @@ Using Claude Code? Open it in the site folder (it reads `CLAUDE.md` automaticall
 | Change phone or email | `data/site.json` | `phone`, `email` (updates footer, phone bar and estimator) |
 | Add a project photo | `data/projects.json` | Copy one `{ … }` block, change title, caption, photo |
 | Add or update a review | `data/reviews.json` | Copy one review block; update `reviewCount` to match Google |
-| Turn on request emails | `data/site.json` | Paste the Formspree address into `formEndpoint` |
+| Change where requests go | `data/site.json` | `formEndpoint`: `https://formsubmit.co/ajax/<email>`, then click "Activate Form" in that inbox once |
 | Turn on payments | `data/site.json` | Paste the Stripe Payment Link into `stripePaymentLink` |
 
 Typo in a data file? Paste it into jsonlint.com to find it. The site stays up meanwhile: photos and reviews still
 show, and "Request a Quote" calls Tom instead of opening the estimator.
+
+## Setting up the Stripe payment (test mode)
+
+Someone with the Stripe login does this (it takes about 10 minutes):
+
+1. Sign up at stripe.com (or sign in). Turn on **Test mode** (top right). Test mode uses fake cards; no real money moves.
+2. **Product catalog → Add product:** "On-site consultation", one-time price **$150.00 USD**.
+3. **Payment Links → New:** choose that product.
+   - **After payment** → *Don't show confirmation page* → redirect to:
+     `https://johnpaulmack1-sys.github.io/marathon-outdoors-site/?paid=1&session_id={CHECKOUT_SESSION_ID}`
+   - Optional: under Options, collect the customer's phone number.
+4. Create the link and copy it (it starts with `https://buy.stripe.com/test_`). Paste it into `data/site.json` →
+   `"stripePaymentLink"`, commit and push.
+5. Each payment shows in Stripe → Payments, with a **Client reference ID** like `MO-ABC123`. The same reference is
+   in the request email, so you can match a payment to its request.
+6. Going live later: Tom creates the same link with test mode **off**, using his own verified business account.
 
 ## Checking that requests and payments really arrive
 
 Do this after connecting Formspree or Stripe, and once a month after that.
 
 1. On the live site, run the estimator as a pretend customer with your own email and phone.
-2. **Email:** the request should arrive at Tom's inbox within a minute with every field filled in.
-   Check Formspree's spam folder if not.
+2. **Email:** the request should arrive within a minute from FormSubmit, with every field filled in and any photos
+   attached. Check the spam folder if not. (Brand-new address? The first try sends an "Activate Form" email instead.)
 3. **Payment (test mode):** pay with Stripe's test card `4242 4242 4242 4242`, any future date, any CVC.
    It should show in Stripe's **test** dashboard. No real money moves in test mode.
 4. Taking real payments needs Tom's own live Stripe account. That's his decision and his cost.
@@ -76,7 +92,7 @@ a student graduates. **Tom types in his own passwords. No passwords or secret ke
 - [ ] GitHub repo transferred to Tom's account or a "Marathon Outdoors" organization; John Paul added as collaborator
       (repo → Settings → General → Transfer ownership).
 - [ ] GitHub Pages turned on in the new owner's repo (Settings → Pages → Branch: `main`, folder `/ (root)`).
-- [ ] Formspree account created with Tom's business email.
+- [ ] Request emails switched to Tom's business email (FormSubmit, activated from his inbox).
 - [ ] Stripe account in Tom's name (test mode for the demo).
 - [ ] Optional later: a custom domain (e.g. from Squarespace or Google Domains successor), in Tom's name.
 - [ ] Project photos downloaded into `assets/img/` so the site doesn't depend on the old Squarespace site.

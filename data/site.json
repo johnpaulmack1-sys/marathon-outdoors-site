@@ -8,8 +8,8 @@
   "consultFee": 150,
   "_stripe_note": "Paste Tom's Stripe Payment Link here (test mode for the demo).",
   "stripePaymentLink": "",
-  "_form_note": "Paste a Formspree endpoint here (e.g. https://formspree.io/f/abcdwxyz) so requests email Tom.",
-  "formEndpoint": "",
+  "_form_note": "Requests (with photos) are emailed through FormSubmit (free, no account). Demo: they go to John Paul's test inbox. After activating, swap the email for the random-string alias FormSubmit sends, so the address isn't public. For Tom, use https://formsubmit.co/ajax/<Tom's email or alias>.",
+  "formEndpoint": "https://formsubmit.co/ajax/johnpaulmack1@gmail.com",
 
   "_zips_note": "ZIP codes that count as in the service area: Cary, Apex, Morrisville, Holly Springs, Durham, Chapel Hill, Raleigh (Wake County).",
   "serviceZips": [

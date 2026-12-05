@@ -13,7 +13,7 @@ Goals: reposition Tom as a hardscaping + lighting specialist, explain his **open
 show real projects and Google reviews, and pre-screen consultation requests with a price estimator
 and a $150 consultation fee.
 
-Status: **class demo.** Contact info is placeholder, prices are samples, payment and form email are not yet connected.
+Status: **class demo.** Contact info is placeholder, prices are samples. Requests email John Paul's test inbox via FormSubmit; Stripe (test mode) is wired in but waits for a Payment Link.
 
 Key dates: prototype review with Tom **12/7/2026** · final site **12/14/2026** · Tom's feedback **12/15/2026**.
 The full requirements live in the project's Solution Specification (`solution-spec.md`, not in this repo).
@@ -21,9 +21,12 @@ The full requirements live in the project's Solution Specification (`solution-sp
 ## Stack
 
 - Plain **HTML + CSS + vanilla JavaScript**. No framework, no build step, no package manager, no database.
-- Hosting target: **GitHub Pages** from the `main` branch of `johnpaulmack1-sys/marathon-outdoors-site`
-  (not yet verified as enabled — check repo Settings → Pages).
-- Planned services (not connected yet): **Formspree** (emails requests), **Stripe Payment Link** in test mode ($150 fee).
+- Hosting: **GitHub Pages** from `main` of `johnpaulmack1-sys/marathon-outdoors-site` →
+  https://johnpaulmack1-sys.github.io/marathon-outdoors-site/
+- Email: **FormSubmit** (free, no account; emails attached photos, 10 MB total). Endpoint in `site.json`:
+  `https://formsubmit.co/ajax/<email or alias>`. First submission sends an activation email; until it's clicked, sends fail.
+  (Chosen over Formspree because Formspree's free plan has no file uploads.)
+- Payment: **Stripe Payment Link** in test mode ($150). Paste the link into `site.json` → `stripePaymentLink`.
 
 ## File map
 
@@ -83,6 +86,8 @@ On phones (≤900px) a hamburger menu and a sticky "Call Tom / Request a Quote" 
 - Opened by **any element with `data-quote`** (click handler on `document`). Also opens if the URL hash is `#get-quote`.
 - State lives in one object `S` (reset by `fresh()`); current step in `step`. `flow()` builds the step list dynamically.
 - Steps: `intro → type → details → material* → site → estimate → [options | over] → contact → pay → done`
+  - `intro` is one short line (kept brief on purpose). Every size box says what to measure and the unit (`num(key, val, what, unit)`).
+  - `contact` has "Anything else?" notes + up to 5 photos. Photos are shrunk in the browser to ≤1600 px JPEG (`shrink()`).
   - `material` only if Patio or Walkway is chosen. `site` = slope, machine access, ZIP (service-area check).
   - At `estimate` the visitor answers "Does this work for your budget?":
     **yes** → contact → pay → done · **close** → `options` (cheaper material / smaller patio / phase it) → contact → pay
@@ -98,12 +103,16 @@ On phones (≤900px) a hamburger menu and a sticky "Call Tom / Request a Quote" 
   (patio sides 150 ft, walkway/wall 1,000 ft, 60 steps, 200 lights…). Phone comes from `P.phone` (site.json).
 - Drainage asks "Wet crawlspace too?" (adds `crawlspaceDrainage`).
 - "Go a size smaller" suggests the largest preset that is actually smaller than the current patio, or nothing.
-- **Submit:** if `P.formEndpoint` is set, POSTs JSON to it; otherwise logs the payload to the console (demo).
+- **Submit:** if `P.formEndpoint` is set, POSTs **multipart FormData** (fields + photos as `attachment`, `attachment2`…)
+  to FormSubmit; success = HTTP OK and `success !== "false"`. Otherwise logs to the console (demo).
+  Each request gets a reference `MO-XXXX` (`S.id`), also passed to Stripe as `client_reference_id`.
   Sends **once**: Continue/Enter are ignored while sending, and an identical request isn't resent after Back.
-  Hidden honeypot `_gotcha` (`S.hp`): if filled, nothing is sent but the bot sees success.
+  Hidden honeypot `_honey` (`S.hp`, FormSubmit's name): if filled, nothing is sent but the bot sees success.
   Phone must be digits/spaces/( ) - . + with 10–11 digits.
-- **Pay:** if `P.stripePaymentLink` is set, opens Stripe in a new tab with `?prefilled_email=` and jumps to "done"
-  after 400 ms (it does not confirm payment happened); otherwise shows a "(demo)" button.
+- **Pay:** if `P.stripePaymentLink` is set, the button goes to Stripe **in the same tab** with `prefilled_email` and
+  `client_reference_id`, after saving the summary in `sessionStorage` (`mo-booking`). The Payment Link must redirect to
+  `<site>/?paid=1&session_id={CHECKOUT_SESSION_ID}`; on load, `?paid=1` opens the "You're all set · $150 paid" screen
+  and tidies the URL. Without a link, a "(demo)" button is shown. Test-mode links show the 4242 test card hint.
 
 ## Run locally
 
@@ -117,7 +126,7 @@ python3 -m http.server 8000     # then visit http://localhost:8000
 
 Commit and push to `main`; GitHub Pages republishes automatically (once Pages is enabled on `main` / root).
 **Bump the cache-buster** `?v=N` on `css/styles.css` and `js/content.js` in `index.html` whenever CSS or JS changes
-(currently `v=10`). content.js passes the same version to the scripts and data files it loads.
+(currently `v=11`). content.js passes the same version to the scripts and data files it loads.
 
 ## Testing
 
@@ -168,18 +177,17 @@ When you fix a bug, add a test that would have caught it, and log it in `docs/TE
 The site is mid-build (prototype review 12/7, final 12/14), so many spec items are simply **not built yet** —
 most are scheduled for Phase 7 "Must-haves" (12/8–12/12). Remove each item here when it's done.
 
-1. **Address, timeline and photo upload are never asked.** `S.c.address`, `S.timeline`, `S.removal`, `S.water` exist in state and are
-   sent in the payload but no step collects them.
-   Spec section 6 requires address + timeline; C-4 requires photo upload.
-2. **Form email and Stripe not connected** (`formEndpoint` and `stripePaymentLink` in `site.json` are empty). Payment flow marks "done" without confirmation; no Stripe return/confirmation page.
+1. **Address and timeline are never asked** (spec section 6). `S.c.address`, `S.timeline`, `S.removal`, `S.water` exist in state
+   but no step collects them, and they're not sent.
+2. **Stripe Payment Link not created yet** (`stripePaymentLink` empty → demo button). FormSubmit needs one-time activation
+   from the inbox, and the public email in `site.json` should be swapped for FormSubmit's random alias.
 3. **Photos are hot-linked** from Tom's Squarespace site and Google (lh3.googleusercontent.com). If either changes, images break. Should be downloaded into `assets/img/`.
 4. **Dead-end links:** Outdoor Lighting "Learn More" → `#services` (same section); "View All Projects" and all project tiles → `#projects`. No gallery page or lightbox yet.
 5. **Single page only.** The spec's separate Estimator, Booking, Our Method, Reviews and Projects pages are sections or a pop-up here.
 6. Placeholder phone/email in `data/site.json` (one place now). Hero photos and the "5.0 on Google" hero line are still in index.html.
-7. Comment says the estimator opens from `#quote-form`, but the code checks `#get-quote`.
-8. Lighthouse and HTML-validator scores are report-only; read them in the Actions run's `lighthouse-report` artifact.
-9. "Remove old patio" has a price but no question asks it (`S.removal` is always "no").
-10. A second, older repo `johnpaulmack1-sys/Marathon-Outdoors` exists (last pushed 11/23). This repo is the live one.
+7. Lighthouse and HTML-validator scores are report-only; read them in the Actions run's `lighthouse-report` artifact.
+8. "Remove old patio" has a price but no question asks it (`S.removal` is always "no").
+9. A second, older repo `johnpaulmack1-sys/Marathon-Outdoors` exists (last pushed 11/23). This repo is the live one.
 
 ## Ownership and accounts
 

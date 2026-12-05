@@ -1012,3 +1012,22 @@ textarea.q-input { resize: vertical; }
 /* estimator: small question under a size box, and the hidden anti-spam field */
 .q-sublabel { margin-top: 14px; }
 .q-hp { display: none !important; }
+
+/* estimator: size boxes with a caption saying what to measure */
+.q-numfield { display: flex; flex-direction: column; gap: 6px; }
+.q-numcap { font-size: 14px; color: var(--grey-light); }
+.q-num .q-unit { padding-right: 14px; color: var(--grey-light); font-size: 14px; }
+
+/* estimator: photo upload in "Anything else?" */
+.q-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.q-photos { margin-top: 12px; }
+.q-photo-btn { position: relative; display: inline-flex; align-items: center; padding: 12px 16px; border: 1px dashed rgba(255,255,255,.35); cursor: pointer; font: 700 15px/1 var(--label); letter-spacing: .08em; text-transform: uppercase; }
+.q-photo-btn:hover, .q-photo-btn:focus-within { border-color: var(--accent); color: var(--accent); }
+.q-photo-btn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+.q-photo-btn.is-full { opacity: .45; cursor: not-allowed; }
+.q-photo-list { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 6px; }
+.q-photo-list li { display: flex; gap: 12px; align-items: center; font-size: 14px; border-bottom: 1px solid rgba(255,255,255,.1); padding-bottom: 6px; }
+.q-photo-list li > span:first-child { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.q-photo-size { color: var(--grey-light); }
+.q-link { background: none; border: 0; color: var(--accent); text-decoration: underline; cursor: pointer; font: inherit; padding: 4px; }
+.q-chips + .q-row { margin-top: 14px; }

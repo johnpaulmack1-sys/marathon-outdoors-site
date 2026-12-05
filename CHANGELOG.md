@@ -3,6 +3,18 @@
 All notable changes to the Marathon Outdoors website. Newest first.
 Entries before 2026-12-03 were rebuilt from the git history.
 
+## 2026-12-05 — Clear sizes, photo uploads, email, Stripe
+- Every size box now says what to measure and the unit ("Wall length, along the ground · feet", "Wall height, ground to
+  top", "Area (length × width) · square feet"…). First estimator page cut to one short line.
+- "Anything else?" now takes up to 5 photos; they're shrunk in the browser and attached to the email.
+- Requests now email through **FormSubmit** (free, supports photos) to johnpaulmack1@gmail.com for testing.
+  Email rows are readable (sizes listed, material name, reference number, reply-to set to the customer).
+- Stripe: pay in the same tab with the customer's email and a reference `MO-…` passed along; coming back with
+  `?paid=1` shows "You're all set · $150 paid". Waiting on the test-mode Payment Link.
+- Honeypot renamed `_honey` (FormSubmit's). Fixed the `#get-quote` comment.
+- Tests: +9 (photos attach/shrink/limit/refuse/remove, Stripe redirect + return, "not activated" reply). 190 pass.
+- Cache-buster `v=11`.
+
 ## 2026-12-05 — First GitHub test run (Chrome, Firefox, Safari)
 - 672 tests: 293 passed, 3 failed. Firefox passed everything.
 - Fixed: gray review labels too faint (3.46:1 → 5.3:1 contrast, new `--grey-dark`); swipeable review row on

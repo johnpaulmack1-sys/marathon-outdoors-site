@@ -138,7 +138,7 @@ test.describe('data files', () => {
     s.serviceZips.forEach((z) => expect(z).toMatch(/^\d{5}$/));
     expect(new Set(s.serviceZips).size).toBe(s.serviceZips.length);
     if (s.stripePaymentLink) expect(s.stripePaymentLink).toMatch(/^https:\/\/(buy\.stripe\.com|checkout\.stripe\.com)\//);
-    if (s.formEndpoint) expect(s.formEndpoint).toMatch(/^https:\/\/formspree\.io\/f\//);
+    if (s.formEndpoint) expect(s.formEndpoint).toMatch(/^https:\/\/formsubmit\.co\/ajax\/\S+$/);
     const values = JSON.stringify(Object.fromEntries(Object.entries(s).filter(([k]) => !k.startsWith('_'))));
     expect(values, 'no secret keys in site.json').not.toMatch(/sk_(live|test)_|password/i);
   });

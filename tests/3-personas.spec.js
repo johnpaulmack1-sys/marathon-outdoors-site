@@ -106,6 +106,5 @@ for (const p of PERSONAS) {
 test.describe('spec items not built yet', () => {
   test.fixme('request includes the project address (spec section 6)', async () => {});
   test.fixme('request includes the timeline (spec section 6)', async () => {});
-  test.fixme('visitor can upload up to 5 photos (spec C-4)', async () => {});
-  test.fixme('Stripe returns the visitor to a confirmation page (spec C-5/C-9)', async () => {});
+  // Photo upload (C-4) and the Stripe return page (C-5/C-9) are now tested in 6-form.spec.js.
 });
