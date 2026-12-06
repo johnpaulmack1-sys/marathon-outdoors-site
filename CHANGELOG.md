@@ -3,6 +3,11 @@
 All notable changes to the Marathon Outdoors website. Newest first.
 Entries before 2026-12-03 were rebuilt from the git history.
 
+## 2026-12-06 — Stripe test-mode Payment Link connected
+- `site.json` → `stripePaymentLink` set to the $150 "On-site consultation" test-mode link. The Pay button now goes to
+  Stripe checkout (test card 4242 4242 4242 4242) and returns to `?paid=1` for the confirmation screen.
+- Persona tests use the demo Pay button (real Stripe redirect is covered in `6-form.spec.js`). 194 pass.
+
 ## 2026-12-06 — Tom's real pricing and contact details
 - All estimator prices from Tom's questionnaire: pavers/brick $34–37/sq ft, premium $40–50, gravel $8–12; walkways +15%;
   retaining wall $55–75 per face sq ft; seating wall $330–500/ft; steps $700–950 each; fire pit $3,200–5,000;

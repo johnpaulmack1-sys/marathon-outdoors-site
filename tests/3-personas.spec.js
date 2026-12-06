@@ -12,7 +12,8 @@ for (const p of PERSONAS) {
   test(`${p.id}: ${p.who}`, async ({ page }, info) => {
     // Every persona runs on phone sizes; laptop runs them too. (Keeps the run time reasonable.)
     const started = Date.now();
-    const { posts, errors } = await openSite(page, { site: { formEndpoint: FORM_URL } });
+    // Journeys use the demo Pay button; the real Stripe redirect is tested in 6-form.spec.js.
+    const { posts, errors } = await openSite(page, { site: { formEndpoint: FORM_URL, stripePaymentLink: '' } });
     const answers = { types: p.types, d: p.d || {}, material: p.material || 'standard', slope: p.slope || 'flat', access: p.access || 'wide' };
     const expected = await estimate(page, answers);
 

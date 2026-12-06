@@ -11,7 +11,7 @@ Last updated 2026-12-03.
 | Hosting | GitHub Pages, from the `main` branch | Same GitHub account |
 | Address | `https://<account>.github.io/marathon-outdoors-site/` (class demo, no custom domain) | — |
 | Request emails | FormSubmit (free, no account), currently to johnpaulmack1@gmail.com for the demo | Switch to Tom's email |
-| $150 payments | Stripe Payment Link, test mode (being set up) | Tom's Stripe account |
+| $150 payments | Stripe Payment Link, **test mode**, connected 12/6 (John Paul's Stripe account) | Move to Tom's Stripe account to go live |
 | Photos | Tom's Squarespace site + Google reviews (linked, not copied) | Tom |
 
 ## Making a change
