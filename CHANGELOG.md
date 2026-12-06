@@ -3,6 +3,18 @@
 All notable changes to the Marathon Outdoors website. Newest first.
 Entries before 2026-12-03 were rebuilt from the git history.
 
+## 2026-12-06 — Tom's real pricing and contact details
+- All estimator prices from Tom's questionnaire: pavers/brick $34–37/sq ft, premium $40–50, gravel $8–12; walkways +15%;
+  retaining wall $55–75 per face sq ft; seating wall $330–500/ft; steps $700–950 each; fire pit $3,200–5,000;
+  lighting $280–375 per fixture (transformer included); old patio removal $6–9/sq ft; no machine access +50%;
+  minimum job $3,000. "Sample pricing" note removed.
+- Removed services Tom doesn't offer: drainage, artificial turf/gravel areas, natural-stone patios and walkways.
+- Wall height now has a fourth choice, "Over 4½ ft", with Tom's engineer note.
+- "Switch to concrete pavers" only offered when it actually saves money.
+- Site shows Tom's phone (919) 665-7652 and MarathonOutdoorsNC@gmail.com (tap to call / tap to email); Raleigh added to towns.
+- Tests: price table rebuilt on Tom's numbers; new check that the estimator matches Tom's 4 real recent jobs; personas updated. 194 pass.
+- Cache-buster `v=12`.
+
 ## 2026-12-05 — Clear sizes, photo uploads, email, Stripe
 - Every size box now says what to measure and the unit ("Wall length, along the ground · feet", "Wall height, ground to
   top", "Area (length × width) · square feet"…). First estimator page cut to one short line.

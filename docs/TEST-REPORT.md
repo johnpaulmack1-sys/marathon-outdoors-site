@@ -62,6 +62,19 @@ photos attach to the email, big photos are shrunk, a 6th photo and non-photos ar
 goes to Stripe with the customer's email and matching reference, and returning shows the paid confirmation.
 Local run after the changes: **190 passed, 0 failed**.
 
+## 12/6: checked against Tom's real jobs
+Tom's pricing questionnaire listed 4 recent jobs. With his rates in the estimator, each is now an automated test:
+
+| Job | Tom charged | Estimator shows | Middle off by |
+|---|---|---|---|
+| 400 sq ft brick walkway | $12,000–16,000 | $15,500–17,500 | +18% (high) |
+| 425 sq ft concrete-block retaining wall | $23,000–30,000 | $23,000–32,000 | +4% |
+| 500 sq ft concrete paver patio | $17,000–21,000 | $17,000–18,500 | −7% |
+| 12 natural stone steps | $8,000–11,000 | $8,000–11,500 | +3% |
+
+All four overlap Tom's actual price. The walkway runs high because Tom's brick rate ($34–37) plus his "+15% for walkways"
+is more than that job cost; question for Tom at the review. Full local run after the update: **194 passed, 0 failed**.
+
 ## Known gaps (not built yet, from the spec)
 
 Request address and timeline (spec §6), the real Stripe test-mode Payment Link (C-9), gallery page/lightbox so "View All Projects" and "Learn More" go somewhere (P-2), budget
@@ -72,7 +85,8 @@ note (E-8), Tom's real prices (E-4). Each already has a placeholder test that wi
 - [x] Pushed to GitHub; first Firefox/Safari/axe results recorded above (12/5).
 - [ ] Copy the Lighthouse scores here from the Actions run's `lighthouse-report` artifact.
 - [ ] Real-people tests (layer 7) with 3–5 people, then Tom on his phone. Fill in the results table.
-- [ ] Once Tom gives his pricing method: add 3+ of his real past jobs to `tests/1-estimator.spec.js`.
+- [x] Tom's 4 real past jobs added to `tests/1-estimator.spec.js` (12/6).
+- [ ] Ask Tom about the walkway price (see table above).
 - [ ] Connect Formspree/Stripe in test mode and confirm a real email and test payment arrive (see MAINTENANCE.md).
 
 ## Real people (layer 7)

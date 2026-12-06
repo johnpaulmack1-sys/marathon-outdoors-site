@@ -17,7 +17,7 @@ test(`${RUNS} random projects obey every pricing rule`, async ({ page }) => {
     const int = (a, b) => a + Math.floor(rnd() * (b - a + 1));
     const one = (xs) => xs[int(0, xs.length - 1)];
     const P = window.MO_PRICING;
-    const TYPES = ['patio', 'walkway', 'retaining', 'seating', 'steps', 'firepit', 'lighting', 'drainage', 'turf'];
+    const TYPES = ['patio', 'walkway', 'retaining', 'seating', 'steps', 'firepit', 'lighting'];
     const SLOPES = ['flat', 'gentle', 'steep'];
     const ACCESS = ['wide', 'narrow', 'none'];
     const randomAnswers = () => {
@@ -30,9 +30,8 @@ test(`${RUNS} random projects obey every pricing rule`, async ({ page }) => {
         d: {
           patioSize: one(['small', 'medium', 'large', 'custom']), patioL: int(1, 80), patioW: int(1, 80),
           walkLen: int(1, 300), walkWidth: one([3, 4, 5]),
-          wallLen: int(1, 300), wallHeight: one(['low', 'mid', 'tall']),
+          wallLen: int(1, 300), wallHeight: one(['low', 'mid', 'tall', 'xtall']),
           seatLen: int(1, 100), steps: int(1, 60), fixtures: int(1, 200),
-          drainLen: int(1, 500), crawl: rnd() < 0.5, turfKind: one(['turf', 'gravel']), turfSqFt: int(1, 3000),
         },
       };
     };
@@ -54,7 +53,7 @@ test(`${RUNS} random projects obey every pricing rule`, async ({ page }) => {
 
       // Bigger is never cheaper: +5 ft on every dimension.
       const big = clone(a);
-      for (const k of ['patioL', 'patioW', 'walkLen', 'wallLen', 'seatLen', 'drainLen', 'turfSqFt']) big.d[k] += 5;
+      for (const k of ['patioL', 'patioW', 'walkLen', 'wallLen', 'seatLen']) big.d[k] += 5;
       big.d.steps += 1; big.d.fixtures += 1;
       const eb = est(big);
       if (eb.low < e.low || eb.high < e.high) fail('a bigger project never costs less', a, `${money} → bigger $${eb.low}–$${eb.high}`);

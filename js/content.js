@@ -43,6 +43,7 @@
     document.querySelectorAll('[data-site="phone"]').forEach((el) => { el.textContent = site.phone; });
     document.querySelectorAll('[data-site="phone-link"]').forEach((el) => { el.href = telHref; });
     document.querySelectorAll('[data-site="email"]').forEach((el) => { el.textContent = site.email; });
+    document.querySelectorAll('[data-site="email-link"]').forEach((el) => { el.href = `mailto:${site.email}`; });
     document.querySelectorAll('[data-site="towns"]').forEach((el) => { el.textContent = site.townsServed; });
   }
 

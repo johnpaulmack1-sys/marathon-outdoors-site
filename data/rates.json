@@ -1,35 +1,33 @@
 {
-  "_note": "ESTIMATOR PRICES. SAMPLE NUMBERS until Tom provides his real ones. Every price is [low, high] in dollars. Change numbers only; keep the quotes, commas and brackets exactly as they are. Set demoPricing to false when Tom's real prices are in.",
+  "_note": "ESTIMATOR PRICES from Tom Nobles (pricing questionnaire, Dec 2026). Every price is [low, high] in dollars. Change numbers only; keep the quotes, commas and brackets exactly as they are. If you change a price, update the expected numbers in tests/1-estimator.spec.js.",
 
-  "demoPricing": true,
+  "demoPricing": false,
   "roundTo": 500,
-  "minimumJob": 5000,
+  "minimumJob": 3000,
 
-  "_materials_note": "Price per square foot for patios and walkways. Listed cheapest to most expensive; this is the order shown on screen. 'desc' is the small line under each choice.",
+  "_materials_note": "Installed price per square foot for patios and walkways, including the open-graded base. Listed cheapest to most expensive; this is the order shown on screen. Tom doesn't offer natural-stone patios or walkways. 'unsure' spans concrete pavers to premium pavers.",
   "materials": {
-    "gravel":   { "label": "Gravel",            "desc": "$ · relaxed, drains well", "perSqFt": [8, 14] },
-    "standard": { "label": "Concrete pavers",   "desc": "$ · durable, many colors", "perSqFt": [18, 26] },
-    "brick":    { "label": "Brick",             "desc": "$$ · classic, timeless",   "perSqFt": [22, 32] },
-    "premium":  { "label": "Premium pavers",    "desc": "$$ · modern, clean look",  "perSqFt": [24, 34] },
-    "natural":  { "label": "Natural stone",     "desc": "$$$ · one-of-a-kind",      "perSqFt": [30, 45] },
-    "unsure":   { "label": "I'm not sure yet",  "desc": "Tom will help you choose", "perSqFt": [18, 34] }
+    "gravel":   { "label": "Gravel",            "desc": "$ · relaxed, drains well",  "perSqFt": [8, 12] },
+    "standard": { "label": "Concrete pavers",   "desc": "$$ · durable, many colors", "perSqFt": [34, 37] },
+    "brick":    { "label": "Brick",             "desc": "$$ · classic, timeless",    "perSqFt": [34, 37] },
+    "premium":  { "label": "Premium pavers",    "desc": "$$$ · modern, clean look",  "perSqFt": [40, 50] },
+    "unsure":   { "label": "I'm not sure yet",  "desc": "Tom will help you choose",  "perSqFt": [34, 50] }
   },
-  "walkwayMultiplier": 1.1,
+  "_walkway_note": "Walkways cost about 15% more per square foot than patios.",
+  "walkwayMultiplier": 1.15,
 
-  "retainingWallPerFaceSqFt": [45, 75],
-  "seatingWallPerLinearFt": [90, 140],
+  "retainingWallPerFaceSqFt": [55, 75],
+  "_engineer_note": "Walls over 4.5 ft of exposed face need an engineer (engineering not included in the estimate).",
+  "engineerOverFt": 4.5,
+  "seatingWallPerLinearFt": [330, 500],
 
-  "stepEach": [400, 800],
-  "firePit": [2500, 5000],
-  "lightingPerFixture": [250, 400],
-  "lightingTransformer": [800, 1200],
-  "drainagePerLinearFt": [30, 55],
-  "crawlspaceDrainage": [3000, 6000],
-  "turfPerSqFt": [12, 18],
-  "gravelAreaPerSqFt": [6, 10],
-  "removalPerSqFt": [4, 8],
+  "stepEach": [700, 950],
+  "firePit": [3200, 5000],
+  "_lighting_note": "Per fixture, installed. Includes the transformer and controls.",
+  "lightingPerFixture": [280, 375],
+  "removalPerSqFt": [6, 9],
 
   "_site_note": "Multipliers for hard-to-reach or sloped yards. 1.25 means +25%. Applied to construction, not lighting.",
   "slope":  { "flat": 1, "gentle": 1.1, "steep": 1.25 },
-  "access": { "wide": 1, "narrow": 1.12, "none": 1.25 }
+  "access": { "wide": 1, "narrow": 1.12, "none": 1.5 }
 }

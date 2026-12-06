@@ -108,6 +108,6 @@ a student graduates. **Tom types in his own passwords. No passwords or secret ke
 
 | Person | Role | Contact |
 |---|---|---|
-| Tom Nobles | Owner, Marathon Outdoors | [Tom's business email / phone] |
+| Tom Nobles | Owner, Marathon Outdoors | (919) 665-7652 · MarathonOutdoorsNC@gmail.com |
 | John Paul Mack | Built the site (Fall 2026) | johnpaulmack1@gmail.com |
 | Mr. Govert | Course teacher | [school email] |

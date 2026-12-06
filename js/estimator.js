@@ -22,18 +22,17 @@
 
   // ---------- options ----------
   const TYPES = [
-    ['patio', 'Patio', 'Paver, stone or gravel patio'],
+    ['patio', 'Patio', 'Paver, brick or gravel patio'],
     ['walkway', 'Walkway', 'Path or front walk'],
     ['retaining', 'Retaining wall', 'Holds back a slope'],
     ['seating', 'Seating wall', 'Low wall around a patio'],
-    ['steps', 'Steps & stairs', 'Stone or paver steps'],
+    ['steps', 'Steps & stairs', 'Natural stone or paver steps'],
     ['firepit', 'Fire pit', 'Built-in fire feature'],
     ['lighting', 'Landscape lighting', 'Paths, walls, steps, accents'],
-    ['drainage', 'Drainage fix', 'Standing water or erosion'],
-    ['turf', 'Turf or gravel area', 'Artificial turf or gravel'],
   ];
   const PATIO_SIZES = { small: 120, medium: 320, large: 600 };
-  const WALL_HEIGHTS = { low: 1.5, mid: 2.5, tall: 3.5 };
+  // Wall height choices → feet of wall face used for pricing (length × height).
+  const WALL_HEIGHTS = { low: 1.5, mid: 2.5, tall: 3.75, xtall: 5.5 };
   const money = (n) => '$' + Math.round(n).toLocaleString('en-US');
 
   // ---------- state ----------
@@ -44,8 +43,7 @@
       walkLen: 30, walkWidth: 4,
       wallLen: 30, wallHeight: 'mid',
       seatLen: 16, steps: 4,
-      fixtures: 10, drainLen: 60, crawl: false,
-      turfKind: 'turf', turfSqFt: 300,
+      fixtures: 10,
     },
     material: 'standard',
     slope: 'flat', access: 'wide', removal: 'no', water: 'no',
@@ -96,15 +94,6 @@
     if (state.types.has('seating')) items.push([`Seating wall · ${d.seatLen} ft`, times(P.seatingWallPerLinearFt, d.seatLen)]);
     if (state.types.has('steps')) items.push([`Steps · ${d.steps}`, times(P.stepEach, d.steps)]);
     if (state.types.has('firepit')) items.push(['Fire pit', P.firePit]);
-    if (state.types.has('drainage')) {
-      let r = times(P.drainagePerLinearFt, d.drainLen);
-      if (d.crawl) r = [r[0] + P.crawlspaceDrainage[0], r[1] + P.crawlspaceDrainage[1]];
-      items.push([`Drainage · ${d.drainLen} ft${d.crawl ? ' + crawlspace' : ''}`, r]);
-    }
-    if (state.types.has('turf')) {
-      const rate = d.turfKind === 'turf' ? P.turfPerSqFt : P.gravelAreaPerSqFt;
-      items.push([`${d.turfKind === 'turf' ? 'Artificial turf' : 'Gravel area'} · ${d.turfSqFt} sq ft`, times(rate, d.turfSqFt)]);
-    }
     if (state.removal === 'yes') {
       const a = Math.max(patioArea, 200);   // assume at least 200 sq ft of old patio/concrete
       items.push([`Remove old patio/concrete · ~${a} sq ft`, times(P.removalPerSqFt, a)]);
@@ -116,9 +105,10 @@
     const siteExtra = [lo * (mult - 1), hi * (mult - 1)];
     lo *= mult; hi *= mult;
     if (state.types.has('lighting')) {
-      const r = [d.fixtures * P.lightingPerFixture[0] + P.lightingTransformer[0],
-                 d.fixtures * P.lightingPerFixture[1] + P.lightingTransformer[1]];
-      items.push([`Lighting · ${d.fixtures} fixtures + transformer`, r]);
+      // Tom's per-fixture price includes the transformer and controls.
+      const t = P.lightingTransformer || [0, 0];
+      const r = [d.fixtures * P.lightingPerFixture[0] + t[0], d.fixtures * P.lightingPerFixture[1] + t[1]];
+      items.push([`Lighting · ${d.fixtures} fixtures, transformer included`, r]);
       lo += r[0]; hi += r[1];
     }
     if (mult > 1) items.push([`Slope / access adjustment (+${Math.round((mult - 1) * 100)}%)`, siteExtra]);
@@ -144,7 +134,7 @@
     `<div class="q-chips" role="group">${list.map(([v, l]) =>
       `<button type="button" class="q-chip${cur === v ? ' is-on' : ''}" data-pick="${group}" data-value="${v}" aria-pressed="${cur === v}">${l}</button>`).join('')}</div>`;
   // Largest size the online estimator accepts for each box (bigger jobs: call Tom).
-  const MAX = { patioL: 150, patioW: 150, walkLen: 1000, wallLen: 1000, seatLen: 300, steps: 60, fixtures: 200, drainLen: 2000, turfSqFt: 20000 };
+  const MAX = { patioL: 150, patioW: 150, walkLen: 1000, wallLen: 1000, seatLen: 300, steps: 60, fixtures: 200 };
   // A number box with a caption saying exactly what to measure, and the unit next to the number.
   const num = (key, val, what, unit, min = 1, max = MAX[key] || 5000) =>
     `<label class="q-numfield"><span class="q-numcap">${what}</span>` +
@@ -173,15 +163,11 @@
         if (S.types.has('walkway')) h += field('Walkway', `<div class="q-row">${num('walkLen', d.walkLen, 'Walkway length, end to end', 'feet')}</div>` +
           `<div class="q-label q-sublabel">Walkway width</div>` + chips('d.walkWidth', [[3, '3 ft wide'], [4, '4 ft wide'], [5, '5 ft wide']], d.walkWidth));
         if (S.types.has('retaining')) h += field('Retaining wall', `<div class="q-row">${num('wallLen', d.wallLen, 'Wall length, along the ground', 'feet')}</div>` +
-          `<div class="q-label q-sublabel">Wall height, ground to top</div>` + chips('d.wallHeight', [['low', 'Under 2 ft'], ['mid', '2 to 3 ft'], ['tall', 'Over 3 ft']], d.wallHeight),
-          d.wallHeight === 'tall' ? 'Walls over 3–4 ft may need an engineer. Tom will confirm on site.' : '');
+          `<div class="q-label q-sublabel">Wall height you'll see, ground to top</div>` + chips('d.wallHeight', [['low', 'Under 2 ft'], ['mid', '2 to 3 ft'], ['tall', '3 to 4½ ft'], ['xtall', 'Over 4½ ft']], d.wallHeight),
+          d.wallHeight === 'xtall' ? `Walls over ${String(P.engineerOverFt || 4.5).replace('.5', '½')} ft tall need an engineer's design. That cost isn't in this estimate; Tom will go over it on site.` : '');
         if (S.types.has('seating')) h += field('Seating wall', `<div class="q-row">${num('seatLen', d.seatLen, 'Seating wall length', 'feet')}</div>`, 'Built at seat height, about 18–24 inches tall.');
         if (S.types.has('steps')) h += field('Steps', `<div class="q-row">${num('steps', d.steps, 'Number of steps (count each rise)', 'steps')}</div>`);
         if (S.types.has('lighting')) h += field('Lighting', `<div class="q-row">${num('fixtures', d.fixtures, 'Number of lights', 'lights')}</div>`, 'A typical front yard uses 8–15 lights.');
-        if (S.types.has('drainage')) h += field('Drainage', `<div class="q-row">${num('drainLen', d.drainLen, 'Length of drain line needed', 'feet')}</div>` +
-          `<div class="q-label q-sublabel">Wet crawlspace too?</div>` + chips('d.crawl', [[false, 'No'], [true, 'Yes, crawlspace too']], d.crawl));
-        if (S.types.has('turf')) h += field('Turf or gravel area', chips('d.turfKind', [['turf', 'Artificial turf'], ['gravel', 'Gravel']], d.turfKind) +
-          `<div class="q-row">${num('turfSqFt', d.turfSqFt, 'Area (length × width)', 'square feet')}</div>`, 'Example: a 20 × 15 ft area is 300 square feet.');
         if (S.types.has('firepit')) h += field('Fire pit', '<p class="q-note">Included. Tom will help you pick the style.</p>');
         return h;
       },
@@ -207,7 +193,7 @@
           field('How flat is the area?', chips('slope', [['flat', 'Flat'], ['gentle', 'Gentle slope'], ['steep', 'Steep']], S.slope)) +
           field('Can a small machine reach it?', chips('access', [['wide', 'Yes · 6 ft+ gate'], ['narrow', 'Narrow gate'], ['none', 'No access']], S.access)) +
           field('Project ZIP code', `<input class="q-input short" type="text" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="27511" value="${esc(z)}" data-text="zip">`,
-            inArea === true ? '<span class="q-ok">✓ In our service area</span>' : inArea === false ? 'That ZIP may be outside our usual area (Cary, Apex, Durham, Chapel Hill, Wake County). You can still continue.' : '');
+            inArea === true ? '<span class="q-ok">✓ In our service area</span>' : inArea === false ? `That ZIP may be outside our usual area (${esc(P.townsServed)}). You can still continue.` : '');
       },
       valid: () => /^\d{5}$/.test(S.zip.trim()) || 'Enter a 5-digit ZIP code.',
     },
@@ -235,7 +221,8 @@
         const ideas = [];
         if (needsMaterial() && S.material !== 'standard' && S.material !== 'gravel') {
           const e = estimate({ ...S, material: 'standard' });
-          ideas.push(['material:standard', 'Switch to concrete pavers', `Same layout, durable concrete pavers: ${money(e.low)} – ${money(e.high)}`]);
+          if (e.high < S.est.high)   // only offer it if it actually saves money
+            ideas.push(['material:standard', 'Switch to concrete pavers', `Same layout, durable concrete pavers: ${money(e.low)} – ${money(e.high)}`]);
         }
         const area = S.d.patioSize === 'custom' ? S.d.patioL * S.d.patioW : PATIO_SIZES[S.d.patioSize];
         const smaller = Object.keys(PATIO_SIZES).reverse().find((k) => PATIO_SIZES[k] < area);   // biggest preset that is still smaller

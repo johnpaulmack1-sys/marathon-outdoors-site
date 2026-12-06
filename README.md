@@ -6,8 +6,8 @@ Built by John Paul Mack as a class project in Fall 2026.
 It's a simple website: a few plain files, no special software needed. Anyone who can edit a text file can
 update prices, and anyone comfortable with basic HTML can update photos and reviews.
 
-> **Right now it's a demo.** The phone number and email are placeholders and the prices are sample numbers.
-> Quote requests (with photos) are emailed to John Paul's test inbox, and payment runs in Stripe test mode.
+> **Prices, phone, email and towns are Tom's own** (from his pricing questionnaire, December 2026).
+> While the site is being tested, quote requests (with photos) go to John Paul's test inbox, and payment runs in Stripe test mode.
 
 **Live site:** https://johnpaulmack1-sys.github.io/marathon-outdoors-site/
 
@@ -79,8 +79,8 @@ point to the mistake. (If a price file ever has a typo, the site doesn't go down
 and "Request a Quote" calls Tom instead of opening the estimator.)
 
 **Change a price.** Open `data/rates.json`. Every price is a range written as `[low, high]` in dollars,
-for example `"perSqFt": [18, 26]`. When Tom's real prices are in, change `"demoPricing": true` to `false`
-to remove the "sample pricing" note.
+for example `"perSqFt": [34, 37]`. Then update the expected numbers in `tests/1-estimator.spec.js` (or ask Claude Code to),
+so the automatic tests keep checking the math.
 
 **Change the phone number or email.** Open `data/site.json` and change `"phone"` or `"email"`. This updates the footer,
 the "Call Tom" button on phones and the estimator, all at once.

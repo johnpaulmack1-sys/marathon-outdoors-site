@@ -13,7 +13,8 @@ Goals: reposition Tom as a hardscaping + lighting specialist, explain his **open
 show real projects and Google reviews, and pre-screen consultation requests with a price estimator
 and a $150 consultation fee.
 
-Status: **class demo.** Contact info is placeholder, prices are samples. Requests email John Paul's test inbox via FormSubmit; Stripe (test mode) is wired in but waits for a Payment Link.
+Status: **class demo with Tom's real data.** Prices, phone (919) 665-7652, email and towns come from Tom's pricing questionnaire (12/6/2026).
+Quote requests still email John Paul's test inbox via FormSubmit (Tom wants them at MarathonOutdoorsNC@gmail.com once testing is done); Stripe (test mode) is wired in but waits for a Payment Link (Tom will create the account).
 
 Key dates: prototype review with Tom **12/7/2026** · final site **12/14/2026** · Tom's feedback **12/15/2026**.
 The full requirements live in the project's Solution Specification (`solution-spec.md`, not in this repo).
@@ -92,16 +93,20 @@ On phones (≤900px) a hamburger menu and a sticky "Call Tom / Request a Quote" 
   - At `estimate` the visitor answers "Does this work for your budget?":
     **yes** → contact → pay → done · **close** → `options` (cheaper material / smaller patio / phase it) → contact → pay
     · **no** → `over` (budget question; "send my info to Tom" with no fee, or start smaller).
-- Project types: patio, walkway, retaining wall, seating wall, steps, fire pit, lighting, drainage, turf/gravel.
+- Project types (Tom's services): patio, walkway, retaining wall, seating wall, steps, fire pit, lighting.
+  Tom does **not** offer drainage, artificial turf, or natural-stone patios/walkways (natural-stone steps yes).
+  Materials: gravel, concrete pavers, brick, premium pavers, "not sure".
 - **Math (`estimate()`):** sum each item's [low, high] range → multiply construction (not lighting) by
   slope × access multipliers → add lighting (per fixture + one transformer) → apply minimum job
   (low = max(low, min); high = max(high, min × 1.2)) → floor low / ceil high to `roundTo` ($500).
   This keeps every estimate a real range and guarantees bigger/harder jobs never show a lower price (fuzz-tested).
   Old-patio removal area is max(patio area, 200 sq ft).
 - Still hard-coded in estimator.js: patio preset sizes (small 120 / medium 320 / large 600 sq ft),
-  wall heights (1.5 / 2.5 / 3.5 ft), default input values, budget ranges, and `MAX` size limits per box
+  wall heights (under 2 / 2–3 / 3–4½ / over 4½ ft → 1.5 / 2.5 / 3.75 / 5.5 ft of face; "over 4½ ft" shows Tom's
+  engineer note from `rates.json` → `engineerOverFt`), default input values, budget ranges, and `MAX` size limits per box
   (patio sides 150 ft, walkway/wall 1,000 ft, 60 steps, 200 lights…). Phone comes from `P.phone` (site.json).
-- Drainage asks "Wet crawlspace too?" (adds `crawlspaceDrainage`).
+- Lighting is per fixture with the transformer included (Tom's pricing); `lightingTransformer` is optional.
+- "Switch to concrete pavers" is only suggested when it's actually cheaper (brick costs the same).
 - "Go a size smaller" suggests the largest preset that is actually smaller than the current patio, or nothing.
 - **Submit:** if `P.formEndpoint` is set, POSTs **multipart FormData** (fields + photos as `attachment`, `attachment2`…)
   to FormSubmit; success = HTTP OK and `success !== "false"`. Otherwise logs to the console (demo).
@@ -126,7 +131,7 @@ python3 -m http.server 8000     # then visit http://localhost:8000
 
 Commit and push to `main`; GitHub Pages republishes automatically (once Pages is enabled on `main` / root).
 **Bump the cache-buster** `?v=N` on `css/styles.css` and `js/content.js` in `index.html` whenever CSS or JS changes
-(currently `v=11`). content.js passes the same version to the scripts and data files it loads.
+(currently `v=12`). content.js passes the same version to the scripts and data files it loads.
 
 ## Testing
 
@@ -134,7 +139,7 @@ Tests live in `tests/` (Playwright). Every push to GitHub runs them all (Actions
 
 | File | Layer |
 |---|---|
-| `1-estimator.spec.js` | Hand-worked price table + bad-input checks. **Update expected numbers if rates.json changes.** |
+| `1-estimator.spec.js` | Hand-worked price table, **Tom's 4 real jobs** (estimate must overlap his price, middle within 25%), bad-input checks. **Update expected numbers if rates.json changes.** |
 | `2-fuzz.spec.js` | 5,000 random projects vs. rules that must always hold |
 | `3-personas.spec.js` + `personas.json` | 25 simulated customers through the whole journey |
 | `4-devices.spec.js` | No sideways scroll, menu, phone bar, reduced motion, screenshots per size |
@@ -167,7 +172,7 @@ When you fix a bug, add a test that would have caught it, and log it in `docs/TE
 - Keep the JSON files valid (no comments, no trailing commas). Notes for humans go in `"_note"` keys.
 - Never commit real credentials, API keys, or Stripe secret keys. Only the public Payment Link and Formspree URL go in `site.json`.
 - Never use live (real-money) Stripe mode in the class demo.
-- Never put Tom's real phone/email in the site without his OK (placeholders are intentional for the demo).
+- Tom approved his phone, email and towns for the site (12/6). Don't add other personal details without his OK.
 - Never copy Mulder Outdoors' text, logo, photos, or fonts — layout ideas only.
 - Never add a review that isn't a real Google review Tom approved.
 - Never remove the "estimate, not a quote" framing from the estimator.
@@ -184,10 +189,12 @@ most are scheduled for Phase 7 "Must-haves" (12/8–12/12). Remove each item her
 3. **Photos are hot-linked** from Tom's Squarespace site and Google (lh3.googleusercontent.com). If either changes, images break. Should be downloaded into `assets/img/`.
 4. **Dead-end links:** Outdoor Lighting "Learn More" → `#services` (same section); "View All Projects" and all project tiles → `#projects`. No gallery page or lightbox yet.
 5. **Single page only.** The spec's separate Estimator, Booking, Our Method, Reviews and Projects pages are sections or a pop-up here.
-6. Placeholder phone/email in `data/site.json` (one place now). Hero photos and the "5.0 on Google" hero line are still in index.html.
-7. Lighthouse and HTML-validator scores are report-only; read them in the Actions run's `lighthouse-report` artifact.
-8. "Remove old patio" has a price but no question asks it (`S.removal` is always "no").
-9. A second, older repo `johnpaulmack1-sys/Marathon-Outdoors` exists (last pushed 11/23). This repo is the live one.
+6. Hero photos and the "5.0 on Google" hero line are still in index.html (not data files).
+7. Tom's brick-walkway job (400 sq ft, $12–16k) prices lower than his brick rate + 15% walkway premium gives ($15.5–17.5k).
+   Ask Tom which is right before 12/14.
+8. Lighthouse and HTML-validator scores are report-only; read them in the Actions run's `lighthouse-report` artifact.
+9. "Remove old patio" has a price but no question asks it (`S.removal` is always "no").
+10. A second, older repo `johnpaulmack1-sys/Marathon-Outdoors` exists (last pushed 11/23). This repo is the live one.
 
 ## Ownership and accounts
 
