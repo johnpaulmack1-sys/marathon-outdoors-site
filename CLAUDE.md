@@ -14,7 +14,7 @@ show real projects and Google reviews, and pre-screen consultation requests with
 and a $150 consultation fee.
 
 Status: **class demo with Tom's real data.** Prices, phone (919) 665-7652, email and towns come from Tom's pricing questionnaire (12/6/2026).
-Quote requests go through a Google Apps Script mailer (`apps-script/Code.gs`) to John Paul's test inbox (Tom wants them at MarathonOutdoorsNC@gmail.com once testing is done); deployed 12/6 and set in `site.json` → `formEndpoint`; Stripe **test-mode** Payment Link is live (John Paul's Stripe account, 12/6); Tom will need his own account to take real payments.
+Quote requests go through a Google Apps Script mailer (`apps-script/Code.gs`) to John Paul's test inbox (Tom wants them at MarathonOutdoorsNC@gmail.com once testing is done); deployed 12/6, set in `site.json` → `formEndpoint`, and verified live (test email with photo received 12/6); Stripe **test-mode** Payment Link is live (John Paul's Stripe account, 12/6); Tom will need his own account to take real payments.
 
 Key dates: prototype review with Tom **12/7/2026** · final site **12/14/2026** · Tom's feedback **12/15/2026**.
 The full requirements live in the project's Solution Specification (`solution-spec.md`, not in this repo).
@@ -189,9 +189,7 @@ most are scheduled for Phase 7 "Must-haves" (12/8–12/12). Remove each item her
 
 1. **Address and timeline are never asked** (spec section 6). `S.c.address`, `S.timeline`, `S.removal`, `S.water` exist in state
    but no step collects them, and they're not sent.
-2. **Mailer deployment check:** the first deploy (12/6) answered "Script function not found: doGet", i.e. the deployed
-   version isn't the full Code.gs. Redeploy (Manage deployments → New version) and confirm the /exec URL says
-   "quote mailer is running". Stripe is test mode only.
+2. Stripe is test mode only; the end-to-end test payment (4242 card → return to `?paid=1`) still needs a manual run.
 3. **Photos are hot-linked** from Tom's Squarespace site and Google (lh3.googleusercontent.com). If either changes, images break. Should be downloaded into `assets/img/`.
 4. **Dead-end links:** Outdoor Lighting "Learn More" → `#services` (same section); "View All Projects" and all project tiles → `#projects`. No gallery page or lightbox yet.
 5. **Single page only.** The spec's separate Estimator, Booking, Our Method, Reviews and Projects pages are sections or a pop-up here.

@@ -3,6 +3,10 @@
 All notable changes to the Marathon Outdoors website. Newest first.
 Entries before 2026-12-03 were rebuilt from the git history.
 
+## 2026-12-06 — Live email test passed
+- Real request from the live site (patio + retaining wall, $15,000–17,500, one photo) arrived in the test inbox
+  from "Marathon Outdoors website" with every field, reference MO-MXCP1KSP and the photo attached.
+
 ## 2026-12-06 — Mailer URL connected
 - `site.json` → `formEndpoint` set to the deployed Apps Script `/exec` URL.
 

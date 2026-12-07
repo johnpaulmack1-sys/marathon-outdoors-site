@@ -75,6 +75,11 @@ Tom's pricing questionnaire listed 4 recent jobs. With his rates in the estimato
 All four overlap Tom's actual price. The walkway runs high because Tom's brick rate ($34–37) plus his "+15% for walkways"
 is more than that job cost; question for Tom at the review. Full local run after the update: **194 passed, 0 failed**.
 
+## 12/6: live email test
+The quote mailer (Google Apps Script, `apps-script/Code.gs`) replaced FormSubmit, whose activation failed twice
+because its server was down. A real request sent from the live site arrived in the inbox within seconds with all
+16 fields, the reference number and the attached photo. The mailer itself also has 7 automated tests (`tests/7-mailer.spec.js`).
+
 ## Known gaps (not built yet, from the spec)
 
 Request address and timeline (spec §6), the real Stripe test-mode Payment Link (C-9), gallery page/lightbox so "View All Projects" and "Learn More" go somewhere (P-2), budget
@@ -87,7 +92,8 @@ note (E-8), Tom's real prices (E-4). Each already has a placeholder test that wi
 - [ ] Real-people tests (layer 7) with 3–5 people, then Tom on his phone. Fill in the results table.
 - [x] Tom's 4 real past jobs added to `tests/1-estimator.spec.js` (12/6).
 - [ ] Ask Tom about the walkway price (see table above).
-- [ ] Connect Formspree/Stripe in test mode and confirm a real email and test payment arrive (see MAINTENANCE.md).
+- [x] Request email confirmed live (12/6).
+- [ ] Stripe test payment: pay with 4242 4242 4242 4242 and confirm it shows in Stripe with the MO- reference.
 
 ## Real people (layer 7)
 
