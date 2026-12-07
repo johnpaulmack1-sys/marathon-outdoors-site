@@ -3,6 +3,9 @@
 All notable changes to the Marathon Outdoors website. Newest first.
 Entries before 2026-12-03 were rebuilt from the git history.
 
+## 2026-12-06 — Mailer URL connected
+- `site.json` → `formEndpoint` set to the deployed Apps Script `/exec` URL.
+
 ## 2026-12-06 — Email switched to a Google Apps Script mailer
 - FormSubmit's activation kept failing (their server down), so requests now go to `apps-script/Code.gs`, a free Google
   Apps Script web app: it emails each request with photos attached (Reply-To = customer) and logs it in a Google Sheet
