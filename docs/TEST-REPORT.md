@@ -93,7 +93,7 @@ note (E-8), Tom's real prices (E-4). Each already has a placeholder test that wi
 - [x] Tom's 4 real past jobs added to `tests/1-estimator.spec.js` (12/6).
 - [ ] Ask Tom about the walkway price (see table above).
 - [x] Request email confirmed live (12/6).
-- [ ] Stripe test payment: pay with 4242 4242 4242 4242 and confirm it shows in Stripe with the MO- reference.
+- [x] Stripe test payment from the live site (4242 test card) completed and returned to the paid confirmation (12/6).
 
 ## Real people (layer 7)
 
