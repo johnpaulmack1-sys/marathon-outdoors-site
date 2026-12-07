@@ -1026,3 +1026,4 @@ textarea.q-input { resize: vertical; }
   .layer span { font-size: 12px; padding: 4px 6px; }
 }
 .tile-caption span { font-size: 15px; }
+.footer-contact a, .mb-call { white-space: nowrap; }   /* keep the phone number on one line */

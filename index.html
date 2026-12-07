@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Marathon Outdoors | Hardscaping & Outdoor Lighting in Cary, NC</title>
+  <title>Marathon Outdoors | Hardscaping &amp; Outdoor Lighting in Cary, NC</title>
   <meta name="description" content="Marathon Outdoors builds patios, retaining walls, walkways, steps, fire pits and outdoor lighting on an open-graded stone base in Cary, Apex, Raleigh, Durham and Chapel Hill, NC. Get a ballpark price online.">
   <link rel="stylesheet" href="css/styles.css?v=14">
   <!-- The first hero photo (lit steps at night, from above) starts downloading right away. Keep in sync with the first .slide. -->
@@ -19,7 +19,7 @@
 <body>
 
   <!-- ============ HEADER / NAV ============ -->
-  <header class="site-header" id="top">
+  <header class="site-header" id="top" aria-label="Site header">
     <a href="#top" class="header-logo" aria-label="Marathon Outdoors home">
       <img src="assets/img/logo.png" alt="Marathon Outdoors">
     </a>
@@ -31,7 +31,7 @@
       <a data-quote href="#quote" class="btn-outline">Request a Quote</a>
     </nav>
     <!-- Mobile menu button (shown on phones/tablets only) -->
-    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+    <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
       <span></span><span></span><span></span>
     </button>
   </header>
@@ -68,9 +68,9 @@
       </div>
 
       <div class="hero-dots" role="group" aria-label="Choose a hero photo">
-        <button class="dot is-active" aria-label="Photo 1" aria-current="true"></button>
-        <button class="dot" aria-label="Photo 2"></button>
-        <button class="dot" aria-label="Photo 3"></button>
+        <button type="button" class="dot is-active" aria-label="Photo 1" aria-current="true"></button>
+        <button type="button" class="dot" aria-label="Photo 2"></button>
+        <button type="button" class="dot" aria-label="Photo 3"></button>
       </div>
     </section>
 
@@ -175,8 +175,8 @@
       </div>
 
       <!-- Review cards are filled in from data/reviews.json by js/content.js. -->
-      <div class="review-grid" role="region" aria-label="Customer reviews" tabindex="0">
-      </div>
+      <section class="review-grid" aria-label="Customer reviews" tabindex="0">
+      </section>
 
       <div class="reviews-foot reveal">
         <a data-reviews="link" href="https://www.google.com/search?q=Marathon+Outdoors+LLC+Apex+NC+reviews" class="link-underline dark" target="_blank" rel="noopener">Read All Reviews on Google</a>
@@ -224,7 +224,7 @@
   </main>
 
   <!-- ============ FOOTER ============ -->
-  <footer class="site-footer">
+  <footer class="site-footer" aria-label="Site footer">
     <div class="footer-top">
       <img class="footer-logo" src="assets/img/logo.png" alt="Marathon Outdoors">
       <nav class="footer-nav" aria-label="Footer">
@@ -248,26 +248,26 @@
   </footer>
 
   <!-- Sticky action bar (phones only). The phone number comes from data/site.json. -->
-  <div class="mobile-bar" aria-label="Quick actions">
+  <nav class="mobile-bar" aria-label="Quick actions">
     <a data-site="phone-link" href="tel:9196657652" class="mb-call">Call Tom</a>
     <a data-quote href="#quote" class="mb-quote">Request a Quote</a>
-  </div>
+  </nav>
 
 
   <!-- ============ QUOTE ESTIMATOR (opened by any [data-quote] button) ============ -->
   <dialog id="quote-dialog" class="quote" aria-labelledby="q-title">
     <div class="q-shell">
-      <header class="q-head">
+      <div class="q-head">
         <img src="assets/img/logo.png" alt="Marathon Outdoors" class="q-logo">
         <span class="q-step">Step 1 of 5</span>
         <button type="button" class="q-close" aria-label="Close">&times;</button>
-      </header>
+      </div>
       <div class="q-bar" aria-hidden="true"><span></span></div>
       <div class="q-body"></div>
-      <footer class="q-foot">
+      <div class="q-foot">
         <button type="button" class="q-back">Back</button>
         <button type="button" class="q-next">Continue</button>
-      </footer>
+      </div>
     </div>
   </dialog>
 

@@ -89,6 +89,10 @@ because its server was down. A real request sent from the live site arrived in t
 | 16 | Dead-end links ("Learn More" on lighting, "View All Projects", project tiles) | Test that was waiting on this | Removed or pointed somewhere useful |
 | — | Repeated content: benefit cards repeating the diagram notes, owner fact list repeating his bio, two identical buttons | Review | Removed |
 
+Quality scans on GitHub: Lighthouse passed its 90+ checks for performance, accessibility, SEO and best practices
+(scores now print in the log). The HTML validator had 14 small markup errors that nobody saw because it was report-only;
+all fixed, and it's now a required check.
+
 New tests: opens at the top on the night-steps photo; no `#section` after clicking the menu; an old `#projects` link still
 opens at the top; no dead-end links. Local run: **214 passed, 0 failed**.
 

@@ -42,11 +42,20 @@ jobs:
           node-version: 20
       - run: npx --yes @lhci/cli@0.14.x autorun
         continue-on-error: true   # report only, for now: scores depend on Tom's hosted photos
+      - name: Print Lighthouse scores
+        if: always()
+        run: |
+          node -e '
+            const m = require("./.lighthouseci/manifest.json");
+            for (const r of m) console.log(r.isRepresentativeRun ? "Representative run:" : "Run:",
+              Object.entries(r.summary).map(([k, v]) => k + " " + Math.round(v * 100)).join(" · "));
+          ' || echo "No Lighthouse manifest found."
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: lighthouse-report
           path: .lighthouseci
+          include-hidden-files: true
           retention-days: 14
 
   html:
@@ -57,5 +66,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: npx --yes html-validate@8 index.html
-        continue-on-error: true   # report only, for now
+      - run: npx --yes html-validate@8 index.html   # must pass: fix any error it reports

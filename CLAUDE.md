@@ -205,7 +205,8 @@ most are scheduled for Phase 7 "Must-haves" (12/8–12/12). Remove each item her
 6. Hero photos and the "5.0 on Google" hero line are still in index.html (not data files).
 7. Tom's brick-walkway job (400 sq ft, $12–16k) prices lower than his brick rate + 15% walkway premium gives ($15.5–17.5k).
    Ask Tom which is right before 12/14.
-8. Lighthouse and HTML-validator scores are report-only; read them in the Actions run's `lighthouse-report` artifact.
+8. Lighthouse is report-only (scores print in the Actions log under "Print Lighthouse scores"; full report in the
+   `lighthouse-report` artifact). The HTML validator is a required check: keep `index.html` passing.
 9. "Remove old patio" has a price but no question asks it (`S.removal` is always "no").
 10. A second, older repo `johnpaulmack1-sys/Marathon-Outdoors` exists (last pushed 11/23). This repo is the live one.
 

@@ -13,6 +13,9 @@ Entries before 2026-12-03 were rebuilt from the git history.
   Hardscapes tags now match Tom's services; lighting card links to the estimator. Meta description mentions Raleigh.
 - User-test task card now asks for a paver patio (Tom doesn't do stone patios).
 - Tests: +4 (opens at top, no hash, old #projects link, no dead ends). 214 pass. Cache-buster `v=14`.
+- HTML validator: fixed all 14 errors (raw `&`, unlabeled header/footer landmarks, buttons without `type`, region role,
+  `aria-label` on a plain div) and made it a required check. Lighthouse scores now print in the GitHub log, and the
+  report uploads (hidden folder was being skipped).
 
 ## 2026-12-06 — Live Stripe test payment passed
 - John Paul paid the $150 test-mode link with Stripe's test card from the live site; it returned to the
