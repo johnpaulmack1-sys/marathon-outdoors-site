@@ -1027,3 +1027,7 @@ textarea.q-input { resize: vertical; }
 }
 .tile-caption span { font-size: 15px; }
 .footer-contact a, .mb-call { white-space: nowrap; }   /* keep the phone number on one line */
+
+/* ---------- speed: photos load only when needed (main.js adds .in-view / .ready) ---------- */
+.js .photo:not(.in-view) { background-image: none; }
+.js .hero-slides:not(.ready) .slide:not(:first-child) { background-image: none; }

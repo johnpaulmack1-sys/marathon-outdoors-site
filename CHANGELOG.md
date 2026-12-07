@@ -16,6 +16,8 @@ Entries before 2026-12-03 were rebuilt from the git history.
 - HTML validator: fixed all 14 errors (raw `&`, unlabeled header/footer landmarks, buttons without `type`, region role,
   `aria-label` on a plain div) and made it a required check. Lighthouse scores now print in the GitHub log, and the
   report uploads (hidden folder was being skipped).
+- Speed (Lighthouse performance was 81–84): photos lower on the page now download only as you scroll near them;
+  hero slides 2–3 wait until the first photo has loaded; Tom's bib photo lazy-loads. Cache-buster `v=15`.
 
 ## 2026-12-06 — Live Stripe test payment passed
 - John Paul paid the $150 test-mode link with Stripe's test card from the live site; it returned to the

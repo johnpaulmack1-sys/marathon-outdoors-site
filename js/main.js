@@ -73,10 +73,16 @@
     const img = new Image();
     let begun = false;
     const begin = () => { if (!begun) { begun = true; start(); } };
-    img.onload = img.onerror = begin;
-    setTimeout(begin, 8000);             // slow connection: start anyway
+    img.onload = img.onerror = () => { slidesWrap.classList.add('ready'); begin(); };   // now fetch slides 2 and 3
+    setTimeout(() => { slidesWrap.classList.add('ready'); begin(); }, 8000);   // slow connection: start anyway
     img.src = firstUrl;
-  } else start();
+  } else { slidesWrap.classList.add('ready'); start(); }
+
+  // 2b) Photos further down the page (services, projects, Tom) download only when they're about to scroll into view.
+  const photoObserver = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in-view'); photoObserver.unobserve(e.target); } });
+  }, { rootMargin: '800px 0px' }) : null;
+  document.querySelectorAll('.photo').forEach((el) => (photoObserver ? photoObserver.observe(el) : el.classList.add('in-view')));
 
   // 3) Scroll reveals: anything with .reveal fades up when it enters the screen
   const revealObserver = new IntersectionObserver((entries) => {
