@@ -1,13 +1,13 @@
 # Marathon Outdoors website: test report
 
 **Prepared by:** John Paul Mack · **Course:** Design Thinking with Claude and Claude Code (Mr. Govert)
-**Status:** DRAFT, first full run 2026-12-03. Final version due 2026-12-14.
+**Status:** DRAFT, first full run 2026-12-03, last updated 2026-12-06. Final version due 2026-12-14.
 
 ## Summary
 
 | | |
 |---|---|
-| Automated tests written | 6 test files covering layers 1–6 of the Maintenance and Testing Plan, plus a task card for layer 7 |
+| Automated tests written | 7 test files: layers 1–6 of the Maintenance and Testing Plan plus the email script, and a task card for layer 7 |
 | Local run (12/3, Chrome engine, 4 screen sizes) | **First run: 153 passed, 22 failed.** After fixes: **174 passed, 0 failed** |
 | Bugs found | **12** (plus 3 mistakes in tests) |
 | Bugs fixed | **12 of 12** |
@@ -80,9 +80,21 @@ The quote mailer (Google Apps Script, `apps-script/Code.gs`) replaced FormSubmit
 because its server was down. A real request sent from the live site arrived in the inbox within seconds with all
 16 fields, the reference number and the attached photo. The mailer itself also has 7 automated tests (`tests/7-mailer.spec.js`).
 
+## 12/6 overnight pass: opening position, legibility, cleanup
+| # | Problem | Found by | Fix |
+|---|---|---|---|
+| 13 | Site reopened at Projects instead of the hero: clicking a menu link added `#projects` to the address, so every refresh or reopen jumped there (3,000 px down on a laptop) | John Paul; reproduced with a script | Links scroll without changing the address; page always opens at the top; old `#projects` links open at the top too |
+| 14 | First hero photo (night steps from above) loaded late, so visitors could see a dark hero or the 2nd photo first | Review | Photo preloaded; slideshow waits for it |
+| 15 | Small labels hard to read (diagram labels 11 px, tags, review sources, captions, footer 12–14 px) | Legibility script (every text element measured at 375 px and 1440 px) | Raised to 13–16 px |
+| 16 | Dead-end links ("Learn More" on lighting, "View All Projects", project tiles) | Test that was waiting on this | Removed or pointed somewhere useful |
+| — | Repeated content: benefit cards repeating the diagram notes, owner fact list repeating his bio, two identical buttons | Review | Removed |
+
+New tests: opens at the top on the night-steps photo; no `#section` after clicking the menu; an old `#projects` link still
+opens at the top; no dead-end links. Local run: **214 passed, 0 failed**.
+
 ## Known gaps (not built yet, from the spec)
 
-Request address and timeline (spec §6), the real Stripe test-mode Payment Link (C-9), gallery page/lightbox so "View All Projects" and "Learn More" go somewhere (P-2), budget
+Request address and timeline (spec §6), the real Stripe test-mode Payment Link (C-9), gallery page/lightbox (P-2; the dead-end links were removed 12/6), budget
 note (E-8), Tom's real prices (E-4). Each already has a placeholder test that will be switched on when it's built.
 
 ## Still to do before 12/14

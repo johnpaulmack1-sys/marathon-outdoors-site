@@ -15,7 +15,7 @@ update prices, and anyone comfortable with basic HTML can update photos and revi
 
 One long page, top to bottom:
 
-1. **Welcome** – rotating project photos, "Enhanced Outdoor Living", and buttons to get a quote or see work
+1. **Welcome** – rotating project photos (starting with the lit steps at night), "Enhanced Outdoor Living", and buttons to get a quote or see work
 2. **Services** – Hardscapes and Outdoor Lighting
 3. **The Open-Graded Method** – an animated diagram showing why Tom's patios drain instead of trapping water
 4. **Reviews** – Tom's 5.0 Google rating and six real customer reviews
@@ -101,7 +101,9 @@ a `"caption"` (short description, also read aloud by screen readers) and a `"pho
 `assets/img/your-photo.jpg` if you put the file in the `assets/img` folder). The first four make up the home page grid.
 
 **Swap a hero (top of page) photo.** These are still in `index.html`; look for `class="slide"` and change the address
-inside `--img:url('...')` and the `aria-label` description next to it.
+inside `--img:url('...')` and the `aria-label` description next to it. The **first** slide is the photo visitors see when
+the site opens (right now: the lit steps at night, seen from above). If you change it, also change the matching address
+in the `<link rel="preload" …>` line near the top of `index.html`, so it keeps loading first.
 
 ## Tests
 

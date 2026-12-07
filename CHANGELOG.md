@@ -3,6 +3,17 @@
 All notable changes to the Marathon Outdoors website. Newest first.
 Entries before 2026-12-03 were rebuilt from the git history.
 
+## 2026-12-06 (night) — Opens at the top, legibility, cleanup
+- Fixed the site reopening at Projects: in-page links no longer add `#section` to the address; the page always opens
+  at the hero, even from an old `#projects` link (`#get-quote` still opens the estimator).
+- First hero photo (lit steps at night, from above) is preloaded, and the slideshow waits for it.
+- Legibility: diagram labels, tags, review sources, captions, footer and phone links enlarged (nothing important under 13px).
+- Removed repeated or dead content: 3 benefit cards (repeated the diagram notes), owner fact list (repeated his bio),
+  duplicate "Get an Estimate" button, dead "Learn More"/"View All Projects" links; project tiles are no longer fake links.
+  Hardscapes tags now match Tom's services; lighting card links to the estimator. Meta description mentions Raleigh.
+- User-test task card now asks for a paver patio (Tom doesn't do stone patios).
+- Tests: +4 (opens at top, no hash, old #projects link, no dead ends). 214 pass. Cache-buster `v=14`.
+
 ## 2026-12-06 — Live Stripe test payment passed
 - John Paul paid the $150 test-mode link with Stripe's test card from the live site; it returned to the
   "You're all set · $150 paid" screen. Email + payment flow now verified end to end.

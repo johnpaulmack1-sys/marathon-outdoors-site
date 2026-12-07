@@ -1,7 +1,7 @@
 # Marathon Outdoors website: handoff runbook
 
 For Tom, a future student, or a contractor. Everything you need to keep the site running.
-Last updated 2026-12-03.
+Last updated 2026-12-06.
 
 ## Where the site lives
 
@@ -33,6 +33,7 @@ Using Claude Code? Open it in the site folder (it reads `CLAUDE.md` automaticall
 | Change phone or email | `data/site.json` | `phone`, `email` (updates footer, phone bar and estimator) |
 | Add a project photo | `data/projects.json` | Copy one `{ … }` block, change title, caption, photo |
 | Add or update a review | `data/reviews.json` | Copy one review block; update `reviewCount` to match Google |
+| Change the first photo visitors see | `index.html` | First `class="slide"` in the hero **and** the `<link rel="preload">` near the top (same address) |
 | Change where requests go | `apps-script/Code.gs` (at script.google.com) | `SEND_TO`, then Deploy → Manage deployments → New version |
 | Turn on payments | `data/site.json` | Paste the Stripe Payment Link into `stripePaymentLink` |
 
@@ -57,7 +58,7 @@ Someone with the Stripe login does this (it takes about 10 minutes):
 
 ## Checking that requests and payments really arrive
 
-Do this after connecting Formspree or Stripe, and once a month after that.
+Do this after changing the mailer or Stripe link, and once a month after that.
 
 1. On the live site, run the estimator as a pretend customer with your own email and phone.
 2. **Email:** the request should arrive within a minute from "Marathon Outdoors website", with every field filled in and
