@@ -34,6 +34,37 @@ test('estimator fits the screen', async ({ page }, info) => {
   await page.screenshot({ path: `test-results/screens/${info.project.name}-estimator.png` });
 });
 
+test('the site opens at the top, on the night-steps hero photo', async ({ page }) => {
+  await openSite(page);
+  expect(await page.evaluate(() => scrollY)).toBe(0);
+  await expect(page.locator('.hero .slide.is-active')).toHaveAttribute('aria-label', /steps.*night.*from above/i);
+  await expect(page.locator('.hero')).toBeInViewport();
+});
+
+test('menu links don\'t leave #section in the address, so reopening starts at the top', async ({ page }) => {
+  await openSite(page);
+  if (page.viewportSize().width <= 900) await page.locator('.nav-toggle').click();
+  await page.locator('.main-nav a[href="#projects"]').click();
+  await expect(page.locator('#projects')).toBeInViewport();
+  expect(new URL(page.url()).hash).toBe('');
+  await page.reload();
+  await page.waitForFunction(() => !!window.MO_estimate);
+  await page.waitForTimeout(500);
+  expect(await page.evaluate(() => scrollY)).toBe(0);
+});
+
+test('an old link ending in #projects still opens at the top', async ({ browser }) => {
+  const page = await browser.newPage();
+  await openSite(page);
+  await page.goto('about:blank');
+  await page.goto('/#projects');
+  await page.waitForFunction(() => !!window.MO_estimate);
+  await page.waitForTimeout(800);
+  expect(await page.evaluate(() => scrollY)).toBe(0);
+  expect(new URL(page.url()).hash).toBe('');
+  await page.close();
+});
+
 test('every menu link can be reached and scrolls to its section', async ({ page }) => {
   await openSite(page);
   const isPhone = page.viewportSize().width <= 900;

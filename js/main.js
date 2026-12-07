@@ -31,6 +31,22 @@
   document.querySelectorAll('.main-nav a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
 
+  // 1c) On-page links (Projects, Services, See Our Work…) scroll smoothly WITHOUT adding #projects to the
+  //     address. Otherwise reopening or refreshing the page would jump back down to that section.
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || a.hasAttribute('data-quote') || e.defaultPrevented) return;
+    const id = a.getAttribute('href').slice(1);
+    const target = id && id !== 'top' ? document.getElementById(id) : null;
+    if (id && id !== 'top' && !target) return;
+    e.preventDefault();
+    const behavior = reduceMotion ? 'auto' : 'smooth';
+    if (target) target.scrollIntoView({ behavior, block: 'start' });
+    else window.scrollTo({ top: 0, behavior });
+  });
+  // Start at the hero even if the browser tried to restore an old position.
+  if (!location.hash) window.scrollTo(0, 0);
+
   // 2) Hero slideshow: cross-fades every 6 seconds; dots jump to a photo
   const slides = [...document.querySelectorAll('.hero .slide')];
   const dots = [...document.querySelectorAll('.hero-dots .dot')];
@@ -51,7 +67,16 @@
     timer = setInterval(() => show(current + 1), 6000);
   };
   dots.forEach((dot, i) => dot.addEventListener('click', () => { show(i); start(); }));
-  start();
+  // Don't move on from the first photo (the night steps) until it has loaded and been seen for 6 seconds.
+  const firstUrl = (getComputedStyle(slides[0]).getPropertyValue('--img').match(/url\(["']?([^"')]+)/) || [])[1];
+  if (firstUrl) {
+    const img = new Image();
+    let begun = false;
+    const begin = () => { if (!begun) { begun = true; start(); } };
+    img.onload = img.onerror = begin;
+    setTimeout(begin, 8000);             // slow connection: start anyway
+    img.src = firstUrl;
+  } else start();
 
   // 3) Scroll reveals: anything with .reveal fades up when it enters the screen
   const revealObserver = new IntersectionObserver((entries) => {

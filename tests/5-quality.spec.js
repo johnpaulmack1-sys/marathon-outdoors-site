@@ -51,8 +51,7 @@ test.describe('page basics', () => {
     expect(broken).toEqual([]);
   });
 
-  // Known "not built yet" (gallery page / lightbox). Remove .fixme when those links get real destinations.
-  test.fixme('"Learn more" / "View all" links take the visitor somewhere new', async ({ page }) => {
+  test('"Learn more"-style links take the visitor somewhere new (no dead ends)', async ({ page }) => {
     await openSite(page);
     // A link that points to the section it sits in looks like it does nothing when tapped.
     const selfLinks = await page.evaluate(() => [...document.querySelectorAll('a[href^="#"]:not([data-quote])')]

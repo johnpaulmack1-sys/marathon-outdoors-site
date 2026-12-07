@@ -4,10 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Marathon Outdoors | Hardscaping & Outdoor Lighting in Cary, NC</title>
-  <meta name="description" content="Marathon Outdoors builds patios, retaining walls, walkways, outdoor living spaces and outdoor lighting on an open-graded stone base in Cary, Apex, Durham and Chapel Hill, NC.">
-  <link rel="stylesheet" href="css/styles.css?v=13">
-  <!-- Turns on the scroll animations only when JavaScript runs -->
-  <script>document.documentElement.classList.add('js');</script>
+  <meta name="description" content="Marathon Outdoors builds patios, retaining walls, walkways, steps, fire pits and outdoor lighting on an open-graded stone base in Cary, Apex, Raleigh, Durham and Chapel Hill, NC. Get a ballpark price online.">
+  <link rel="stylesheet" href="css/styles.css?v=14">
+  <!-- The first hero photo (lit steps at night, from above) starts downloading right away. Keep in sync with the first .slide. -->
+  <link rel="preload" as="image" fetchpriority="high" href="https://images.squarespace-cdn.com/content/v1/65f473b0e1353c75dc67d899/5833d094-7065-40bc-8297-84f05008bb3a/Pam+Steps+Lighting.jpg?format=2500w">
+  <!-- Turns on the scroll animations only when JavaScript runs.
+       Always open at the top (hero): don't restore an old scroll position or jump to a #section left in the address. -->
+  <script>
+    document.documentElement.classList.add('js');
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    if (location.hash && location.hash !== '#get-quote') history.replaceState(null, '', location.pathname + location.search);
+  </script>
 </head>
 <body>
 
@@ -35,8 +42,9 @@
     <section class="hero" aria-label="Enhanced outdoor living">
       <!-- Hero slideshow: swap a photo by changing the --img url on a slide. -->
       <div class="hero-slides">
-        <!-- Photos are loaded from Marathon Outdoors' current site (marathonoutdoorsnc.com). -->
-        <div class="slide is-active" role="img" aria-label="Lit stone stairs and paver landings at night" style="--img:url('https://images.squarespace-cdn.com/content/v1/65f473b0e1353c75dc67d899/5833d094-7065-40bc-8297-84f05008bb3a/Pam+Steps+Lighting.jpg?format=2500w'); --pos:center 60%"></div>
+        <!-- Photos are loaded from Marathon Outdoors' current site (marathonoutdoorsnc.com).
+             The FIRST slide is the one visitors see on arrival: the bird's-eye night shot of the lit steps (Tom/John Paul's pick). -->
+        <div class="slide is-active" role="img" aria-label="Lit stone steps and paver landings at night, seen from above" style="--img:url('https://images.squarespace-cdn.com/content/v1/65f473b0e1353c75dc67d899/5833d094-7065-40bc-8297-84f05008bb3a/Pam+Steps+Lighting.jpg?format=2500w'); --pos:center 60%"></div>
         <div class="slide" role="img" aria-label="Front yard landscape lighting at night" style="--img:url('https://images.squarespace-cdn.com/content/v1/65f473b0e1353c75dc67d899/c6737a00-3f98-446c-b4c2-1e24a756b4c6/Pam+Front+House+Lighting.JPG?format=2500w')"></div>
         <div class="slide" role="img" aria-label="Paver patio with fire pit and seating wall" style="--img:url('https://images.squarespace-cdn.com/content/v1/65f473b0e1353c75dc67d899/b3ac4c7a-02c4-42c7-b710-ab89f88c3330/Project+1+Pre-Completion+Wall+and+Fire+Pit+Detail.JPG?format=2500w')"></div>
       </div>
@@ -77,11 +85,11 @@
           <div class="photo" role="img" aria-label="Paver patio with steps and seating wall" style="--img:url('https://images.squarespace-cdn.com/content/v1/65f473b0e1353c75dc67d899/719923dd-8df9-4a46-b848-27bc4f26b606/Colberg+Steps.JPG?format=1500w')"></div>
           <div class="service-body">
             <h3 class="card-title">Hardscapes</h3>
-            <p>Patios, retaining walls, walkways and outdoor living spaces, built on an open-graded stone base that drains water instead of trapping it.</p>
+            <p>Paver, brick and gravel patios, walkways, retaining walls and steps, all built on an open-graded stone base that drains.</p>
             <ul class="tag-list">
-              <li>Patios</li><li>Retaining walls</li><li>Walkways</li><li>Outdoor living</li>
+              <li>Patios</li><li>Walkways</li><li>Retaining walls</li><li>Seating walls</li><li>Steps</li><li>Fire pits</li>
             </ul>
-            <a href="#method" class="link-underline dark">Learn More</a>
+            <a href="#method" class="link-underline dark">How We Build</a>
           </div>
         </article>
 
@@ -93,7 +101,7 @@
             <ul class="tag-list">
               <li>Paths</li><li>Walls</li><li>Steps</li><li>Accents</li>
             </ul>
-            <a href="#services" class="link-underline dark">Learn More</a>
+            <a data-quote href="#quote" class="link-underline dark">Price Your Lighting</a>
           </div>
         </article>
       </div>
@@ -151,20 +159,6 @@
         </figure>
       </div>
 
-      <div class="benefits">
-        <div class="benefit reveal" style="--d:0">
-          <h3>Drains naturally</h3>
-          <p>Water moves down through the stone instead of building up under your patio.</p>
-        </div>
-        <div class="benefit reveal" style="--d:1">
-          <h3>Stays put</h3>
-          <p>Less trapped water means less shifting when the ground freezes and thaws.</p>
-        </div>
-        <div class="benefit reveal" style="--d:2">
-          <h3>Won't settle</h3>
-          <p>A strong, stable stone base that holds its shape over time.</p>
-        </div>
-      </div>
     </section>
 
     <!-- ============ 4. REVIEWS ============ -->
@@ -191,9 +185,8 @@
 
     <!-- ============ 5. PROJECTS ============ -->
     <section class="projects band-dark" id="projects">
-      <div class="section-head row reveal">
+      <div class="section-head reveal">
         <h2 class="section-title">Projects</h2>
-        <a href="#projects" class="link-underline">View All Projects</a>
       </div>
 
       <!-- Project tiles are filled in from data/projects.json by js/content.js. -->
@@ -216,12 +209,6 @@
         <p class="lead">Tom Nobles grew up in Cary, North Carolina, and developed an interest in landscaping through mowing lawns and taking on landscaping projects while in college.</p>
         <p>He went on to <strong>graduate from UNC Charlotte with an engineering degree</strong>, where he also <strong>ran Division I cross country</strong> and track. His passion for running continued beyond college, eventually earning him a <strong>qualifying time for the U.S. Olympic Marathon Trials</strong> (2020).</p>
         <p>After working in engineering, Tom decided to turn his entrepreneurial interests and passion for outdoor design into a business. In 2022, he <strong>founded Marathon Outdoors</strong>, combining his technical background, hands-on experience, and attention to detail to create beautiful, functional outdoor spaces.</p>
-        <ul class="owner-facts">
-          <li><strong>Olympic Marathon Trials Qualifier</strong><span>2020 U.S. Olympic Trials</span></li>
-          <li><strong>Founded Marathon Outdoors</strong><span>2022 · Cary &amp; Apex, NC</span></li>
-          <li><strong>Ran D1 Cross Country at UNC Charlotte</strong></li>
-          <li><strong>UNC Charlotte Engineering Graduate</strong></li>
-        </ul>
         <a data-quote href="#quote" class="btn-solid">Request a Quote</a>
       </div>
     </section>
@@ -231,8 +218,7 @@
       <h2 class="cta-title reveal">Let's build something<br>that lasts.</h2>
       <p class="cta-text reveal" style="--d:1">Tell us about your project. Consultations are $150, credited toward your project if you hire us.</p>
       <div class="hero-links reveal" style="--d:2">
-        <a data-quote href="#quote" class="link-underline">Request a Quote</a>
-        <a data-quote href="#quote" class="link-underline">Get an Estimate</a>
+        <a data-quote href="#quote" class="link-underline">Get Your Estimate</a>
       </div>
     </section>
   </main>
@@ -286,6 +272,6 @@
   </dialog>
 
   <!-- content.js reads the files in /data, fills the page, then loads estimator.js and main.js. -->
-  <script src="js/content.js?v=13"></script>
+  <script src="js/content.js?v=14"></script>
 </body>
 </html>

@@ -13,7 +13,7 @@ Testing layer 7: "what simulation can't catch." Run with 3–5 classmates or par
 
 ## ✂ Task card (hand this to the tester)
 
-> You and your family want a new stone patio behind your house, about **12 feet by 16 feet**.
+> You and your family want a new paver patio behind your house, about **12 feet by 16 feet**.
 > You live in **Cary, NC (ZIP 27511)**.
 >
 > Use this website to **find out roughly what it might cost**, then **request a consultation** with the company.
@@ -32,7 +32,7 @@ Tester: ______________  Phone/browser: ______________  Date: ________
 | Found "Request a Quote" (seconds: ____) | |
 | Picked the project type | |
 | Entered the size (did they find "I know my size"?) | |
-| Picked a material ("stone" = natural stone?) | |
+| Picked a material (pavers) | |
 | Understood the price range shown | |
 | Answered "does this work for your budget?" | |
 | Filled in contact info | |

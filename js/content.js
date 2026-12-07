@@ -74,10 +74,10 @@
   if (projects) {
     const delay = [0, 1, 1, 2];   // stagger used by the 4-tile layout
     tiles.innerHTML = projects.projects.map((p, i) =>
-      `<a href="#projects" class="tile t${(i % 4) + 1} reveal" style="--d:${delay[i % 4]}">
+      `<div class="tile t${(i % 4) + 1} reveal" style="--d:${delay[i % 4]}">
          <div class="photo dark" role="img" aria-label="${esc(p.caption)}" style="--img:url('${esc(p.photo)}')"></div>
          <div class="tile-caption"><h3>${esc(p.title)}</h3><span>${esc(p.caption)}</span></div>
-       </a>`).join('');
+       </div>`).join('');
   } else problem(tiles, 'project photos');
 
   // ---------- estimator settings ----------
