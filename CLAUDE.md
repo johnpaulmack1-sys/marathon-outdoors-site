@@ -140,7 +140,7 @@ python3 -m http.server 8000     # then visit http://localhost:8000
 
 Commit and push to `main`; GitHub Pages republishes automatically (once Pages is enabled on `main` / root).
 **Bump the cache-buster** `?v=N` on `css/styles.css` and `js/content.js` in `index.html` whenever CSS or JS changes
-(currently `v=13`). content.js passes the same version to the scripts and data files it loads.
+(currently `v=15`). content.js passes the same version to the scripts and data files it loads.
 
 ## Testing
 
@@ -177,6 +177,8 @@ When you fix a bug, add a test that would have caught it, and log it in `docs/TE
 - Legibility: body text ≥ 16px; labels in the condensed Antonio font ≥ 14px (diagram layer chips 12–13px minimum).
   Don't add new small gray text; check with `tests/5-quality` and a phone-size screenshot.
 - In-page links are plain `<a href="#id">`; `main.js` handles the smooth scroll. Never rely on the URL hash for state.
+- Speed: `.photo` backgrounds load only when `main.js` adds `.in-view` (800px before they scroll in); hero slides 2–3
+  wait for `.hero-slides.ready`. New photo blocks should use `.photo` so they lazy-load too.
 - Hero: the **first** `.slide` is what visitors see on arrival. If you change it, update the `<link rel="preload">` URL in `<head>` too.
 
 ## Never do
@@ -205,7 +207,7 @@ most are scheduled for Phase 7 "Must-haves" (12/8–12/12). Remove each item her
 6. Hero photos and the "5.0 on Google" hero line are still in index.html (not data files).
 7. Tom's brick-walkway job (400 sq ft, $12–16k) prices lower than his brick rate + 15% walkway premium gives ($15.5–17.5k).
    Ask Tom which is right before 12/14.
-8. Lighthouse is report-only (scores print in the Actions log under "Print Lighthouse scores"; full report in the
+8. Lighthouse is report-only (12/6: performance 98–100, accessibility 100, best practices 96, SEO 100; scores print in the Actions log under "Print Lighthouse scores"; full report in the
    `lighthouse-report` artifact). The HTML validator is a required check: keep `index.html` passing.
 9. "Remove old patio" has a price but no question asks it (`S.removal` is always "no").
 10. A second, older repo `johnpaulmack1-sys/Marathon-Outdoors` exists (last pushed 11/23). This repo is the live one.
