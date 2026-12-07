@@ -10,7 +10,7 @@ Last updated 2026-12-03.
 | Code | GitHub: `johnpaulmack1-sys/marathon-outdoors-site` | **Move to Tom's account** (see "Accounts" below) |
 | Hosting | GitHub Pages, from the `main` branch | Same GitHub account |
 | Address | `https://<account>.github.io/marathon-outdoors-site/` (class demo, no custom domain) | — |
-| Request emails | FormSubmit (free, no account), currently to johnpaulmack1@gmail.com for the demo | Switch to Tom's email |
+| Request emails | Google Apps Script (`apps-script/Code.gs`) → email with photos + Google Sheet log; to johnpaulmack1@gmail.com for the demo | Move the script to Tom's Google account (or change `SEND_TO`) |
 | $150 payments | Stripe Payment Link, **test mode**, connected 12/6 (John Paul's Stripe account) | Move to Tom's Stripe account to go live |
 | Photos | Tom's Squarespace site + Google reviews (linked, not copied) | Tom |
 
@@ -33,7 +33,7 @@ Using Claude Code? Open it in the site folder (it reads `CLAUDE.md` automaticall
 | Change phone or email | `data/site.json` | `phone`, `email` (updates footer, phone bar and estimator) |
 | Add a project photo | `data/projects.json` | Copy one `{ … }` block, change title, caption, photo |
 | Add or update a review | `data/reviews.json` | Copy one review block; update `reviewCount` to match Google |
-| Change where requests go | `data/site.json` | `formEndpoint`: `https://formsubmit.co/ajax/<email>`, then click "Activate Form" in that inbox once |
+| Change where requests go | `apps-script/Code.gs` (at script.google.com) | `SEND_TO`, then Deploy → Manage deployments → New version |
 | Turn on payments | `data/site.json` | Paste the Stripe Payment Link into `stripePaymentLink` |
 
 Typo in a data file? Paste it into jsonlint.com to find it. The site stays up meanwhile: photos and reviews still
@@ -60,8 +60,9 @@ Someone with the Stripe login does this (it takes about 10 minutes):
 Do this after connecting Formspree or Stripe, and once a month after that.
 
 1. On the live site, run the estimator as a pretend customer with your own email and phone.
-2. **Email:** the request should arrive within a minute from FormSubmit, with every field filled in and any photos
-   attached. Check the spam folder if not. (Brand-new address? The first try sends an "Activate Form" email instead.)
+2. **Email:** the request should arrive within a minute from "Marathon Outdoors website", with every field filled in and
+   any photos attached, and a new row should appear in the "Marathon Outdoors – Quote Requests" Google Sheet.
+   Nothing? Open the script at script.google.com → **Executions** to see the error.
 3. **Payment (test mode):** pay with Stripe's test card `4242 4242 4242 4242`, any future date, any CVC.
    It should show in Stripe's **test** dashboard. No real money moves in test mode.
 4. Taking real payments needs Tom's own live Stripe account. That's his decision and his cost.
@@ -92,7 +93,7 @@ a student graduates. **Tom types in his own passwords. No passwords or secret ke
 - [ ] GitHub repo transferred to Tom's account or a "Marathon Outdoors" organization; John Paul added as collaborator
       (repo → Settings → General → Transfer ownership).
 - [ ] GitHub Pages turned on in the new owner's repo (Settings → Pages → Branch: `main`, folder `/ (root)`).
-- [ ] Request emails switched to Tom's business email (FormSubmit, activated from his inbox).
+- [ ] Quote mailer moved to Tom's Google account (paste `apps-script/Code.gs` into his script.google.com, deploy, update `formEndpoint`) or `SEND_TO` changed to his email.
 - [ ] Stripe account in Tom's name (test mode for the demo).
 - [ ] Optional later: a custom domain (e.g. from Squarespace or Google Domains successor), in Tom's name.
 - [ ] Project photos downloaded into `assets/img/` so the site doesn't depend on the old Squarespace site.

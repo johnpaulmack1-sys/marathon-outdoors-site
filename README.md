@@ -7,7 +7,7 @@ It's a simple website: a few plain files, no special software needed. Anyone who
 update prices, and anyone comfortable with basic HTML can update photos and reviews.
 
 > **Prices, phone, email and towns are Tom's own** (from his pricing questionnaire, December 2026).
-> While the site is being tested, quote requests (with photos) go to John Paul's test inbox, and payment runs in Stripe test mode.
+> While the site is being tested, quote requests (with photos) go to John Paul's test inbox and a Google Sheet, and payment runs in Stripe test mode.
 
 **Live site:** https://johnpaulmack1-sys.github.io/marathon-outdoors-site/
 
@@ -85,9 +85,9 @@ so the automatic tests keep checking the math.
 **Change the phone number or email.** Open `data/site.json` and change `"phone"` or `"email"`. This updates the footer,
 the "Call Tom" button on phones and the estimator, all at once.
 
-**Change where requests are emailed.** In `data/site.json`, `"formEndpoint"` is `https://formsubmit.co/ajax/` followed by
-the email address. The first request to a new address sends an "Activate Form" email: click it once. That email also
-gives a random code you can use instead of the address so it isn't visible on the site.
+**Change where requests are emailed.** Requests are sent by a small Google Apps Script (`apps-script/Code.gs`), which
+also adds each one to a Google Sheet. To change who gets them, open the script at script.google.com, change `SEND_TO`,
+Save, then **Deploy → Manage deployments → edit → New version → Deploy**. The web address in `data/site.json` stays the same.
 
 **Turn on the $150 payment.** Create a Stripe Payment Link (steps in `docs/MAINTENANCE.md`), then paste it into
 `"stripePaymentLink"` in `data/site.json`.

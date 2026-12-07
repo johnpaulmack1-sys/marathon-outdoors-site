@@ -14,7 +14,7 @@ show real projects and Google reviews, and pre-screen consultation requests with
 and a $150 consultation fee.
 
 Status: **class demo with Tom's real data.** Prices, phone (919) 665-7652, email and towns come from Tom's pricing questionnaire (12/6/2026).
-Quote requests still email John Paul's test inbox via FormSubmit (Tom wants them at MarathonOutdoorsNC@gmail.com once testing is done); Stripe **test-mode** Payment Link is live (John Paul's Stripe account, 12/6); Tom will need his own account to take real payments.
+Quote requests go through a Google Apps Script mailer (`apps-script/Code.gs`) to John Paul's test inbox (Tom wants them at MarathonOutdoorsNC@gmail.com once testing is done); it's waiting to be deployed (formEndpoint empty = demo mode); Stripe **test-mode** Payment Link is live (John Paul's Stripe account, 12/6); Tom will need his own account to take real payments.
 
 Key dates: prototype review with Tom **12/7/2026** · final site **12/14/2026** · Tom's feedback **12/15/2026**.
 The full requirements live in the project's Solution Specification (`solution-spec.md`, not in this repo).
@@ -24,9 +24,11 @@ The full requirements live in the project's Solution Specification (`solution-sp
 - Plain **HTML + CSS + vanilla JavaScript**. No framework, no build step, no package manager, no database.
 - Hosting: **GitHub Pages** from `main` of `johnpaulmack1-sys/marathon-outdoors-site` →
   https://johnpaulmack1-sys.github.io/marathon-outdoors-site/
-- Email: **FormSubmit** (free, no account; emails attached photos, 10 MB total). Endpoint in `site.json`:
-  `https://formsubmit.co/ajax/<email or alias>`. First submission sends an activation email; until it's clicked, sends fail.
-  (Chosen over Formspree because Formspree's free plan has no file uploads.)
+- Email: **Google Apps Script web app** (`apps-script/Code.gs`, deployed from John Paul's Google account). It emails each
+  request with photos attached (Reply-To = customer) and logs a row in the "Marathon Outdoors – Quote Requests" Google Sheet.
+  Web app URL (`…/exec`) goes in `site.json` → `formEndpoint`; recipient is `SEND_TO` in Code.gs. Free (~100 emails/day).
+  History: FormSubmit was tried 12/5–12/6 but its activation kept failing (server down, Cloudflare 521); Formspree's
+  free plan can't attach photos.
 - Payment: **Stripe Payment Link** in test mode ($150). Paste the link into `site.json` → `stripePaymentLink`.
 
 ## File map
@@ -58,6 +60,7 @@ playwright.config.js  Test browsers/sizes. package.json  Test packages only (the
 lighthouserc.json, .htmlvalidate.json   Settings for those two scans.
 docs/MAINTENANCE.md   Handoff runbook.  docs/TEST-REPORT.md  Test results (due 12/14).
 docs/USER-TEST-CARD.md  Task card + observer sheet for real-person tests.
+apps-script/Code.gs  The quote-request mailer (Google Apps Script). Setup steps are at the top of the file.
 README.md           Human-facing guide.  CHANGELOG.md  Dated history.  CLAUDE.md  This file.
 ```
 
@@ -108,11 +111,12 @@ On phones (≤900px) a hamburger menu and a sticky "Call Tom / Request a Quote" 
 - Lighting is per fixture with the transformer included (Tom's pricing); `lightingTransformer` is optional.
 - "Switch to concrete pavers" is only suggested when it's actually cheaper (brick costs the same).
 - "Go a size smaller" suggests the largest preset that is actually smaller than the current patio, or nothing.
-- **Submit:** if `P.formEndpoint` is set, POSTs **multipart FormData** (fields + photos as `attachment`, `attachment2`…)
-  to FormSubmit; success = HTTP OK and `success !== "false"`. Otherwise logs to the console (demo).
+- **Submit:** if `P.formEndpoint` is set, POSTs **JSON as `text/plain`** (no CORS preflight; Apps Script can't answer one):
+  the fields + `_honey` + `photoFiles: [{name, type, data(base64)}]`; success = HTTP OK and `ok === true`.
+  Otherwise logs to the console (demo).
   Each request gets a reference `MO-XXXX` (`S.id`), also passed to Stripe as `client_reference_id`.
   Sends **once**: Continue/Enter are ignored while sending, and an identical request isn't resent after Back.
-  Hidden honeypot `_honey` (`S.hp`, FormSubmit's name): if filled, nothing is sent but the bot sees success.
+  Hidden honeypot `_honey` (`S.hp`): if filled, nothing is sent; Code.gs also ignores requests with `_honey` set.
   Phone must be digits/spaces/( ) - . + with 10–11 digits.
 - **Pay:** if `P.stripePaymentLink` is set, the button goes to Stripe **in the same tab** with `prefilled_email` and
   `client_reference_id`, after saving the summary in `sessionStorage` (`mo-booking`). The Payment Link must redirect to
@@ -131,7 +135,7 @@ python3 -m http.server 8000     # then visit http://localhost:8000
 
 Commit and push to `main`; GitHub Pages republishes automatically (once Pages is enabled on `main` / root).
 **Bump the cache-buster** `?v=N` on `css/styles.css` and `js/content.js` in `index.html` whenever CSS or JS changes
-(currently `v=12`). content.js passes the same version to the scripts and data files it loads.
+(currently `v=13`). content.js passes the same version to the scripts and data files it loads.
 
 ## Testing
 
@@ -144,12 +148,13 @@ Tests live in `tests/` (Playwright). Every push to GitHub runs them all (Actions
 | `3-personas.spec.js` + `personas.json` | 25 simulated customers through the whole journey |
 | `4-devices.spec.js` | No sideways scroll, menu, phone bar, reduced motion, screenshots per size |
 | `5-quality.spec.js` | SEO basics, alt text, links, ARIA, labels, data-file sanity, axe (if installed), outside links |
-| `6-form.spec.js` | Required fields, send-once, form-service-down, honeypot, injection, huge input |
+| `6-form.spec.js` | Required fields, send-once, form-service-down, honeypot, injection, huge input, photos, Stripe redirect/return |
+| `7-mailer.spec.js` | Runs `apps-script/Code.gs` with stand-ins for Gmail/Sheets: email + attachments, reply-to, sheet log, honeypot, bad input |
 
 Run: `npm install && npx playwright install && npx playwright test`. Without internet set `OFFLINE=1`
 (skips outside-link checks). With only a system Chrome: `CHROME_PATH=/path/to/chrome npx playwright test`.
 `test.fixme(...)` marks spec items not built yet. When you build one, replace the fixme with a real test.
-Tests reach the price math through `window.MO_estimate(answers)` and fake the form service at `https://formspree.test/...`.
+Tests reach the price math through `window.MO_estimate(answers)` and fake the mailer at `https://script.google.test/...`.
 When you fix a bug, add a test that would have caught it, and log it in `docs/TEST-REPORT.md`.
 
 ## Coding conventions
@@ -170,7 +175,7 @@ When you fix a bug, add a test that would have caught it, and log it in `docs/TE
 - **Never put prices, contact details, reviews or project photos in code.** They live in `data/*.json`.
   New content Tom might change goes in a data file too.
 - Keep the JSON files valid (no comments, no trailing commas). Notes for humans go in `"_note"` keys.
-- Never commit real credentials, API keys, or Stripe secret keys. Only the public Payment Link and Formspree URL go in `site.json`.
+- Never commit real credentials, API keys, or Stripe secret keys. Only the public Payment Link and the Apps Script `/exec` URL go in `site.json`.
 - Never use live (real-money) Stripe mode in the class demo.
 - Tom approved his phone, email and towns for the site (12/6). Don't add other personal details without his OK.
 - Never copy Mulder Outdoors' text, logo, photos, or fonts — layout ideas only.
@@ -184,8 +189,8 @@ most are scheduled for Phase 7 "Must-haves" (12/8–12/12). Remove each item her
 
 1. **Address and timeline are never asked** (spec section 6). `S.c.address`, `S.timeline`, `S.removal`, `S.water` exist in state
    but no step collects them, and they're not sent.
-2. **FormSubmit activation pending:** the "Activate Form" link hit a FormSubmit outage (Cloudflare 521) on 12/6; retry it.
-   Afterwards swap the public email in `site.json` for FormSubmit's random alias. Stripe is test mode only (no live link).
+2. **Mailer not deployed yet:** deploy `apps-script/Code.gs` (steps at the top of the file), paste the `/exec` URL into
+   `site.json` → `formEndpoint`. Until then the site runs in demo mode (requests aren't sent). Stripe is test mode only.
 3. **Photos are hot-linked** from Tom's Squarespace site and Google (lh3.googleusercontent.com). If either changes, images break. Should be downloaded into `assets/img/`.
 4. **Dead-end links:** Outdoor Lighting "Learn More" → `#services` (same section); "View All Projects" and all project tiles → `#projects`. No gallery page or lightbox yet.
 5. **Single page only.** The spec's separate Estimator, Booking, Our Method, Reviews and Projects pages are sections or a pop-up here.

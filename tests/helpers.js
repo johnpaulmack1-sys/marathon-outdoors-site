@@ -4,7 +4,7 @@ const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
 const readData = (name) => JSON.parse(fs.readFileSync(path.join(ROOT, 'data', `${name}.json`), 'utf8'));
-const FORM_URL = 'https://formsubmit.test/ajax/test@example.com';
+const FORM_URL = 'https://script.google.test/macros/s/TEST/exec';
 
 // A 1×1 gray PNG used in place of photos from Squarespace/Google, so tests are fast and don't depend on those sites.
 const PIXEL = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mOMrwcAAWMBGwJQ0d0AAAAASUVORK5CYII=', 'base64');
@@ -14,10 +14,10 @@ const PIXEL = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQ
  *   site:      values merged into data/site.json (e.g. a fake formEndpoint)
  *   formDelay: ms the fake form service waits before answering
  *   formStatus: HTTP status the fake form service returns
- *   formReply: JSON the fake form service answers with (FormSubmit says {success:"true"})
+ *   formReply: JSON the fake mailer answers with (the Apps Script says {ok:true})
  * Returns { errors, posts } — console/page errors and every request "emailed to Tom".
  */
-async function openSite(page, { site = {}, formDelay = 0, formStatus = 200, formReply = { success: 'true' }, realImages = false } = {}) {
+async function openSite(page, { site = {}, formDelay = 0, formStatus = 200, formReply = { ok: true }, realImages = false } = {}) {
   const errors = [];
   const posts = [];
   page.on('pageerror', (e) => errors.push(`page error: ${e.message}`));
@@ -34,8 +34,8 @@ async function openSite(page, { site = {}, formDelay = 0, formStatus = 200, form
       await r.fulfill({ response: res, json });
     });
   }
-  await page.route('https://formsubmit.test/**', async (r) => {
-    posts.push(parseMultipart(r.request()));
+  await page.route('https://script.google.test/**', async (r) => {
+    posts.push(parseBody(r.request()));
     if (formDelay) await new Promise((res) => setTimeout(res, formDelay));
     await r.fulfill({ status: formStatus, json: formReply });
   });
@@ -45,23 +45,13 @@ async function openSite(page, { site = {}, formDelay = 0, formStatus = 200, form
   return { errors, posts };
 }
 
-/** Turn a multipart/form-data request into { field: value, ..., files: [{ field, filename, type, size }] }. */
-function parseMultipart(req) {
-  const type = req.headers()['content-type'] || '';
-  const raw = req.postDataBuffer() || Buffer.alloc(0);
-  const m = type.match(/boundary=(.+)$/);
-  if (!m) { try { return JSON.parse(raw.toString()); } catch { return { raw: raw.toString() }; } }
-  const out = { files: [] };
-  const parts = raw.toString('latin1').split(`--${m[1]}`).slice(1, -1);
-  for (const part of parts) {
-    const [head, ...rest] = part.split('\r\n\r\n');
-    const body = rest.join('\r\n\r\n').replace(/\r\n$/, '');
-    const name = (head.match(/name="([^"]+)"/) || [])[1];
-    const filename = (head.match(/filename="([^"]*)"/) || [])[1];
-    if (filename !== undefined) out.files.push({ field: name, filename, type: (head.match(/Content-Type: (.+)/i) || [])[1], size: Buffer.byteLength(body, 'latin1') });
-    else out[name] = Buffer.from(body, 'latin1').toString('utf8');
-  }
-  return out;
+/** What the site sent to the mailer: { field: value, ..., files: [{ filename, type, size }] } (photos decoded from base64). */
+function parseBody(req) {
+  let data = {};
+  try { data = JSON.parse(req.postData() || '{}'); } catch { return { raw: req.postData() }; }
+  data.contentType = req.headers()['content-type'];
+  data.files = (data.photoFiles || []).map((p) => ({ filename: p.name, type: p.type, size: Buffer.from(p.data, 'base64').length }));
+  return data;
 }
 
 /** Click a visible "Request a Quote" button and wait for the estimator to open. */

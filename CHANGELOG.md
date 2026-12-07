@@ -3,6 +3,14 @@
 All notable changes to the Marathon Outdoors website. Newest first.
 Entries before 2026-12-03 were rebuilt from the git history.
 
+## 2026-12-06 — Email switched to a Google Apps Script mailer
+- FormSubmit's activation kept failing (their server down), so requests now go to `apps-script/Code.gs`, a free Google
+  Apps Script web app: it emails each request with photos attached (Reply-To = customer) and logs it in a Google Sheet
+  (spec C-10). Site sends JSON as text/plain with photos in base64.
+- `site.json` → `formEndpoint` empty (demo mode) until the script is deployed.
+- New `tests/7-mailer.spec.js` runs the script with stand-ins for Gmail and Sheets (7 tests). Form tests updated.
+- Cache-buster `v=13`.
+
 ## 2026-12-06 — Stripe test-mode Payment Link connected
 - `site.json` → `stripePaymentLink` set to the $150 "On-site consultation" test-mode link. The Pay button now goes to
   Stripe checkout (test card 4242 4242 4242 4242) and returns to `?paid=1` for the confirmation screen.

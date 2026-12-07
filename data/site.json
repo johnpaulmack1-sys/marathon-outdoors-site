@@ -8,9 +8,8 @@
   "consultFee": 150,
   "_stripe_note": "Paste Tom's Stripe Payment Link here (test mode for the demo).",
   "stripePaymentLink": "https://buy.stripe.com/test_00w00c3LJ1md6sEeel1ZS00",
-  "_form_note": "Requests (with photos) are emailed through FormSubmit (free, no account). Demo: they go to John Paul's test inbox. After activating, swap the email for the random-string alias FormSubmit sends, so the address isn't public. For Tom, use https://formsubmit.co/ajax/<Tom's email or alias>.",
-  "_form_tom_note": "Tom asked for quote requests at MarathonOutdoorsNC@gmail.com. Switch formEndpoint to https://formsubmit.co/ajax/MarathonOutdoorsNC@gmail.com when testing is done (Tom then clicks 'Activate Form' once).",
-  "formEndpoint": "https://formsubmit.co/ajax/johnpaulmack1@gmail.com",
+  "_form_note": "Quote requests (with photos) go to a Google Apps Script web app (apps-script/Code.gs) that emails them and logs them to a Google Sheet. Paste its Web app URL (ends in /exec) here. Leave empty for demo mode (nothing is sent). Who gets the email is set in Code.gs (SEND_TO).",
+  "formEndpoint": "",
 
   "_zips_note": "ZIP codes that count as in the service area: Cary, Apex, Morrisville, Holly Springs, Durham, Chapel Hill, Raleigh (Wake County).",
   "serviceZips": [

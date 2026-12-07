@@ -344,6 +344,12 @@
     if (added.length < imgs.length) msgs.push('One photo couldn\'t be read. Try a JPG or PNG.');
     body.querySelector('.q-error').textContent = msgs.join(' ');
   }
+  async function toBase64(blob) {
+    const bytes = new Uint8Array(await blob.arrayBuffer());
+    let bin = '';
+    for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+    return btoa(bin);
+  }
   function stripeUrl() {
     const u = new URL(P.stripePaymentLink);
     u.searchParams.set('prefilled_email', S.c.email);
@@ -413,10 +419,10 @@
   async function submit() {
     const advance = () => { const f = flow(); go(f[f.indexOf('contact') + 1], 1); };
     if (!S.id) S.id = 'MO-' + Date.now().toString(36).toUpperCase();
-    // Field names become the rows of the email Tom gets.
+    // Field names become the rows of the email Tom gets (labels are set in apps-script/Code.gs).
     const fields = {
       _subject: `Quote request: ${S.c.name} (${money(S.est.low)}–${money(S.est.high)})`,
-      _template: 'table', _captcha: 'false', _replyto: S.c.email,
+      _replyto: S.c.email,
       reference: S.id,
       name: S.c.name, phone: S.c.phone, email: S.c.email, zip: S.zip,
       projects: [...S.types].join(', '), material: needsMaterial() ? P.materials[S.material].label : 'n/a',
@@ -437,13 +443,15 @@
     nextBtn.disabled = true; nextBtn.textContent = S.photos.length ? 'Sending photos…' : 'Sending…';
     try {
       if (P.formEndpoint) {
-        const fd = new FormData();
-        Object.entries(fields).forEach(([k, v]) => fd.append(k, v));
-        fd.append('_honey', '');
-        S.photos.forEach((p, i) => fd.append(i ? `attachment${i + 1}` : 'attachment', p.blob, p.name));
-        const r = await fetch(P.formEndpoint, { method: 'POST', headers: { Accept: 'application/json' }, body: fd });
+        // Google Apps Script mailer (apps-script/Code.gs): one JSON request, photos as base64.
+        // Sent as text/plain so the browser doesn't need a CORS "preflight" (Apps Script can't answer one).
+        const photoFiles = await Promise.all(S.photos.map(async (p) => ({ name: p.name, type: p.blob.type || 'image/jpeg', data: await toBase64(p.blob) })));
+        const r = await fetch(P.formEndpoint, {
+          method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ ...fields, _honey: '', photoFiles }),
+        });
         const res = await r.json().catch(() => ({}));
-        if (!r.ok || String(res.success) === 'false') throw new Error(res.message || `HTTP ${r.status}`);
+        if (!r.ok || res.ok !== true) throw new Error(res.message || `HTTP ${r.status}`);
       } else {
         console.info('[Estimator demo] Request that would be emailed to Tom:', fields, S.photos);
         await new Promise((r) => setTimeout(r, 500));

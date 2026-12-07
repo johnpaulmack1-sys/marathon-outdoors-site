@@ -1,5 +1,5 @@
 // LAYER 6 — Form and abuse tests: "leads reach Tom; spam doesn't."
-// A fake form service stands in for FormSubmit. (To test the real one, see MAINTENANCE.md.)
+// A fake mailer stands in for the Google Apps Script (apps-script/Code.gs). To test the real one, see MAINTENANCE.md.
 const fs = require('fs');
 const path = require('path');
 const { test, expect } = require('@playwright/test');
@@ -59,6 +59,8 @@ test.describe('the request reaches Tom once', () => {
       expect(posts[0][k], k).toBeTruthy();
     expect(posts[0].sizes).toMatch(/sq ft/);
     expect(posts[0]._replyto).toBe('pat@example.com');
+    // text/plain avoids a CORS preflight, which Google Apps Script can't answer
+    expect(posts[0].contentType).toMatch(/^text\/plain/);
   });
 
   test('pressing Enter many times while sending only sends once', async ({ page }) => {
@@ -91,8 +93,8 @@ test.describe('the request reaches Tom once', () => {
     expect(posts).toHaveLength(1);
   });
 
-  test('if the form service says "not sent" (e.g. not activated yet), the visitor is told', async ({ page }) => {
-    await toContact(page, { formReply: { success: 'false', message: 'This form needs Activation.' } });
+  test('if the mailer says "not sent", the visitor is told', async ({ page }) => {
+    await toContact(page, { formReply: { ok: false, message: 'Missing name, email or phone.' } });
     await fill(page);
     await next(page);
     await expect(page.locator('.q-error')).toContainText(/try again or call/i);
