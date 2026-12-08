@@ -30,10 +30,15 @@ The full requirements live in the project's Solution Specification (`solution-sp
   History: FormSubmit was tried 12/5–12/6 but its activation kept failing (server down, Cloudflare 521); Formspree's
   free plan can't attach photos.
 - Payment: **Stripe Payment Link** in test mode ($150). Paste the link into `site.json` → `stripePaymentLink`.
+- Visit booking: **`book.html`** embeds Tom's **Calendly** (free plan: 1 event type) or Google Calendar booking page from
+  `site.json` → `bookingLink`; `consultDays` (e.g. "Tuesdays and Thursdays") shows in the text. Empty link = "Tom will call
+  you to schedule" + call button. Setup steps: `docs/MAINTENANCE.md` → "Setting up visit booking".
 
 ## File map
 
 ```
+book.html           "Pick your visit" page (step 2 after paying). Own small header/footer; loads js/book.js only.
+js/book.js          Reads site.json, embeds the booking calendar (Calendly gets ?name=&email=&a1=<ref> prefilled).
 index.html          The page layout: header/nav, 7 sections, footer, mobile action bar, and the
                     empty <dialog id="quote-dialog">. Reviews and project tiles are empty containers
                     filled from /data; contact details use data-site="..." hooks.
@@ -127,6 +132,10 @@ On phones (≤900px) a hamburger menu and a sticky "Call Tom / Request a Quote" 
   `client_reference_id`, after saving the summary in `sessionStorage` (`mo-booking`). The Payment Link must redirect to
   `<site>/?paid=1&session_id={CHECKOUT_SESSION_ID}`; on load, `?paid=1` opens the "You're all set · $150 paid" screen
   and tidies the URL. Without a link, a "(demo)" button is shown. Test-mode links show the 4242 test card hint.
+- **Done → book:** "You're all set" shows a **Pick your visit time** button → `book.html?name=&email=&ref=` (`bookUrl()`).
+  Name/email survive the Stripe round trip via `sessionStorage`. The "send my info, no fee" path has no booking button.
+  Note: book.html is public, so anyone with the link could book without paying; Tom checks the `MO-` reference
+  (Calendly's first custom question) against his paid requests. Calendly's paid plan could require payment instead.
 
 ## Run locally
 
@@ -140,7 +149,7 @@ python3 -m http.server 8000     # then visit http://localhost:8000
 
 Commit and push to `main`; GitHub Pages republishes automatically (once Pages is enabled on `main` / root).
 **Bump the cache-buster** `?v=N` on `css/styles.css` and `js/content.js` in `index.html` whenever CSS or JS changes
-(currently `v=15`). content.js passes the same version to the scripts and data files it loads.
+(currently `v=16`; book.html has its own `?v=` on styles.css and book.js, bump both). content.js passes the same version to the scripts and data files it loads.
 
 ## Testing
 
@@ -155,6 +164,7 @@ Tests live in `tests/` (Playwright). Every push to GitHub runs them all (Actions
 | `5-quality.spec.js` | SEO basics, alt text, links (no dead ends), ARIA, labels, data-file sanity, axe (if installed), outside links |
 | `6-form.spec.js` | Required fields, send-once, form-service-down, honeypot, injection, huge input, photos, Stripe redirect/return |
 | `7-mailer.spec.js` | Runs `apps-script/Code.gs` with stand-ins for Gmail/Sheets: email + attachments, reply-to, sheet log, honeypot, bad input |
+| `8-booking.spec.js` | Booking button + details after paying, none on the no-fee path, Stripe round trip, Calendly prefill, Google embed, fallback, layout, injection |
 
 Run: `npm install && npx playwright install && npx playwright test`. Without internet set `OFFLINE=1`
 (skips outside-link checks). With only a system Chrome: `CHROME_PATH=/path/to/chrome npx playwright test`.
@@ -198,19 +208,21 @@ When you fix a bug, add a test that would have caught it, and log it in `docs/TE
 The site is mid-build (prototype review 12/7, final 12/14), so many spec items are simply **not built yet** —
 most are scheduled for Phase 7 "Must-haves" (12/8–12/12). Remove each item here when it's done.
 
-1. **Address and timeline are never asked** (spec section 6). `S.c.address`, `S.timeline`, `S.removal`, `S.water` exist in state
+1. **Booking calendar not set up yet:** `bookingLink`/`consultDays` empty until Tom picks his 2 consultation days and a
+   Calendly account is made (steps in MAINTENANCE.md). Until then book.html says Tom will call.
+2. **Address and timeline are never asked** (spec section 6; the Calendly booking form can ask for the address). `S.c.address`, `S.timeline`, `S.removal`, `S.water` exist in state
    but no step collects them, and they're not sent.
-2. Stripe is **test mode** only (verified 12/6). Real payments need Tom's own Stripe account and a live Payment Link.
-3. **Photos are hot-linked** from Tom's Squarespace site and Google (lh3.googleusercontent.com). If either changes, images break. Should be downloaded into `assets/img/`.
-4. **No gallery page or lightbox yet** (spec P-2). Project tiles aren't clickable; dead-end "Learn More"/"View All" links were removed 12/6.
-5. **Single page only.** The spec's separate Estimator, Booking, Our Method, Reviews and Projects pages are sections or a pop-up here.
-6. Hero photos and the "5.0 on Google" hero line are still in index.html (not data files).
-7. Tom's brick-walkway job (400 sq ft, $12–16k) prices lower than his brick rate + 15% walkway premium gives ($15.5–17.5k).
+3. Stripe is **test mode** only (verified 12/6). Real payments need Tom's own Stripe account and a live Payment Link.
+4. **Photos are hot-linked** from Tom's Squarespace site and Google (lh3.googleusercontent.com). If either changes, images break. Should be downloaded into `assets/img/`.
+5. **No gallery page or lightbox yet** (spec P-2). Project tiles aren't clickable; dead-end "Learn More"/"View All" links were removed 12/6.
+6. **Single page only.** The spec's separate Estimator, Booking, Our Method, Reviews and Projects pages are sections or a pop-up here.
+7. Hero photos and the "5.0 on Google" hero line are still in index.html (not data files).
+8. Tom's brick-walkway job (400 sq ft, $12–16k) prices lower than his brick rate + 15% walkway premium gives ($15.5–17.5k).
    Ask Tom which is right before 12/14.
-8. Lighthouse is report-only (12/6: performance 98–100, accessibility 100, best practices 96, SEO 100; scores print in the Actions log under "Print Lighthouse scores"; full report in the
+9. Lighthouse is report-only (12/6: performance 98–100, accessibility 100, best practices 96, SEO 100; scores print in the Actions log under "Print Lighthouse scores"; full report in the
    `lighthouse-report` artifact). The HTML validator is a required check: keep `index.html` passing.
-9. "Remove old patio" has a price but no question asks it (`S.removal` is always "no").
-10. A second, older repo `johnpaulmack1-sys/Marathon-Outdoors` exists (last pushed 11/23). This repo is the live one.
+10. "Remove old patio" has a price but no question asks it (`S.removal` is always "no").
+11. A second, older repo `johnpaulmack1-sys/Marathon-Outdoors` exists (last pushed 11/23). This repo is the live one.
 
 ## Ownership and accounts
 

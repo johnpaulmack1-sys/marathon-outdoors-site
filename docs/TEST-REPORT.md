@@ -96,6 +96,12 @@ all fixed, and it's now a required check.
 New tests: opens at the top on the night-steps photo; no `#section` after clicking the menu; an old `#projects` link still
 opens at the top; no dead-end links. Local run: **214 passed, 0 failed**.
 
+## 12/8: visit booking
+New `book.html` step (spec C-8, booking limited to Tom's consultation days) with 8 automated tests: booking button and
+customer details after paying, none on the no-fee path, details kept through Stripe, Calendly prefill, Google Calendar
+embed, "Tom will call" fallback, layout on phones, and junk in the address can't inject code. Waiting on Tom's days and a
+Calendly account for a live test.
+
 ## Known gaps (not built yet, from the spec)
 
 Request address and timeline (spec §6), the real Stripe test-mode Payment Link (C-9), gallery page/lightbox (P-2; the dead-end links were removed 12/6), budget

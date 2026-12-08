@@ -56,6 +56,26 @@ Someone with the Stripe login does this (it takes about 10 minutes):
    in the request email, so you can match a payment to its request.
 6. Going live later: Tom creates the same link with test mode **off**, using his own verified business account.
 
+## Setting up visit booking (Calendly, free)
+
+After paying, customers land on **book.html** to pick a day and time for Tom's visit. To turn the calendar on (about 15 minutes,
+ideally signed in with Tom's MarathonOutdoorsNC@gmail.com so visits land in his Google Calendar):
+
+1. Sign up at **calendly.com** (free plan) and connect Tom's Google Calendar, so busy times are blocked automatically.
+2. Edit the one event type: name **On-site consultation**, duration **60 min**, location **In person** (the customer's
+   address; ask for it as a question if Calendly doesn't).
+3. **Availability:** only Tom's two consultation days and hours. Under limits, add a buffer (e.g. 30 min) between visits
+   for driving, a minimum notice (e.g. 24 hours), and a maximum number of visits per day if he wants one.
+4. **Booking questions:** make the **first** question "Reference number (from the website)" so the site can fill in the
+   customer's `MO-` reference, then add "Project address" (required) and a phone number question.
+5. Copy the event link (like `https://calendly.com/marathonoutdoors/on-site-consultation`) into `data/site.json` →
+   `"bookingLink"`, and the days into `"consultDays"` (e.g. `"Tuesdays and Thursdays"`). Commit and push.
+6. Test: run the estimator on the live site, pay with the test card, click **Pick your visit time**, and book a slot.
+   It should show in Tom's calendar with the reference number.
+
+Google Calendar's own booking page also works (paste its link instead); it's free but can't fill in the customer's details.
+Anyone with the book.html link can book, so Tom should check each booking's reference against a paid request.
+
 ## Checking that requests and payments really arrive
 
 Do this after changing the mailer or Stripe link, and once a month after that.

@@ -289,11 +289,13 @@
     },
     done: {
       render: () => head(S.sendAnyway ? 'Got it. Thank you!' : 'You’re all set!',
-        S.sendAnyway ? 'Tom has your project details and will reach out if he can help.' : 'Tom has your project details and will reach out to schedule your on-site consultation.') +
+        S.sendAnyway ? 'Tom has your project details and will reach out if he can help.'
+          : 'Tom has your project details. Last step: pick the day and time for his visit.') +
         `<div class="q-summary"><div><span>Your estimate</span><strong>${money(S.est.low)} – ${money(S.est.high)}</strong></div>
           <div><span>Project</span><strong>${[...S.types].map((t) => TYPES.find(([v]) => v === t)[1]).join(', ')}</strong></div>
           ${S.paid ? `<div><span>Consultation fee</span><strong>${money(P.consultFee)} paid ✓</strong></div>` : ''}
           ${S.id ? `<div><span>Reference</span><strong>${esc(S.id)}</strong></div>` : ''}</div>
+         ${S.sendAnyway ? '' : `<a class="q-primary q-book" href="${esc(bookUrl())}">Pick your visit time</a>`}
          <p class="q-sub">Questions? Call <a href="tel:${P.phone.replace(/\D/g, '')}">${esc(P.phone)}</a>.</p>`,
       valid: () => true,
     },
@@ -349,6 +351,14 @@
     let bin = '';
     for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
     return btoa(bin);
+  }
+  // book.html with the customer's details, so the calendar can fill them in.
+  function bookUrl() {
+    const u = new URL('book.html', location.href);
+    if (S.c.name) u.searchParams.set('name', S.c.name);
+    if (S.c.email) u.searchParams.set('email', S.c.email);
+    if (S.id) u.searchParams.set('ref', S.id);
+    return u.pathname + u.search;
   }
   function stripeUrl() {
     const u = new URL(P.stripePaymentLink);
@@ -550,7 +560,7 @@
   // back to  ...?paid=1&session_id=...  and we show the "You're all set" screen with the payment marked.
   function saveForReturn() {
     try {
-      sessionStorage.setItem('mo-booking', JSON.stringify({ est: S.est, types: [...S.types], id: S.id }));
+      sessionStorage.setItem('mo-booking', JSON.stringify({ est: S.est, types: [...S.types], id: S.id, c: { name: S.c.name, email: S.c.email } }));
     } catch { /* private browsing: the confirmation just won't show the summary */ }
   }
   const params = new URLSearchParams(location.search);
@@ -558,7 +568,7 @@
     let saved = null;
     try { saved = JSON.parse(sessionStorage.getItem('mo-booking') || 'null'); sessionStorage.removeItem('mo-booking'); } catch { /* ignore */ }
     S = fresh();
-    if (saved) { S.est = saved.est; S.types = new Set(saved.types); S.id = saved.id; }
+    if (saved) { S.est = saved.est; S.types = new Set(saved.types); S.id = saved.id; Object.assign(S.c, saved.c || {}); }
     S.paid = true; S.sent = true;
     history.replaceState(null, '', location.pathname);   // tidy the address bar
     if (S.est) { step = 'done'; document.documentElement.classList.add('q-open'); dlg.showModal(); render(0); }

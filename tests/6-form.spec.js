@@ -66,9 +66,10 @@ test.describe('the request reaches Tom once', () => {
   test('pressing Enter many times while sending only sends once', async ({ page }) => {
     const { posts } = await toContact(page, { formDelay: 1500 });
     await fill(page);
-    const email = page.locator('[data-text="c.email"]');
-    await page.locator('.q-next').click();
-    for (let i = 0; i < 5; i++) await email.press('Enter').catch(() => {});
+    // Enter in the email box sends; 5 more Enters while "Sending…" must not send again.
+    // (keyboard.press doesn't wait for the box, which disappears once the next step shows.)
+    await page.locator('[data-text="c.email"]').focus();
+    for (let i = 0; i < 6; i++) await page.keyboard.press('Enter');
     await expect(page.locator('.q-title')).toHaveText(/book your consultation/i, { timeout: 8000 });
     expect(posts.length, 'duplicate requests sent to Tom').toBe(1);
   });

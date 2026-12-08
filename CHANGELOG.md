@@ -3,6 +3,16 @@
 All notable changes to the Marathon Outdoors website. Newest first.
 Entries before 2026-12-03 were rebuilt from the git history.
 
+## 2026-12-08 — Visit booking page
+- New `book.html` (+ `js/book.js`): after paying, customers pick the day and time for Tom's visit from his booking
+  calendar (Calendly or Google Calendar link in `site.json` → `bookingLink`; days in `consultDays`). Calendly gets the
+  customer's name, email and `MO-` reference filled in. No link yet → "Tom will call you to schedule" + call button.
+- "You're all set" now says "Last step: pick the day and time for his visit" with a **Pick your visit time** button;
+  name and email are kept through the Stripe round trip. No booking button on the "send my info, no fee" path.
+- HTML validator now checks book.html too. Tests: new `tests/8-booking.spec.js` (8 tests).
+- Calendly setup steps in `docs/MAINTENANCE.md`. Cache-buster `v=16`.
+- Fixed a timing flaw in the "Enter many times" test (it could wait on a box that had already gone). 245 tests pass.
+
 ## 2026-12-06 (night) — Opens at the top, legibility, cleanup
 - Fixed the site reopening at Projects: in-page links no longer add `#section` to the address; the page always opens
   at the hero, even from an old `#projects` link (`#get-quote` still opens the estimator).
