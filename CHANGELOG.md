@@ -3,7 +3,16 @@
 All notable changes to the Marathon Outdoors website. Newest first.
 Entries before 2026-12-03 were rebuilt from the git history.
 
-## 2026-12-08 — Visit booking page
+## 2026-12-08 — Tom calls to schedule (booking page removed)
+- Decided with John Paul: no online calendar. Tom calls each customer to set up the visit, which is more personal and
+  lets him group visits by town on his two consultation days.
+- Removed `book.html`, `js/book.js`, the **Pick your visit time** button, `bookingLink`/`consultDays` in `site.json`,
+  and the booking styles.
+- "You're all set" now says Tom will call **within one business day** to set up his visit; the pay step says the same.
+- Tests: `8-booking.spec.js` replaced by `8-callback.spec.js` (4 tests). 230 pass. HTML validator checks index.html only.
+- Docs: MAINTENANCE.md "Scheduling visits" replaces the Calendly setup. Cache-buster `v=17`.
+
+## 2026-12-08 — Visit booking page (removed later the same day)
 - New `book.html` (+ `js/book.js`): after paying, customers pick the day and time for Tom's visit from his booking
   calendar (Calendly or Google Calendar link in `site.json` → `bookingLink`; days in `consultDays`). Calendly gets the
   customer's name, email and `MO-` reference filled in. No link yet → "Tom will call you to schedule" + call button.

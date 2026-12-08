@@ -1,0 +1,52 @@
+// After the request is sent (and the fee paid), Tom calls the customer to set up the visit.
+// There is no booking calendar (decided 12/8): the site must say Tom will call, and never link to one.
+const { test, expect } = require('@playwright/test');
+const { openSite, openEstimator, next, pick, FORM_URL } = require('./helpers');
+
+async function finish(page, { fit = 'yes' } = {}) {
+  await openEstimator(page);
+  await next(page);
+  await page.locator('[data-multi="types"][data-value="patio"]').click();
+  await next(page); await next(page); await next(page);
+  await page.locator('[data-text="zip"]').fill('27511');
+  await next(page);
+  await pick(page, 'fit', fit);
+  if (fit === 'no') await pick(page, 'over', 'send');
+  await page.locator('[data-text="c.name"]').fill('Pat Doe');
+  await page.locator('[data-text="c.phone"]').fill('919-555-0199');
+  await page.locator('[data-text="c.email"]').fill('pat@example.com');
+  await next(page);
+  if (fit !== 'no') {
+    await expect(page.locator('#quote-dialog .q-pay')).toContainText(/Tom calls you/i);
+    await page.locator('[data-paid]').click();
+  }
+}
+
+test('after paying, "You\'re all set" says Tom will call within one business day, with his number', async ({ page }) => {
+  await openSite(page, { site: { formEndpoint: FORM_URL, stripePaymentLink: '' } });
+  await finish(page);
+  const dlg = page.locator('#quote-dialog');
+  await expect(dlg.locator('.q-title')).toHaveText(/all set/i);
+  await expect(dlg).toContainText(/call you within one business day/i);
+  await expect(dlg.locator('a[href^="tel:"]')).toHaveAttribute('href', 'tel:9196657652');
+});
+
+test('no step links to a booking calendar', async ({ page }) => {
+  await openSite(page, { site: { formEndpoint: FORM_URL, stripePaymentLink: '' } });
+  await finish(page);
+  await expect(page.locator('a[href*="book.html"], a[href*="calendly"], .q-book')).toHaveCount(0);
+});
+
+test('"send my info, no fee" path: no fee, no visit promise', async ({ page }) => {
+  await openSite(page, { site: { formEndpoint: FORM_URL, stripePaymentLink: '' } });
+  await finish(page, { fit: 'no' });
+  const dlg = page.locator('#quote-dialog');
+  await expect(dlg.locator('.q-title')).toHaveText(/thank you/i);
+  await expect(dlg).not.toContainText(/one business day/i);
+});
+
+test('coming back from Stripe still shows the "Tom will call" message', async ({ page }) => {
+  await openSite(page, { site: { formEndpoint: FORM_URL } });
+  await page.goto('/?paid=1&session_id=cs_test_1');
+  await expect(page.locator('#quote-dialog')).toContainText(/call you within one business day/i);
+});

@@ -96,11 +96,11 @@ all fixed, and it's now a required check.
 New tests: opens at the top on the night-steps photo; no `#section` after clicking the menu; an old `#projects` link still
 opens at the top; no dead-end links. Local run: **214 passed, 0 failed**.
 
-## 12/8: visit booking
-New `book.html` step (spec C-8, booking limited to Tom's consultation days) with 8 automated tests: booking button and
-customer details after paying, none on the no-fee path, details kept through Stripe, Calendly prefill, Google Calendar
-embed, "Tom will call" fallback, layout on phones, and junk in the address can't inject code. Waiting on Tom's days and a
-Calendly account for a live test.
+## 12/8: visit booking (built, then replaced)
+A `book.html` calendar page was built and tested (8 tests), then removed the same day: Tom will call each customer to
+set up the visit instead. Replaced by `tests/8-callback.spec.js` (4 tests): after paying, the site says Tom will call
+within one business day and shows his number; nothing links to a calendar; the no-fee path makes no visit promise;
+the message survives the Stripe round trip. Local run: **230 passed, 0 failed**.
 
 ## Known gaps (not built yet, from the spec)
 

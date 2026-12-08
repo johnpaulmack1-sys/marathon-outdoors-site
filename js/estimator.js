@@ -147,7 +147,7 @@
   // ---------- steps ----------
   const STEPS = {
     intro: {
-      render: () => head('Get a ballpark price', 'Answer a few quick questions (about 2 minutes). If the price works for you, book a visit with Tom.'),
+      render: () => head('Get a ballpark price', 'Answer a few quick questions (about 2 minutes). If the price works for you, Tom will call to set up a visit.'),
       valid: () => true,
     },
     type: {
@@ -278,7 +278,7 @@
       render: () => head('Book your consultation') +
         `<div class="q-pay">
            <div class="q-pay-row"><span>On-site consultation with Tom</span><strong>${money(P.consultFee)}</strong></div>
-           <p class="q-sub">Credited toward your project if you hire Marathon Outdoors. Tom measures, checks drainage and access, and gives you a written quote.</p>
+           <p class="q-sub">Credited toward your project if you hire Marathon Outdoors. After you pay, Tom calls you to pick a day for his visit. He measures, checks drainage and access, and gives you a written quote.</p>
            ${P.stripePaymentLink
              ? `<a class="q-primary" href="${esc(stripeUrl())}" data-stripe>Pay ${money(P.consultFee)} securely</a>
                 <p class="q-hint">You'll pay on Stripe's secure checkout page, then come right back here.${P.stripePaymentLink.includes('/test_') ? ' <strong>Test mode:</strong> use card 4242 4242 4242 4242, any future date, any CVC.' : ''}</p>`
@@ -290,12 +290,11 @@
     done: {
       render: () => head(S.sendAnyway ? 'Got it. Thank you!' : 'You’re all set!',
         S.sendAnyway ? 'Tom has your project details and will reach out if he can help.'
-          : 'Tom has your project details. Last step: pick the day and time for his visit.') +
+          : 'Tom has your project details and will call you within one business day to set up his visit.') +
         `<div class="q-summary"><div><span>Your estimate</span><strong>${money(S.est.low)} – ${money(S.est.high)}</strong></div>
           <div><span>Project</span><strong>${[...S.types].map((t) => TYPES.find(([v]) => v === t)[1]).join(', ')}</strong></div>
           ${S.paid ? `<div><span>Consultation fee</span><strong>${money(P.consultFee)} paid ✓</strong></div>` : ''}
           ${S.id ? `<div><span>Reference</span><strong>${esc(S.id)}</strong></div>` : ''}</div>
-         ${S.sendAnyway ? '' : `<a class="q-primary q-book" href="${esc(bookUrl())}">Pick your visit time</a>`}
          <p class="q-sub">Questions? Call <a href="tel:${P.phone.replace(/\D/g, '')}">${esc(P.phone)}</a>.</p>`,
       valid: () => true,
     },
@@ -351,14 +350,6 @@
     let bin = '';
     for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
     return btoa(bin);
-  }
-  // book.html with the customer's details, so the calendar can fill them in.
-  function bookUrl() {
-    const u = new URL('book.html', location.href);
-    if (S.c.name) u.searchParams.set('name', S.c.name);
-    if (S.c.email) u.searchParams.set('email', S.c.email);
-    if (S.id) u.searchParams.set('ref', S.id);
-    return u.pathname + u.search;
   }
   function stripeUrl() {
     const u = new URL(P.stripePaymentLink);

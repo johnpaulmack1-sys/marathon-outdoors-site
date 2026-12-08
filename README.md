@@ -25,8 +25,8 @@ One long page, top to bottom:
 
 Every **Request a Quote** button opens the **quote estimator**: a short questionnaire that gives the visitor a
 ballpark price range, asks whether it fits their budget, and then collects their contact info, optional photos of
-their yard, and the $150 consultation fee (credited to the project if they hire Tom). After paying, they go to
-**book.html** to pick the day and time for Tom's visit from his booking calendar. Each request is emailed to Tom
+their yard, and the $150 consultation fee (credited to the project if they hire Tom). After paying, Tom calls
+them within one business day to set up his visit (no online calendar, on purpose: it keeps it personal). Each request is emailed to Tom
 with the photos attached and a reference number that also appears on the Stripe payment.
 
 ## What's in the folder
@@ -34,7 +34,6 @@ with the photos attached and a reference number that also appears on the Stripe 
 | File or folder | What it is |
 |---|---|
 | `index.html` | The page itself: all the words, photos and reviews |
-| `book.html` | The "Pick your visit" page customers see after paying |
 | `css/styles.css` | How it looks: colors, fonts, layout, phone version |
 | `data/rates.json` | **All the prices** for the estimator. Safe to edit. |
 | `data/site.json` | Phone, email, towns served, $150 fee, payment and email settings. Safe to edit. |
@@ -111,7 +110,7 @@ in the `<link rel="preload" …>` line near the top of `index.html`, so it keeps
 
 Every time a change is pushed to GitHub, about 170 automated tests run in Chrome, Firefox and Safari at phone,
 tablet and laptop sizes (repo → **Actions** tab). They check the estimator's math, walk 25 pretend customers
-through the whole quote-and-book process, look for layout, accessibility and link problems, and make sure each
+through the whole quote-and-pay process, look for layout, accessibility and link problems, and make sure each
 request reaches Tom exactly once. A green check means the change is safe. To run them yourself, see `docs/MAINTENANCE.md`.
 
 ## Good to know
