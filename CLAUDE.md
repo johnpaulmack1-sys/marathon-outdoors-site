@@ -201,7 +201,7 @@ When you fix a bug, add a test that would have caught it, and log it in `docs/TE
 - Never add a review that isn't a real Google review Tom approved.
 - Never remove the "estimate, not a quote" framing from the estimator.
 
-## Not built yet / known issues (as of 2026-12-08)
+## Not built yet / known issues (as of 2026-12-10)
 
 The site is mid-build (prototype review 12/7, final 12/14), so many spec items are simply **not built yet** —
 most are scheduled for Phase 7 "Must-haves" (12/8–12/12). Remove each item here when it's done.
@@ -210,9 +210,8 @@ most are scheduled for Phase 7 "Must-haves" (12/8–12/12). Remove each item her
    "within one business day".
 2. **Timeline is never asked** (spec section 6). `S.timeline`, `S.removal`, `S.water` exist in state but no step collects
    them. (The address is asked since 12/10.)
-2b. **Code.gs must be redeployed** after the 12/10 address change (paste the new file, Deploy → Manage deployments →
-   New version). Until then the email and sheet leave the address out. The sheet's header row updates itself; test rows
-   logged before the change sit one column off.
+2b. **Code.gs redeployed 12/10** with the address row (same /exec URL); live test email with an address not checked yet.
+   The sheet's header row updates itself; test rows logged before the change sit one column off.
 2c. **Photos from Tom's Facebook page** (facebook.com/TomNoblesLawn) not pulled yet: Facebook blocks automated
    downloads, and its image links expire, so they can't be hot-linked. Tom or John Paul needs to download them.
 3. Stripe is **test mode** only (verified 12/6). Real payments need Tom's own Stripe account and a live Payment Link.

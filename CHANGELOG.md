@@ -7,7 +7,7 @@ Entries before 2026-12-03 were rebuilt from the git history.
 - The contact step asks for the **project address** (street and town, required), so Tom knows where the job is before
   he calls. It's sent to the mailer as `address` and shows as "Project address" in the email and sheet.
 - `apps-script/Code.gs`: new "Project address" row; the sheet header row now updates itself when fields change.
-  **Needs redeploying** in Apps Script (New version) to take effect.
+  Redeployed by John Paul on 12/10 (same /exec URL).
 - Email "Next step" line now reads "Paying the $150 fee; call to set up the visit".
 - Tests: address required (2 cases), address reaches Tom, personas fill an address, sheet header. 236 pass. Cache-buster `v=18`.
 
