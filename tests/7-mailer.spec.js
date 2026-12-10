@@ -9,7 +9,10 @@ test.beforeEach(({}, info) => test.skip(info.project.name !== 'chrome-laptop', '
 
 function loadMailer() {
   const sent = [], rows = [], props = {};
-  const sheet = { appendRow: (r) => rows.push(r), setFrozenRows: () => {} };
+  const sheet = {
+    appendRow: (r) => rows.push(r), setFrozenRows: () => {},
+    getRange: (r) => ({ setValues: ([v]) => { rows[r - 1] = v; } }),
+  };
   const ctx = {
     console,
     MailApp: { sendEmail: (o) => sent.push(o) },
@@ -68,6 +71,7 @@ test('logs each request as a row in a Google Sheet (header row created once)', (
   m.post({ ...REQUEST, reference: 'MO-TEST2' });
   expect(m.rows).toHaveLength(3);                       // header + 2 requests
   expect(m.rows[0][0]).toBe('Received');
+  expect(m.rows[0]).toContain('Project address');
   expect(m.rows[1]).toContain('MO-TEST1');
   expect(m.rows[2]).toContain('MO-TEST2');
 });

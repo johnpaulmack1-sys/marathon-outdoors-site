@@ -76,6 +76,7 @@ for (const p of PERSONAS) {
     await page.locator('[data-text="c.name"]').fill(p.contact.name);
     await page.locator('[data-text="c.phone"]').fill(p.contact.phone);
     await page.locator('[data-text="c.email"]').fill(p.contact.email);
+    await page.locator('[data-text="c.address"]').fill(p.contact.address);
     if (p.contact.notes) await page.locator('[data-text="c.notes"]').fill(p.contact.notes);
     await next(page);
 
@@ -92,6 +93,7 @@ for (const p of PERSONAS) {
     expect(sent.name).toBe(p.contact.name);
     expect(sent.phone).toBe(p.contact.phone);
     expect(sent.email).toBe(p.contact.email);
+    expect(sent.address).toBe(p.contact.address);
     expect(sent.zip).toBe(p.zip);
     expect(sent.projects.split(', ').sort()).toEqual([...(p.idea === 'phase' ? [p.types[0]] : p.types)].sort());
     expect(sent.estimate).toMatch(/^\$[\d,]+ – \$[\d,]+$/);

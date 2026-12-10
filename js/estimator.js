@@ -258,6 +258,7 @@
           ${input('name', 'Full name', 'text', 'name')}
           ${input('phone', 'Phone', 'tel', 'tel')}
           ${input('email', 'Email', 'email', 'email')}
+          ${input('address', 'Project address (street and town)', 'text', 'street-address', 'full')}
           <div class="q-hp" aria-hidden="true"><label>Leave this empty <input type="text" name="_honey" tabindex="-1" autocomplete="off" data-text="hp"></label></div>
           <div class="q-field full"><span class="q-label">Anything else? (optional)</span>
             <label class="q-sr" for="q-notes">Notes for Tom</label>
@@ -271,6 +272,7 @@
         const digits = c.phone.replace(/\D/g, '');
         if (!/^[\d\s().+-]+$/.test(c.phone.trim()) || digits.length < 10 || digits.length > 11) return 'Please enter a 10-digit phone number.';
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.email)) return 'Please enter a valid email.';
+        if (c.address.trim().length < 5 || !/[a-z]/i.test(c.address)) return 'Please enter the project address.';
         return true;
       },
     },
@@ -361,8 +363,8 @@
   function budgetChips() {
     return chips('budget', [['<10k', 'Under $10k'], ['10-25k', '$10k–25k'], ['25-50k', '$25k–50k'], ['50k+', '$50k+']], S.budget);
   }
-  function input(key, label, type, ac) {
-    return `<label class="q-field"><span class="q-label">${label}</span>
+  function input(key, label, type, ac, cls = '') {
+    return `<label class="q-field${cls ? ' ' + cls : ''}"><span class="q-label">${label}</span>
       <input class="q-input" type="${type}" autocomplete="${ac}" value="${esc(S.c[key])}" data-text="c.${key}"></label>`;
   }
 
@@ -425,14 +427,14 @@
       _subject: `Quote request: ${S.c.name} (${money(S.est.low)}–${money(S.est.high)})`,
       _replyto: S.c.email,
       reference: S.id,
-      name: S.c.name, phone: S.c.phone, email: S.c.email, zip: S.zip,
+      name: S.c.name, phone: S.c.phone, email: S.c.email, address: S.c.address, zip: S.zip,
       projects: [...S.types].join(', '), material: needsMaterial() ? P.materials[S.material].label : 'n/a',
       sizes: S.est.items.map(([l]) => l).join('; '),
       slope: S.slope, access: S.access,
       estimate: `${money(S.est.low)} – ${money(S.est.high)}`,
       budgetFit: { yes: 'Yes, works', close: 'Close, a little high', no: 'More than planned' }[S.fit] || S.fit,
       budget: S.budget || 'not given',
-      path: S.sendAnyway ? 'Over budget: sent info, no fee' : `Booking: next step is the ${money(P.consultFee)} payment`,
+      path: S.sendAnyway ? 'Over budget: sent info, no fee' : `Paying the ${money(P.consultFee)} fee; call to set up the visit`,
       notes: S.c.notes || '(none)',
       photos: S.photos.length ? `${S.photos.length} attached` : 'none',
     };

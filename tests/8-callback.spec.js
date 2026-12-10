@@ -15,6 +15,7 @@ async function finish(page, { fit = 'yes' } = {}) {
   await page.locator('[data-text="c.name"]').fill('Pat Doe');
   await page.locator('[data-text="c.phone"]').fill('919-555-0199');
   await page.locator('[data-text="c.email"]').fill('pat@example.com');
+  await page.locator('[data-text="c.address"]').fill('101 Main St, Cary');
   await next(page);
   if (fit !== 'no') {
     await expect(page.locator('#quote-dialog .q-pay')).toContainText(/Tom calls you/i);

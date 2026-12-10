@@ -64,7 +64,7 @@ business day to set up his visit."
 
 1. Each paid request arrives by email with a reference like `MO-ABC123`, the customer's phone, and their photos. The same
    reference is on the Stripe payment.
-2. Tom calls within one business day and offers a slot on one of his consultation days. Ask for the project address then.
+2. Tom calls within one business day and offers a slot on one of his consultation days. The project address is in the request email.
 3. If Tom changes the "one business day" promise, update it in `js/estimator.js` (the `done` and `pay` steps) and in
    `tests/8-callback.spec.js`.
 

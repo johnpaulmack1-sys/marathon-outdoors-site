@@ -25,7 +25,8 @@ const MAX_PHOTO_BYTES = 6 * 1024 * 1024;             // per photo, after the web
 
 // Rows of the email/sheet, in order: [field name sent by the website, label Tom sees]
 const FIELDS = [
-  ['reference', 'Reference'], ['name', 'Name'], ['phone', 'Phone'], ['email', 'Email'], ['zip', 'ZIP'],
+  ['reference', 'Reference'], ['name', 'Name'], ['phone', 'Phone'], ['email', 'Email'],
+  ['address', 'Project address'], ['zip', 'ZIP'],
   ['projects', 'Projects'], ['sizes', 'Sizes'], ['material', 'Material'], ['slope', 'Slope'], ['access', 'Machine access'],
   ['estimate', 'Estimate shown'], ['budgetFit', 'Budget fit'], ['budget', 'Budget'], ['path', 'Next step'],
   ['notes', 'Notes'], ['photos', 'Photos'],
@@ -74,12 +75,16 @@ function logRow(data, photoCount) {
   const props = PropertiesService.getScriptProperties();
   let id = props.getProperty('SHEET_ID');
   let sheet;
-  if (id) sheet = SpreadsheetApp.openById(id).getSheets()[0];
-  else {
+  const header = ['Received'].concat(FIELDS.map(([, label]) => label));
+  if (id) {
+    sheet = SpreadsheetApp.openById(id).getSheets()[0];
+    // Keep the header row in step with FIELDS (e.g. "Project address" was added 12/10).
+    sheet.getRange(1, 1, 1, header.length).setValues([header]);
+  } else {
     const ss = SpreadsheetApp.create(SHEET_NAME);
     props.setProperty('SHEET_ID', ss.getId());
     sheet = ss.getSheets()[0];
-    sheet.appendRow(['Received'].concat(FIELDS.map(([, label]) => label)));
+    sheet.appendRow(header);
     sheet.setFrozenRows(1);
   }
   sheet.appendRow([new Date()].concat(FIELDS.map(([k]) => (k === 'photos' ? photoCount : data[k] || ''))));

@@ -99,7 +99,8 @@ On phones (≤900px) a hamburger menu and a sticky "Call Tom / Request a Quote" 
 - State lives in one object `S` (reset by `fresh()`); current step in `step`. `flow()` builds the step list dynamically.
 - Steps: `intro → type → details → material* → site → estimate → [options | over] → contact → pay → done`
   - `intro` is one short line (kept brief on purpose). Every size box says what to measure and the unit (`num(key, val, what, unit)`).
-  - `contact` has "Anything else?" notes + up to 5 photos. Photos are shrunk in the browser to ≤1600 px JPEG (`shrink()`).
+  - `contact` asks name, phone, email and **project address** (required since 12/10: ≥5 characters with a letter;
+    sent as `address`), then "Anything else?" notes + up to 5 photos. Photos are shrunk in the browser to ≤1600 px JPEG (`shrink()`).
   - `material` only if Patio or Walkway is chosen. `site` = slope, machine access, ZIP (service-area check).
   - At `estimate` the visitor answers "Does this work for your budget?":
     **yes** → contact → pay → done · **close** → `options` (cheaper material / smaller patio / phase it) → contact → pay
@@ -146,7 +147,7 @@ python3 -m http.server 8000     # then visit http://localhost:8000
 
 Commit and push to `main`; GitHub Pages republishes automatically (once Pages is enabled on `main` / root).
 **Bump the cache-buster** `?v=N` on `css/styles.css` and `js/content.js` in `index.html` whenever CSS or JS changes
-(currently `v=17`). content.js passes the same version to the scripts and data files it loads.
+(currently `v=18`). content.js passes the same version to the scripts and data files it loads.
 
 ## Testing
 
@@ -207,8 +208,13 @@ most are scheduled for Phase 7 "Must-haves" (12/8–12/12). Remove each item her
 
 1. **Tom's consultation days and callback time** are not confirmed yet (questions doc sent 12/8). The site promises a call
    "within one business day".
-2. **Address and timeline are never asked** (spec section 6; Tom can ask for the address when he calls). `S.c.address`, `S.timeline`, `S.removal`, `S.water` exist in state
-   but no step collects them, and they're not sent.
+2. **Timeline is never asked** (spec section 6). `S.timeline`, `S.removal`, `S.water` exist in state but no step collects
+   them. (The address is asked since 12/10.)
+2b. **Code.gs must be redeployed** after the 12/10 address change (paste the new file, Deploy → Manage deployments →
+   New version). Until then the email and sheet leave the address out. The sheet's header row updates itself; test rows
+   logged before the change sit one column off.
+2c. **Photos from Tom's Facebook page** (facebook.com/TomNoblesLawn) not pulled yet: Facebook blocks automated
+   downloads, and its image links expire, so they can't be hot-linked. Tom or John Paul needs to download them.
 3. Stripe is **test mode** only (verified 12/6). Real payments need Tom's own Stripe account and a live Payment Link.
 4. **Photos are hot-linked** from Tom's Squarespace site and Google (lh3.googleusercontent.com). If either changes, images break. Should be downloaded into `assets/img/`.
 5. **No gallery page or lightbox yet** (spec P-2). Project tiles aren't clickable; dead-end "Learn More"/"View All" links were removed 12/6.

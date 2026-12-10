@@ -102,6 +102,11 @@ set up the visit instead. Replaced by `tests/8-callback.spec.js` (4 tests): afte
 within one business day and shows his number; nothing links to a calendar; the no-fee path makes no visit promise;
 the message survives the Stripe round trip. Local run: **230 passed, 0 failed**.
 
+## 12/10: project address
+The contact step now asks for the project address (required). New tests: the address reaches Tom's email; an empty
+address or one with no street name is refused; all 25 personas fill an address and it's checked in what's sent; the
+mailer's sheet header includes "Project address". Local run: **236 passed, 0 failed**.
+
 ## Known gaps (not built yet, from the spec)
 
 Request address and timeline (spec §6), the real Stripe test-mode Payment Link (C-9), gallery page/lightbox (P-2; the dead-end links were removed 12/6), budget

@@ -24,7 +24,7 @@ One long page, top to bottom:
 7. **Request a Quote** – the final call to action, then contact details
 
 Every **Request a Quote** button opens the **quote estimator**: a short questionnaire that gives the visitor a
-ballpark price range, asks whether it fits their budget, and then collects their contact info, optional photos of
+ballpark price range, asks whether it fits their budget, and then collects their contact info and project address, optional photos of
 their yard, and the $150 consultation fee (credited to the project if they hire Tom). After paying, Tom calls
 them within one business day to set up his visit (no online calendar, on purpose: it keeps it personal). Each request is emailed to Tom
 with the photos attached and a reference number that also appears on the Stripe payment.

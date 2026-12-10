@@ -19,17 +19,28 @@ async function toContact(page, opts = {}) {
   await pick(page, 'fit', 'yes');
   return ctx;
 }
-const fill = async (page, name = 'Pat Doe', phone = '919-555-0199', email = 'pat@example.com') => {
+const fill = async (page, name = 'Pat Doe', phone = '919-555-0199', email = 'pat@example.com', address = '101 Main St, Cary') => {
   await page.locator('[data-text="c.name"]').fill(name);
   await page.locator('[data-text="c.phone"]').fill(phone);
   await page.locator('[data-text="c.email"]').fill(email);
+  await page.locator('[data-text="c.address"]').fill(address);
 };
+
+test('the address is sent to Tom', async ({ page }) => {
+  const { posts } = await toContact(page);
+  await fill(page, 'Pat Doe', '919-555-0199', 'pat@example.com', '742 Evergreen Ter, Apex');
+  await next(page);
+  await expect(page.locator('.q-title')).toHaveText(/book your consultation/i);
+  expect(posts[0].address).toBe('742 Evergreen Ter, Apex');
+});
 
 test.describe('required fields', () => {
   for (const [what, args, msg] of [
     ['empty name', ['', '919-555-0199', 'pat@example.com'], /name/i],
     ['short phone', ['Pat Doe', '555-0199', 'pat@example.com'], /10-digit/],
     ['bad email', ['Pat Doe', '919-555-0199', 'pat@example'], /email/i],
+    ['empty address', ['Pat Doe', '919-555-0199', 'pat@example.com', ''], /address/i],
+    ['address with no street', ['Pat Doe', '919-555-0199', 'pat@example.com', '12345'], /address/i],
   ]) {
     test(`${what} is caught and nothing is sent`, async ({ page }) => {
       const { posts } = await toContact(page);
