@@ -48,7 +48,7 @@
     material: 'standard',
     slope: 'flat', access: 'wide', removal: 'no', water: 'no',
     zip: '', timeline: '',
-    fit: null, budget: '', sendAnyway: false,
+    fit: null, budget: '', sendAnyway: false, agreed: false,
     c: { name: '', phone: '', email: '', address: '', notes: '' },
     hp: '',                       // honeypot: real people never see or fill this
     photos: [],                   // [{ name, blob }] already shrunk for email
@@ -66,6 +66,7 @@
     'intro', 'type', 'details', showMaterial() ? 'material' : null, 'site', 'estimate',
     S.fit === 'close' ? 'options' : null,
     S.fit === 'no' ? 'over' : null,
+    (S.fit === 'yes' || S.fit === 'close') ? 'understand' : null,
     (S.fit === 'yes' || S.fit === 'close' || S.sendAnyway) ? 'contact' : null,
     (S.fit === 'yes' || S.fit === 'close') ? 'pay' : null,
     'done',
@@ -252,6 +253,19 @@
          </div>`,
       valid: () => S.sendAnyway || 'Choose an option, or close this window.',
     },
+    // The visitor confirms the range is an estimate, not a final price (required before booking).
+    understand: {
+      render: () => head('Before you book', 'One quick thing to agree to.') +
+        `<div class="q-understand">
+           <div class="q-understand-est"><span>Your estimate</span><strong>${money(S.est.low)} – ${money(S.est.high)}</strong></div>
+           <label class="q-check">
+             <input type="checkbox" data-agree ${S.agreed ? 'checked' : ''}>
+             <span>I understand this price range is <strong>an estimate, not a final quote.</strong> Tom sets the final price
+             after he sees my yard at the on-site consultation, and it may be higher or lower than this range.</span>
+           </label>
+         </div>`,
+      valid: () => S.agreed || 'Please check the box to continue.',
+    },
     contact: {
       render: () => head('Your contact info', S.sendAnyway ? 'Tom will reach out if he can fit your budget.' : 'So Tom can confirm your consultation.') +
         `<div class="q-form">
@@ -292,7 +306,15 @@
     done: {
       render: () => head(S.sendAnyway ? 'Got it. Thank you!' : 'You’re all set!',
         S.sendAnyway ? 'Tom has your project details and will reach out if he can help.'
-          : 'Tom has your project details and will call you within one business day to set up his visit.') +
+          : (S.paid ? 'Your payment went through and Tom has your project details.' : 'Tom has your project details.')) +
+        (S.sendAnyway ? '' : `<div class="q-next-up" role="status">
+           <svg class="q-next-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
+           <div>
+             <p class="q-next-kicker">What happens next</p>
+             <p class="q-next-big">Tom will call you within one business day</p>
+             <p class="q-next-text">He’ll call${S.c.phone ? ` <strong>${esc(S.c.phone)}</strong>` : ''} to pick a day for his visit to your yard. The call will come from <strong>${esc(P.phone)}</strong>.</p>
+           </div>
+         </div>`) +
         `<div class="q-summary"><div><span>Your estimate</span><strong>${money(S.est.low)} – ${money(S.est.high)}</strong></div>
           <div><span>Project</span><strong>${[...S.types].map((t) => TYPES.find(([v]) => v === t)[1]).join(', ')}</strong></div>
           ${S.paid ? `<div><span>Consultation fee</span><strong>${money(P.consultFee)} paid ✓</strong></div>` : ''}
@@ -500,7 +522,10 @@
       render(0);
     }
   });
-  dlg.addEventListener('change', (e) => { if (e.target.matches('[data-photos]')) addPhotos(e.target); });
+  dlg.addEventListener('change', (e) => {
+    if (e.target.matches('[data-photos]')) addPhotos(e.target);
+    if (e.target.matches('[data-agree]')) { S.agreed = e.target.checked; body.querySelector('.q-error').textContent = ''; }
+  });
   dlg.addEventListener('input', (e) => {
     const t = e.target;
     if (t.dataset.num) S.d[t.dataset.num] = Math.max(0, +t.value || 0);
@@ -553,7 +578,7 @@
   // back to  ...?paid=1&session_id=...  and we show the "You're all set" screen with the payment marked.
   function saveForReturn() {
     try {
-      sessionStorage.setItem('mo-booking', JSON.stringify({ est: S.est, types: [...S.types], id: S.id, c: { name: S.c.name, email: S.c.email } }));
+      sessionStorage.setItem('mo-booking', JSON.stringify({ est: S.est, types: [...S.types], id: S.id, c: { name: S.c.name, email: S.c.email, phone: S.c.phone } }));
     } catch { /* private browsing: the confirmation just won't show the summary */ }
   }
   const params = new URLSearchParams(location.search);

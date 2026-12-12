@@ -19,14 +19,16 @@ One long page, top to bottom:
 2. **Services** – Hardscapes and Outdoor Lighting
 3. **The Open-Graded Method** – an animated diagram showing why Tom's patios drain instead of trapping water
 4. **Reviews** – Tom's 5.0 Google rating and six real customer reviews
-5. **Projects** – photos of finished work
-6. **Meet the Owner** – Tom's story
+5. **Projects** – 8 photos of finished work, then a **Before & After** pair (the front walkway)
+6. **Meet the Owner** – Tom's story, with links to his Facebook and Instagram
 7. **Request a Quote** – the final call to action, then contact details
 
 Every **Request a Quote** button opens the **quote estimator**: a short questionnaire that gives the visitor a
-ballpark price range, asks whether it fits their budget, and then collects their contact info and project address, optional photos of
+ballpark price range and asks whether it fits their budget. If it does, they tick a box saying they understand the
+range is an estimate, not a final quote (Tom sets the price on site). Then it collects their contact info and project address, optional photos of
 their yard, and the $150 consultation fee (credited to the project if they hire Tom). After paying, Tom calls
-them within one business day to set up his visit (no online calendar, on purpose: it keeps it personal). Each request is emailed to Tom
+them within one business day to set up his visit (no online calendar, on purpose: it keeps it personal); the last
+screen says so in a big blue "What happens next" panel. Each request is emailed to Tom
 with the photos attached and a reference number that also appears on the Stripe payment.
 
 ## What's in the folder
@@ -98,8 +100,14 @@ and change the name, project and text. Photos are optional. Update `"reviewCount
 Only use real Google reviews Tom has approved.
 
 **Add or change a project photo.** Open `data/projects.json`. Each project has a `"title"` (big word on the photo),
-a `"caption"` (short description, also read aloud by screen readers) and a `"photo"` (the picture's web address, or
-`assets/img/your-photo.jpg` if you put the file in the `assets/img` folder). The first four make up the home page grid.
+a `"caption"` (short description, also read aloud by screen readers), a `"photo"` and an optional `"position"` (which
+part of the photo to keep when it's cropped, e.g. `"center 70%"` keeps the lower part). Photos live in
+`assets/img/projects/`: shrink them to about 1000 × 1250 pixels first (phone photos are much too big) and use a plain
+name like `stone-patio-night.jpg`. Tiles go in groups of four; each group fills one staggered block.
+**Before & after:** `"beforeAfter"` in the same file holds pairs (`"before"` and `"after"` photos taken from the same spot).
+
+**Social links.** Facebook and Instagram addresses are in `data/site.json` (`"facebook"`, `"instagram"`). Leave one
+empty (`""`) to hide its button.
 
 **Swap a hero (top of page) photo.** These are still in `index.html`; look for `class="slide"` and change the address
 inside `--img:url('...')` and the `aria-label` description next to it. The **first** slide is the photo visitors see when

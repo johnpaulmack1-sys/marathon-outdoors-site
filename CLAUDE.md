@@ -45,17 +45,22 @@ css/styles.css      All styling (~1000 lines). Sections in order: fonts → :roo
                     → estimator add-ons → "legibility pass" font-size overrides (keep these last).
 data/rates.json     DATA. Every estimator price range, minimum job, rounding, material labels/descriptions,
                     slope/access multipliers.
-data/site.json      DATA. Phone, email, towns served, consult fee, Stripe link, mailer (`formEndpoint`) URL, service ZIPs.
+data/site.json      DATA. Phone, email, towns served, Facebook/Instagram links, consult fee, Stripe link, mailer (`formEndpoint`) URL, service ZIPs.
 data/reviews.json   DATA. Google rating, review count, Google link, review cards (name, project, text, photos).
-data/projects.json  DATA. Project tiles (title, caption, photo URL). First 4 fill the staggered layout.
+data/projects.json  DATA. Project tiles (title, caption, photo, optional position) in groups of 4 (each group = one staggered
+                    block; block 2+ is `.project-grid.more`, mirrored), plus `beforeAfter` pairs shown under them.
 js/content.js       Loads the 4 JSON files, fills reviews/projects/contact into the page, builds
-                    window.MO_PRICING = {...rates, ...site}, then loads estimator.js and main.js.
+                    window.MO_PRICING = {...rates, ...site}, then loads estimator.js and main.js. It also turns local
+                    `--img:url('assets/...')` paths into full addresses (a url() in a CSS variable is otherwise read
+                    relative to css/, which broke local photos).
 js/estimator.js     The quote estimator pop-up: steps, price math (estimate()), validation, submit.
                     Exposes window.MO_estimate(answers) so tests can check the math without clicking.
 js/main.js          Header scroll state, mobile menu, hero slideshow + parallax, scroll reveals,
                     method-diagram animation trigger, procedurally drawn SVG stone textures.
 assets/fonts/       HiJO Black (titles), Antonio Bold (labels/nav/buttons), Satoshi (body). Fontshare license.
-assets/img/         logo.png (transparent), logo.webp (original). No project photos stored locally.
+assets/img/         logo.png (transparent), logo.webp (original).
+assets/img/projects/  Tom's project photos (from John Paul's marathonoutdoorspics folder, 12/12), resized to ≤1000×1250,
+                    JPEG q72, camera/GPS data stripped. Used by projects.json, hero slides 2–3 and the service cards.
 .claude/commands/wrap-up.md   The /wrap-up end-of-session command.
 tests/              Playwright tests for testing layers 1–6 of the Maintenance & Testing Plan + the mailer (see "Testing").
 playwright.config.js  Test browsers/sizes. package.json  Test packages only (the site needs no install).
@@ -77,15 +82,16 @@ The data files need a web server — opening `index.html` from disk (`file://`) 
 
 | # | id | Content |
 |---|----|---------|
-| 1 | (hero) | 3-photo slideshow (**first = lit steps at night from above**, preloaded in `<head>`), black panel, logo, "Enhanced Outdoor Living", Request a Quote / See Our Work, 5.0 on Google |
+| 1 | (hero) | 3-photo slideshow (**first = lit steps at night from above**, preloaded in `<head>`; 2–3 are local: lit path to fire pit, dusk patio with water features), black panel, logo, "Enhanced Outdoor Living", Request a Quote / See Our Work, 5.0 on Google |
 | 2 | `#services` | Two cards: Hardscapes (tags = Tom's services; "How We Build" → #method), Outdoor Lighting ("Price Your Lighting" opens the estimator) |
 | 3 | `#method` | "The Open-Graded Method": intro + animated cross-sections (traditional vs. Marathon) with 3 notes each |
 | 4 | `#reviews` | 5.0 badge, "21 reviews on Google", 6 real Google reviews (copied Nov 2026) |
-| 5 | `#projects` | 4 staggered project tiles (not links; no gallery page yet) |
-| 6 | `#owner` | Meet the Owner: Tom's bio (3 paragraphs), family photo, Olympic Trials bib, Request a Quote |
+| 5 | `#projects` | 8 project tiles in 2 staggered blocks (not links; no gallery page yet), then "Before & After" (front walkway) |
+| 6 | `#owner` | Meet the Owner: Tom's bio (3 paragraphs), family photo, Olympic Trials bib, Request a Quote, Facebook/Instagram buttons |
 | 7 | `#quote` | Closing call to action ($150 fee, credited if hired), one "Get Your Estimate" button |
 
-Nav: Projects · Services · Reviews · Meet the Owner · Request a Quote. Footer repeats nav + Tom's phone/email/towns (from site.json).
+Nav: Projects · Services · Reviews · Meet the Owner · Request a Quote. Footer repeats nav + Tom's phone/email/towns and
+Facebook/Instagram buttons (all from site.json; an empty social link hides its button). Social links open in a new tab.
 
 **Opening position (fixed 12/6):** the site always opens at the top, on the hero. Head script sets
 `history.scrollRestoration = 'manual'` and strips any `#section` from the address (except `#get-quote`); `main.js`
@@ -97,7 +103,9 @@ On phones (≤900px) a hamburger menu and a sticky "Call Tom / Request a Quote" 
 
 - Opened by **any element with `data-quote`** (click handler on `document`). Also opens if the URL hash is `#get-quote`.
 - State lives in one object `S` (reset by `fresh()`); current step in `step`. `flow()` builds the step list dynamically.
-- Steps: `intro → type → details → material* → site → estimate → [options | over] → contact → pay → done`
+- Steps: `intro → type → details → material* → site → estimate → [options | over] → understand* → contact → pay → done`
+  - `understand` (12/12, only when the budget answer is yes/close): a required checkbox, "I understand this price range is
+    an estimate, not a final quote…" (`S.agreed`). Not shown on the "send my info, no fee" path. Not sent to the mailer.
   - `intro` is one short line (kept brief on purpose). Every size box says what to measure and the unit (`num(key, val, what, unit)`).
   - `contact` asks name, phone, email and **project address** (required since 12/10: ≥5 characters with a letter;
     sent as `address`), then "Anything else?" notes + up to 5 photos. Photos are shrunk in the browser to ≤1600 px JPEG (`shrink()`).
@@ -131,7 +139,8 @@ On phones (≤900px) a hamburger menu and a sticky "Call Tom / Request a Quote" 
   `client_reference_id`, after saving the summary in `sessionStorage` (`mo-booking`). The Payment Link must redirect to
   `<site>/?paid=1&session_id={CHECKOUT_SESSION_ID}`; on load, `?paid=1` opens the "You're all set · $150 paid" screen
   and tidies the URL. Without a link, a "(demo)" button is shown. Test-mode links show the 4242 test card hint.
-- **Done:** "You're all set" says Tom will call **within one business day** to set up his visit, plus his phone number.
+- **Done:** "You're all set" shows a big accent-blue **"What happens next: Tom will call you within one business day"**
+  panel (`.q-next-up`) with the customer's phone (kept through the Stripe round trip in `mo-booking`) and Tom's number.
   The pay step says the same ("After you pay, Tom calls you to pick a day"). The "send my info, no fee" path makes no
   visit promise ("Tom will reach out if he can help"). No calendar or booking link anywhere (tested).
 
@@ -147,7 +156,7 @@ python3 -m http.server 8000     # then visit http://localhost:8000
 
 Commit and push to `main`; GitHub Pages republishes automatically (once Pages is enabled on `main` / root).
 **Bump the cache-buster** `?v=N` on `css/styles.css` and `js/content.js` in `index.html` whenever CSS or JS changes
-(currently `v=18`). content.js passes the same version to the scripts and data files it loads.
+(currently `v=19`). content.js passes the same version to the scripts and data files it loads.
 
 ## Testing
 
@@ -159,10 +168,10 @@ Tests live in `tests/` (Playwright). Every push to GitHub runs them all (Actions
 | `2-fuzz.spec.js` | 5,000 random projects vs. rules that must always hold |
 | `3-personas.spec.js` + `personas.json` | 25 simulated customers through the whole journey |
 | `4-devices.spec.js` | Opens at top on the night-steps photo, no #hash after nav clicks, no sideways scroll, menu, phone bar, reduced motion, screenshots per size |
-| `5-quality.spec.js` | SEO basics, alt text, links (no dead ends), ARIA, labels, data-file sanity, axe (if installed), outside links |
+| `5-quality.spec.js` | SEO basics, alt text, links (no dead ends), ARIA, labels, data-file sanity, axe (if installed), outside links (Facebook/Instagram skipped: they block bots), social links from site.json |
 | `6-form.spec.js` | Required fields, send-once, form-service-down, honeypot, injection, huge input, photos, Stripe redirect/return |
 | `7-mailer.spec.js` | Runs `apps-script/Code.gs` with stand-ins for Gmail/Sheets: email + attachments, reply-to, sheet log, honeypot, bad input |
-| `8-callback.spec.js` | After paying: "Tom will call within one business day" + his number; no calendar links; no promise on the no-fee path; survives Stripe return |
+| `8-callback.spec.js` | "Not final" checkbox required (yes and close paths); after paying, the big "Tom will call you" panel (≥24px, both numbers); no calendar links; nothing on the no-fee path; survives Stripe return |
 
 Run: `npm install && npx playwright install && npx playwright test`. Without internet set `OFFLINE=1`
 (skips outside-link checks). With only a system Chrome: `CHROME_PATH=/path/to/chrome npx playwright test`.
@@ -201,7 +210,7 @@ When you fix a bug, add a test that would have caught it, and log it in `docs/TE
 - Never add a review that isn't a real Google review Tom approved.
 - Never remove the "estimate, not a quote" framing from the estimator.
 
-## Not built yet / known issues (as of 2026-12-10)
+## Not built yet / known issues (as of 2026-12-12)
 
 The site is mid-build (prototype review 12/7, final 12/14), so many spec items are simply **not built yet** —
 most are scheduled for Phase 7 "Must-haves" (12/8–12/12). Remove each item here when it's done.
@@ -212,13 +221,13 @@ most are scheduled for Phase 7 "Must-haves" (12/8–12/12). Remove each item her
    them. (The address is asked since 12/10.)
 2b. **Code.gs redeployed 12/10** with the address row (same /exec URL); live test email with an address not checked yet.
    The sheet's header row updates itself; test rows logged before the change sit one column off.
-2c. **Photos from Tom's Facebook page** (facebook.com/TomNoblesLawn) not pulled yet: Facebook blocks automated
-   downloads, and its image links expire, so they can't be hot-linked. Tom or John Paul needs to download them.
+2c. **More photos coming from Tom** (12/12). John Paul's first 18 are in `assets/img/projects/` (2 unused: a deck view and
+   a turf yard). Only one clear before/after pair so far (front walkway).
 3. Stripe is **test mode** only (verified 12/6). Real payments need Tom's own Stripe account and a live Payment Link.
-4. **Photos are hot-linked** from Tom's Squarespace site and Google (lh3.googleusercontent.com). If either changes, images break. Should be downloaded into `assets/img/`.
+4. **Some photos are still hot-linked** from Tom's Squarespace site (hero slide 1, family photo, bib) and Google (review photos). If either changes, those break.
 5. **No gallery page or lightbox yet** (spec P-2). Project tiles aren't clickable; dead-end "Learn More"/"View All" links were removed 12/6.
 6. **Single page only.** The spec's separate Estimator, Our Method, Reviews and Projects pages are sections or a pop-up here.
-7. Hero photos and the "5.0 on Google" hero line are still in index.html (not data files).
+7. Hero photos, the two service-card photos and the "5.0 on Google" hero line are still in index.html (not data files).
 8. Tom's brick-walkway job (400 sq ft, $12–16k) prices lower than his brick rate + 15% walkway premium gives ($15.5–17.5k).
    Ask Tom which is right before 12/14.
 9. Lighthouse is report-only (12/6: performance 98–100, accessibility 100, best practices 96, SEO 100; scores print in the Actions log under "Print Lighthouse scores"; full report in the

@@ -1,7 +1,7 @@
 // After the request is sent (and the fee paid), Tom calls the customer to set up the visit.
 // There is no booking calendar (decided 12/8): the site must say Tom will call, and never link to one.
 const { test, expect } = require('@playwright/test');
-const { openSite, openEstimator, next, pick, FORM_URL } = require('./helpers');
+const { openSite, openEstimator, next, pick, agree, FORM_URL } = require('./helpers');
 
 async function finish(page, { fit = 'yes' } = {}) {
   await openEstimator(page);
@@ -12,6 +12,7 @@ async function finish(page, { fit = 'yes' } = {}) {
   await next(page);
   await pick(page, 'fit', fit);
   if (fit === 'no') await pick(page, 'over', 'send');
+  else await agree(page);
   await page.locator('[data-text="c.name"]').fill('Pat Doe');
   await page.locator('[data-text="c.phone"]').fill('919-555-0199');
   await page.locator('[data-text="c.email"]').fill('pat@example.com');
@@ -28,8 +29,53 @@ test('after paying, "You\'re all set" says Tom will call within one business day
   await finish(page);
   const dlg = page.locator('#quote-dialog');
   await expect(dlg.locator('.q-title')).toHaveText(/all set/i);
-  await expect(dlg).toContainText(/call you within one business day/i);
+  // The "Tom will call you" message is a big highlighted panel, not small print.
+  const panel = dlg.locator('.q-next-up');
+  await expect(panel).toBeVisible();
+  await expect(panel.locator('.q-next-big')).toHaveText(/tom will call you within one business day/i);
+  await expect(panel).toContainText('919-555-0199');          // the customer's own number
+  await expect(panel).toContainText('(919) 665-7652');        // the number Tom calls from
+  const size = await panel.locator('.q-next-big').evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+  expect(size).toBeGreaterThanOrEqual(24);
   await expect(dlg.locator('a[href^="tel:"]')).toHaveAttribute('href', 'tel:9196657652');
+});
+
+test('the price range must be acknowledged as "not final" before booking', async ({ page }) => {
+  const { posts } = await openSite(page, { site: { formEndpoint: FORM_URL, stripePaymentLink: '' } });
+  await openEstimator(page);
+  await next(page);
+  await page.locator('[data-multi="types"][data-value="patio"]').click();
+  await next(page); await next(page); await next(page);
+  await page.locator('[data-text="zip"]').fill('27511');
+  await next(page);
+  await pick(page, 'fit', 'yes');
+  const dlg = page.locator('#quote-dialog');
+  await expect(dlg.locator('.q-title')).toHaveText(/before you book/i);
+  await expect(dlg).toContainText(/estimate, not a final quote/i);
+  await next(page);                                             // box not ticked
+  await expect(dlg.locator('.q-error')).toHaveText(/check the box/i);
+  await expect(dlg.locator('.q-title')).toHaveText(/before you book/i);
+  await dlg.locator('[data-agree]').check();
+  await expect(dlg.locator('.q-error')).toHaveText('');
+  await next(page);
+  await expect(dlg.locator('[data-text="c.name"]')).toBeVisible();
+  expect(posts).toHaveLength(0);
+  // Going Back keeps the box ticked.
+  await dlg.locator('.q-back').click();
+  await expect(dlg.locator('[data-agree]')).toBeChecked();
+});
+
+test('the "close, a little high" path also asks for the checkbox', async ({ page }) => {
+  await openSite(page, { site: { formEndpoint: FORM_URL, stripePaymentLink: '' } });
+  await openEstimator(page);
+  await next(page);
+  await page.locator('[data-multi="types"][data-value="patio"]').click();
+  await next(page); await next(page); await next(page);
+  await page.locator('[data-text="zip"]').fill('27511');
+  await next(page);
+  await pick(page, 'fit', 'close');
+  await next(page);                                             // keep the plan
+  await expect(page.locator('#quote-dialog .q-title')).toHaveText(/before you book/i);
 });
 
 test('no step links to a booking calendar', async ({ page }) => {
@@ -44,6 +90,8 @@ test('"send my info, no fee" path: no fee, no visit promise', async ({ page }) =
   const dlg = page.locator('#quote-dialog');
   await expect(dlg.locator('.q-title')).toHaveText(/thank you/i);
   await expect(dlg).not.toContainText(/one business day/i);
+  await expect(dlg.locator('.q-next-up')).toHaveCount(0);
+  await expect(dlg).not.toContainText(/before you book/i);
 });
 
 test('coming back from Stripe still shows the "Tom will call" message', async ({ page }) => {

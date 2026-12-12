@@ -1,25 +1,62 @@
 {
-  "_note": "Project tiles on the home page, in order. The first 4 fill the staggered layout. 'caption' is also used as the photo's description for screen readers.",
+  "_note": "Project tiles on the home page, in order, in groups of 4 (each group fills one staggered block). 'caption' is also the photo's description for screen readers. 'position' (optional) is the focal point when the photo is cropped, e.g. 'center 70%'. Photos live in assets/img/projects/ (resized to ≤1000×1250, location data stripped).",
   "projects": [
     {
-      "title": "Patios",
-      "caption": "Patio with fire pit, seating wall & sun sail",
-      "photo": "https://images.squarespace-cdn.com/content/v1/65f473b0e1353c75dc67d899/c3e3a868-4328-44dc-a740-19c609350d24/Kevin+Patio+Arial.JPG?format=1500w"
+      "title": "Outdoor Lighting",
+      "caption": "Lit gravel path to a fire pit, seen from above at night",
+      "photo": "assets/img/projects/backyard-path-aerial-night.jpg",
+      "position": "center 35%"
     },
     {
-      "title": "Steps & Stairs",
-      "caption": "Stair treads with fire pit and seating wall",
-      "photo": "https://images.squarespace-cdn.com/content/v1/65f473b0e1353c75dc67d899/84643521-4885-46d8-ab46-7208fcb7dc7a/Mill+Valley+Stairs.JPG?format=1500w"
+      "title": "Fire Pits",
+      "caption": "Stone fire pit with path lights at dusk",
+      "photo": "assets/img/projects/fire-pit-night.jpg",
+      "position": "center 72%"
     },
     {
-      "title": "Walkways",
-      "caption": "Herringbone paver walkway with landings",
-      "photo": "https://images.squarespace-cdn.com/content/v1/65f473b0e1353c75dc67d899/10875d74-0bc5-4efc-95f9-2cb311d00f47/Pam+Steps+Looking+Down.JPG?format=1500w"
+      "title": "Steps & Walkways",
+      "caption": "Paver front steps and walkway with a dark border",
+      "photo": "assets/img/projects/front-steps-and-walk.jpg",
+      "position": "center 60%"
+    },
+    {
+      "title": "Retaining Walls",
+      "caption": "Block retaining wall with a gravel patio and stone steps",
+      "photo": "assets/img/projects/retaining-wall-gravel-patio.jpg",
+      "position": "center 55%"
+    },
+    {
+      "title": "Natural Stone Steps",
+      "caption": "Natural stone steps set between boulders",
+      "photo": "assets/img/projects/natural-stone-steps.jpg",
+      "position": "center 65%"
     },
     {
       "title": "Seating Walls",
-      "caption": "Patio with seating walls",
-      "photo": "https://images.squarespace-cdn.com/content/v1/65f473b0e1353c75dc67d899/bafc0ca5-4f9e-475a-ab2e-323fdec242aa/Pam+Back+Patio.JPG?format=1500w"
+      "caption": "Seating wall with built-in lights on a paver patio",
+      "photo": "assets/img/projects/seating-wall-lights.jpg",
+      "position": "center 40%"
+    },
+    {
+      "title": "Backyard Makeovers",
+      "caption": "Retaining wall, boulders and a new lawn beside the deck",
+      "photo": "assets/img/projects/retaining-wall-boulders.jpg",
+      "position": "center 60%"
+    },
+    {
+      "title": "Garden Walls",
+      "caption": "Curved block walls around raised garden beds",
+      "photo": "assets/img/projects/raised-beds-block-wall.jpg",
+      "position": "center 85%"
+    }
+  ],
+  "_beforeAfter_note": "Before-and-after pairs shown under the tiles. Use photos taken from the same spot.",
+  "beforeAfter": [
+    {
+      "title": "Front Walkway",
+      "caption": "An old concrete walk replaced with a paver walkway and border",
+      "before": "assets/img/projects/front-walk-before.jpg",
+      "after": "assets/img/projects/front-walk-after.jpg"
     }
   ]
 }

@@ -3,7 +3,7 @@
 // check the price shown, answer the budget question, fill in contact info, pay (demo) and land on the confirmation.
 // A fake form service records exactly what would be emailed to Tom.
 const { test, expect } = require('@playwright/test');
-const { openSite, openEstimator, next, pick, estimate, FORM_URL } = require('./helpers');
+const { openSite, openEstimator, next, pick, estimate, FORM_URL, agree } = require('./helpers');
 const PERSONAS = require('./personas.json');
 
 const NUM_KEYS = ['patioL', 'patioW', 'walkLen', 'wallLen', 'seatLen', 'steps', 'fixtures', 'drainLen', 'turfSqFt'];
@@ -70,6 +70,12 @@ for (const p of PERSONAS) {
     if (p.fit === 'no') {
       if (p.budget) await pick(page, 'budget', p.budget);
       await pick(page, 'over', 'send');
+    }
+
+    // 6b. "estimate, not a final quote" checkbox (only on the booking paths)
+    if (p.fit !== 'no') {
+      await expect(page.locator('.q-title')).toHaveText(/before you book/i);
+      await agree(page);
     }
 
     // 7. contact

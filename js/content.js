@@ -45,6 +45,10 @@
     document.querySelectorAll('[data-site="email"]').forEach((el) => { el.textContent = site.email; });
     document.querySelectorAll('[data-site="email-link"]').forEach((el) => { el.href = `mailto:${site.email}`; });
     document.querySelectorAll('[data-site="towns"]').forEach((el) => { el.textContent = site.townsServed; });
+    // Social pages: set the link, or hide it if site.json leaves it empty.
+    ['facebook', 'instagram'].forEach((k) => document.querySelectorAll(`[data-site="${k}-link"]`).forEach((el) => {
+      if (site[k]) el.href = site[k]; else el.hidden = true;
+    }));
   }
 
   // ---------- reviews ----------
@@ -73,12 +77,39 @@
   const tiles = document.querySelector('.project-grid');
   if (projects) {
     const delay = [0, 1, 1, 2];   // stagger used by the 4-tile layout
-    tiles.innerHTML = projects.projects.map((p, i) =>
+    const pos = (p) => (p.position ? `;--pos:${esc(p.position)}` : '');
+    const tile = (p, i) =>
       `<div class="tile t${(i % 4) + 1} reveal" style="--d:${delay[i % 4]}">
-         <div class="photo dark" role="img" aria-label="${esc(p.caption)}" style="--img:url('${esc(p.photo)}')"></div>
+         <div class="photo dark" role="img" aria-label="${esc(p.caption)}" style="--img:url('${esc(p.photo)}')${pos(p)}"></div>
          <div class="tile-caption"><h3>${esc(p.title)}</h3><span>${esc(p.caption)}</span></div>
-       </div>`).join('');
+       </div>`;
+    // Every 4 tiles fill one staggered block; extra blocks go right after the first one.
+    const groups = [];
+    for (let i = 0; i < projects.projects.length; i += 4) groups.push(projects.projects.slice(i, i + 4));
+    tiles.innerHTML = (groups[0] || []).map(tile).join('');
+    groups.slice(1).reverse().forEach((g) => tiles.insertAdjacentHTML('afterend', `<div class="project-grid more">${g.map(tile).join('')}</div>`));
+    // Before & after pairs, under the tiles.
+    const ba = document.querySelector('.before-after');
+    if (ba && projects.beforeAfter && projects.beforeAfter.length) {
+      ba.innerHTML = projects.beforeAfter.map((p) =>
+        `<figure class="ba reveal">
+           <div class="ba-pair">
+             <div class="ba-side"><div class="photo dark" role="img" aria-label="${esc(p.title)}, before" style="--img:url('${esc(p.before)}')"></div><span class="ba-tag">Before</span></div>
+             <div class="ba-side"><div class="photo dark" role="img" aria-label="${esc(p.title)}, after: ${esc(p.caption)}" style="--img:url('${esc(p.after)}')"></div><span class="ba-tag ba-after">After</span></div>
+           </div>
+           <figcaption><h3>${esc(p.title)}</h3><span>${esc(p.caption)}</span></figcaption>
+         </figure>`).join('');
+    } else if (ba) ba.hidden = true;
   } else problem(tiles, 'project photos');
+
+  // ---------- local photo paths ----------
+  // A url() inside a CSS variable is read relative to css/styles.css, not the page. So a local photo like
+  // 'assets/img/projects/x.jpg' (in index.html or a data file) is turned into a full address here.
+  document.querySelectorAll('[style*="--img"]').forEach((el) => {
+    const v = el.style.getPropertyValue('--img');
+    const m = v.match(/url\((['"]?)([^'")]+)\1\)/);
+    if (m && !/^(https?:|data:|\/)/.test(m[2])) el.style.setProperty('--img', `url('${new URL(m[2], document.baseURI).href}')`);
+  });
 
   // ---------- estimator settings ----------
   if (rates && site) window.MO_PRICING = { ...rates, ...site };

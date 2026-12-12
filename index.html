@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Marathon Outdoors | Hardscaping &amp; Outdoor Lighting in Cary, NC</title>
   <meta name="description" content="Marathon Outdoors builds patios, retaining walls, walkways, steps, fire pits and outdoor lighting on an open-graded stone base in Cary, Apex, Raleigh, Durham and Chapel Hill, NC. Get a ballpark price online.">
-  <link rel="stylesheet" href="css/styles.css?v=18">
+  <link rel="stylesheet" href="css/styles.css?v=19">
   <!-- The first hero photo (lit steps at night, from above) starts downloading right away. Keep in sync with the first .slide. -->
   <link rel="preload" as="image" fetchpriority="high" href="https://images.squarespace-cdn.com/content/v1/65f473b0e1353c75dc67d899/5833d094-7065-40bc-8297-84f05008bb3a/Pam+Steps+Lighting.jpg?format=2500w">
   <!-- Turns on the scroll animations only when JavaScript runs.
@@ -45,8 +45,8 @@
         <!-- Photos are loaded from Marathon Outdoors' current site (marathonoutdoorsnc.com).
              The FIRST slide is the one visitors see on arrival: the bird's-eye night shot of the lit steps (Tom/John Paul's pick). -->
         <div class="slide is-active" role="img" aria-label="Lit stone steps and paver landings at night, seen from above" style="--img:url('https://images.squarespace-cdn.com/content/v1/65f473b0e1353c75dc67d899/5833d094-7065-40bc-8297-84f05008bb3a/Pam+Steps+Lighting.jpg?format=2500w'); --pos:center 60%"></div>
-        <div class="slide" role="img" aria-label="Front yard landscape lighting at night" style="--img:url('https://images.squarespace-cdn.com/content/v1/65f473b0e1353c75dc67d899/c6737a00-3f98-446c-b4c2-1e24a756b4c6/Pam+Front+House+Lighting.JPG?format=2500w')"></div>
-        <div class="slide" role="img" aria-label="Paver patio with fire pit and seating wall" style="--img:url('https://images.squarespace-cdn.com/content/v1/65f473b0e1353c75dc67d899/b3ac4c7a-02c4-42c7-b710-ab89f88c3330/Project+1+Pre-Completion+Wall+and+Fire+Pit+Detail.JPG?format=2500w')"></div>
+        <div class="slide" role="img" aria-label="Lit path leading to a stone fire pit at night" style="--img:url('assets/img/projects/fire-pit-path-lighting-night.jpg');--pos:center 60%"></div>
+        <div class="slide" role="img" aria-label="Backyard patio with lit water features at dusk" style="--img:url('assets/img/projects/patio-water-features-dusk.jpg');--pos:center 65%"></div>
       </div>
       <div class="hero-overlay"></div>
 
@@ -82,7 +82,7 @@
 
       <div class="service-cards">
         <article class="service-card reveal" style="--d:0">
-          <div class="photo" role="img" aria-label="Paver patio with steps and seating wall" style="--img:url('https://images.squarespace-cdn.com/content/v1/65f473b0e1353c75dc67d899/719923dd-8df9-4a46-b848-27bc4f26b606/Colberg+Steps.JPG?format=1500w')"></div>
+          <div class="photo" role="img" aria-label="Paver front steps with a dark border and new plantings" style="--img:url('assets/img/projects/paver-front-steps.jpg');--pos:center 55%"></div>
           <div class="service-body">
             <h3 class="card-title">Hardscapes</h3>
             <p>Paver, brick and gravel patios, walkways, retaining walls and steps, all built on an open-graded stone base that drains.</p>
@@ -94,7 +94,7 @@
         </article>
 
         <article class="service-card reveal" style="--d:1">
-          <div class="photo dark" role="img" aria-label="Front yard landscape lighting at night" style="--img:url('https://images.squarespace-cdn.com/content/v1/65f473b0e1353c75dc67d899/c6737a00-3f98-446c-b4c2-1e24a756b4c6/Pam+Front+House+Lighting.JPG?format=1500w'); --pos:center 70%"></div>
+          <div class="photo dark" role="img" aria-label="Gravel path lined with lights leading to a fire pit at night" style="--img:url('assets/img/projects/gravel-path-lighting-night.jpg');--pos:center 55%; --pos:center 70%"></div>
           <div class="service-body">
             <h3 class="card-title">Outdoor Lighting</h3>
             <p>Landscape and patio lighting that shows off the stonework at night and makes your outdoor space usable after sunset.</p>
@@ -189,9 +189,13 @@
         <h2 class="section-title">Projects</h2>
       </div>
 
-      <!-- Project tiles are filled in from data/projects.json by js/content.js. -->
+      <!-- Project tiles and before/after pairs are filled in from data/projects.json by js/content.js. -->
       <div class="project-grid">
       </div>
+      <div class="section-head reveal ba-head">
+        <h2 class="section-title">Before &amp; After</h2>
+      </div>
+      <div class="before-after"></div>
     </section>
 
     <!-- ============ 6. MEET THE OWNER ============ -->
@@ -210,6 +214,11 @@
         <p>He went on to <strong>graduate from UNC Charlotte with an engineering degree</strong>, where he also <strong>ran Division I cross country</strong> and track. His passion for running continued beyond college, eventually earning him a <strong>qualifying time for the U.S. Olympic Marathon Trials</strong> (2020).</p>
         <p>After working in engineering, Tom decided to turn his entrepreneurial interests and passion for outdoor design into a business. In 2022, he <strong>founded Marathon Outdoors</strong>, combining his technical background, hands-on experience, and attention to detail to create beautiful, functional outdoor spaces.</p>
         <a data-quote href="#quote" class="btn-solid">Request a Quote</a>
+        <p class="follow">See Tom's latest jobs:</p>
+        <div class="social social-light">
+          <a data-site="facebook-link" href="https://www.facebook.com/TomNoblesLawn/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1z"/></svg><span>Facebook</span></a>
+          <a data-site="instagram-link" href="https://www.instagram.com/marathonoutdoors/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM21 8.1c-.1-1.5-.4-2.8-1.5-3.9S17.1 2.8 15.6 2.7c-1.5-.1-6.1-.1-7.6 0-1.5.1-2.8.4-3.9 1.5S2.8 6.6 2.7 8.1c-.1 1.5-.1 6.1 0 7.6.1 1.5.4 2.8 1.5 3.9s2.4 1.4 3.9 1.5c1.5.1 6.1.1 7.6 0 1.5-.1 2.8-.4 3.9-1.5s1.4-2.4 1.5-3.9c.1-1.5.1-6.1 0-7.6zm-2.1 9.3a3 3 0 0 1-1.7 1.7c-1.2.5-4 .4-5.2.4s-4 .1-5.2-.4a3 3 0 0 1-1.7-1.7c-.5-1.2-.4-4-.4-5.2s-.1-4 .4-5.2a3 3 0 0 1 1.7-1.7c1.2-.5 4-.4 5.2-.4s4-.1 5.2.4a3 3 0 0 1 1.7 1.7c.5 1.2.4 4 .4 5.2s.1 4-.4 5.2z"/></svg><span>Instagram</span></a>
+        </div>
       </div>
     </section>
 
@@ -239,6 +248,10 @@
         <p><a data-site="phone-link" href="tel:9196657652"><span data-site="phone">(919) 665-7652</span></a></p>
         <p><a data-site="email-link" href="mailto:MarathonOutdoorsNC@gmail.com"><span data-site="email">MarathonOutdoorsNC@gmail.com</span></a></p>
         <p data-site="towns">Cary · Apex · Durham · Chapel Hill · Raleigh · Wake County, NC</p>
+        <div class="social">
+          <a data-site="facebook-link" href="https://www.facebook.com/TomNoblesLawn/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1z"/></svg><span>Facebook</span></a>
+          <a data-site="instagram-link" href="https://www.instagram.com/marathonoutdoors/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM21 8.1c-.1-1.5-.4-2.8-1.5-3.9S17.1 2.8 15.6 2.7c-1.5-.1-6.1-.1-7.6 0-1.5.1-2.8.4-3.9 1.5S2.8 6.6 2.7 8.1c-.1 1.5-.1 6.1 0 7.6.1 1.5.4 2.8 1.5 3.9s2.4 1.4 3.9 1.5c1.5.1 6.1.1 7.6 0 1.5-.1 2.8-.4 3.9-1.5s1.4-2.4 1.5-3.9c.1-1.5.1-6.1 0-7.6zm-2.1 9.3a3 3 0 0 1-1.7 1.7c-1.2.5-4 .4-5.2.4s-4 .1-5.2-.4a3 3 0 0 1-1.7-1.7c-.5-1.2-.4-4-.4-5.2s-.1-4 .4-5.2a3 3 0 0 1 1.7-1.7c1.2-.5 4-.4 5.2-.4s4-.1 5.2.4a3 3 0 0 1 1.7 1.7c.5 1.2.4 4 .4 5.2s.1 4-.4 5.2z"/></svg><span>Instagram</span></a>
+        </div>
       </div>
     </div>
     <div class="footer-bottom">
@@ -272,6 +285,6 @@
   </dialog>
 
   <!-- content.js reads the files in /data, fills the page, then loads estimator.js and main.js. -->
-  <script src="js/content.js?v=18"></script>
+  <script src="js/content.js?v=19"></script>
 </body>
 </html>

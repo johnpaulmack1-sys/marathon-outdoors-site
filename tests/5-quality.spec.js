@@ -157,6 +157,28 @@ test.describe('data files', () => {
   });
 });
 
+test('Facebook and Instagram links come from site.json and open in a new tab', async ({ page }, info) => {
+  once(info);
+  await openSite(page);
+  for (const [k, url] of [['facebook', 'https://www.facebook.com/TomNoblesLawn/'], ['instagram', 'https://www.instagram.com/marathonoutdoors/']]) {
+    const links = page.locator(`[data-site="${k}-link"]`);
+    expect(await links.count()).toBeGreaterThanOrEqual(2);       // footer + Meet the Owner
+    for (const a of await links.all()) {
+      await expect(a).toHaveAttribute('href', url);
+      await expect(a).toHaveAttribute('target', '_blank');
+      await expect(a).toHaveAttribute('rel', /noopener/);
+      await expect(a).toHaveAccessibleName(new RegExp(k, 'i'));
+    }
+  }
+});
+
+test('an empty social link in site.json hides that button', async ({ page }, info) => {
+  once(info);
+  await openSite(page, { site: { instagram: '' } });
+  await expect(page.locator('[data-site="instagram-link"]').first()).toBeHidden();
+  await expect(page.locator('[data-site="facebook-link"]').first()).toBeAttached();
+});
+
 test.describe('outside links and photos still work', () => {
   test('every photo address and outside link answers', async ({ page, request }, info) => {
     once(info);
@@ -166,7 +188,8 @@ test.describe('outside links and photos still work', () => {
       ...[...document.querySelectorAll('img')].map((i) => i.src),
       ...[...document.querySelectorAll('[style*="--img"]')].map((e) => (e.getAttribute('style').match(/url\('([^']+)'\)/) || [])[1]),
       ...[...document.querySelectorAll('a[href^="http"]')].map((a) => a.href),
-    ])].filter((u) => u && u.startsWith('http') && !u.includes('127.0.0.1')));
+    ])].filter((u) => u && u.startsWith('http') && !u.includes('127.0.0.1')
+      && !/facebook\.com|instagram\.com/.test(u)));   // these block automated checks; the next test checks their addresses
     const broken = [];
     for (const u of urls) {
       const r = await request.get(u, { failOnStatusCode: false, timeout: 15000 }).catch((e) => ({ status: () => e.message }));

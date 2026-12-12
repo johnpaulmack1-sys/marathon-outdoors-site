@@ -62,6 +62,11 @@ async function openEstimator(page) {
 
 const next = (page) => page.locator('#quote-dialog .q-next').click();
 const pick = (page, group, value) => page.locator(`#quote-dialog [data-pick="${group}"][data-value="${value}"]`).click();
+/** The "estimate, not a final quote" step: tick the box and continue. */
+const agree = async (page) => {
+  await page.locator('#quote-dialog [data-agree]').check();
+  await next(page);
+};
 const errorText = (page) => page.locator('#quote-dialog .q-error').innerText();
 const stepTitle = (page) => page.locator('#quote-dialog .q-title').innerText();
 
@@ -71,4 +76,4 @@ const estimate = (page, answers) => page.evaluate((a) => {
   return { low: e.low, high: e.high, raisedToMin: e.raisedToMin, items: e.items.map((i) => [i[0], i[1][0], i[1][1]]) };
 }, answers);
 
-module.exports = { ROOT, readData, FORM_URL, openSite, openEstimator, next, pick, errorText, stepTitle, estimate };
+module.exports = { ROOT, readData, FORM_URL, openSite, openEstimator, next, pick, agree, errorText, stepTitle, estimate };

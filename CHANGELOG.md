@@ -3,6 +3,20 @@
 All notable changes to the Marathon Outdoors website. Newest first.
 Entries before 2026-12-03 were rebuilt from the git history.
 
+## 2026-12-12 — Tom's photos, social links, "not final" checkbox, bigger callback message
+- **Photos:** 16 of the photos from John Paul's `marathonoutdoorspics` folder are now in `assets/img/projects/` (resized,
+  camera/GPS data stripped). Used for 8 project tiles (now two staggered blocks), a new **Before & After** pair (front
+  walkway), hero slides 2–3 and both service cards. `content.js` now resolves local photo paths (a url() in a CSS
+  variable was being read relative to `css/`).
+- **Social:** Facebook (facebook.com/TomNoblesLawn) and Instagram (@marathonoutdoors) buttons in the footer and Meet
+  the Owner; addresses in `site.json`.
+- **Estimator:** new required step after "Yes, that works" / "Close": tick a box confirming the range is an estimate,
+  not a final quote, and Tom sets the price on site.
+- **Done screen:** "Tom will call you within one business day" is now a large blue panel with the customer's number
+  and the number Tom calls from (was a small gray line).
+- Tests: checkbox required (yes + close paths), panel size/content, social links (hrefs, new tab, hidden when empty).
+  Cache-buster `v=19`.
+
 ## 2026-12-10 — Project address
 - The contact step asks for the **project address** (street and town, required), so Tom knows where the job is before
   he calls. It's sent to the mailer as `address` and shows as "Project address" in the email and sheet.

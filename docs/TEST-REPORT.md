@@ -107,6 +107,14 @@ The contact step now asks for the project address (required). New tests: the add
 address or one with no street name is refused; all 25 personas fill an address and it's checked in what's sent; the
 mailer's sheet header includes "Project address". Local run: **236 passed, 0 failed**.
 
+## 12/12: photos, social links, "not final" checkbox, callback panel
+New tests: the checkbox step blocks booking until ticked (yes and close paths) and stays ticked after Back; the no-fee
+path skips it; the "Tom will call you" panel is visible, at least 24px, and shows both phone numbers; Facebook and
+Instagram links come from site.json, open in a new tab and hide when empty. All 25 personas tick the box.
+**Bug found while checking screenshots:** local photos set with `--img:url('assets/...')` loaded from `css/assets/...`
+(404), because a url() inside a CSS variable is read relative to the stylesheet. Fixed in `content.js`.
+Local run: **246 passed, 0 failed**.
+
 ## Known gaps (not built yet, from the spec)
 
 Request address and timeline (spec §6), the real Stripe test-mode Payment Link (C-9), gallery page/lightbox (P-2; the dead-end links were removed 12/6), budget

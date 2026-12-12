@@ -3,7 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 const { test, expect } = require('@playwright/test');
-const { openSite, openEstimator, next, pick, FORM_URL } = require('./helpers');
+const { openSite, openEstimator, next, pick, FORM_URL, agree } = require('./helpers');
 
 test.beforeEach(({}, info) => test.skip(!['chrome-laptop', 'chrome-android'].includes(info.project.name), 'form tests: laptop + phone'));
 
@@ -17,6 +17,7 @@ async function toContact(page, opts = {}) {
   await page.locator('[data-text="zip"]').fill('27511');
   await next(page);
   await pick(page, 'fit', 'yes');
+  await agree(page);
   return ctx;
 }
 const fill = async (page, name = 'Pat Doe', phone = '919-555-0199', email = 'pat@example.com', address = '101 Main St, Cary') => {
