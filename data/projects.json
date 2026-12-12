@@ -1,5 +1,5 @@
 {
-  "_note": "Project tiles on the home page, in order, in groups of 4 (each group fills one staggered block). 'caption' is also the photo's description for screen readers. 'position' (optional) is the focal point when the photo is cropped, e.g. 'center 70%'. Photos live in assets/img/projects/ (resized to ≤1000×1250, location data stripped).",
+  "_note": "Project tiles on the home page, in order. Tiles 1–7 interlock in one staggered grid (positions .t1–.t7 in css/styles.css); an 8th or later tile gets a plain half-width slot. 'caption' is also the photo's description for screen readers. 'position' (optional) is the focal point when the photo is cropped, e.g. 'center 70%'. Photos live in assets/img/projects/ (resized to ≤1000×1250, location data stripped).",
   "projects": [
     {
       "title": "Outdoor Lighting",
@@ -26,14 +26,8 @@
       "position": "center 55%"
     },
     {
-      "title": "Natural Stone Steps",
-      "caption": "Natural stone steps set between boulders",
-      "photo": "assets/img/projects/natural-stone-steps.jpg",
-      "position": "center 65%"
-    },
-    {
-      "title": "Seating Walls",
-      "caption": "Seating wall with built-in lights on a paver patio",
+      "title": "Outdoor Patios",
+      "caption": "Paver patio with a lit seating wall",
       "photo": "assets/img/projects/seating-wall-lights.jpg",
       "position": "center 40%"
     },
@@ -48,15 +42,6 @@
       "caption": "Curved block walls around raised garden beds",
       "photo": "assets/img/projects/raised-beds-block-wall.jpg",
       "position": "center 85%"
-    }
-  ],
-  "_beforeAfter_note": "Before-and-after pairs shown under the tiles. Use photos taken from the same spot.",
-  "beforeAfter": [
-    {
-      "title": "Front Walkway",
-      "caption": "An old concrete walk replaced with a paver walkway and border",
-      "before": "assets/img/projects/front-walk-before.jpg",
-      "after": "assets/img/projects/front-walk-after.jpg"
     }
   ]
 }

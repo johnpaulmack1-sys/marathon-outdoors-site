@@ -115,6 +115,13 @@ Instagram links come from site.json, open in a new tab and hide when empty. All 
 (404), because a url() inside a CSS variable is read relative to the stylesheet. Fixed in `content.js`.
 Local run: **246 passed, 0 failed**.
 
+## 12/12 (afternoon): reviews carousel, projects tidy-up
+New tests: all review cards share one row and the → button scrolls it (← starts disabled); the page itself never
+scrolls sideways; exactly 7 project tiles and no two overlap; Natural Stone Steps, Before & After and "Price Your
+Lighting" are gone; hero has labeled Facebook/Instagram icons.
+Local run: **251 passed, 1 failed** — the failure was the phone call-bar test timing out once under load (passed 4/4 on
+rerun). Made that test retry its scroll so it isn't flaky.
+
 ## Known gaps (not built yet, from the spec)
 
 Request address and timeline (spec §6), the real Stripe test-mode Payment Link (C-9), gallery page/lightbox (P-2; the dead-end links were removed 12/6), budget

@@ -82,8 +82,12 @@ test('every menu link can be reached and scrolls to its section', async ({ page 
 test('phones get the sticky Call / Quote bar with a working phone link', async ({ page }) => {
   await openSite(page);
   test.skip(page.viewportSize().width > 900, 'phone/tablet only');
-  await page.evaluate(() => window.scrollTo(0, 2000));   // (mobile Safari has no mouse wheel)
-  await expect(page.locator('.mobile-bar')).toHaveClass(/is-shown/);
+  // Scroll down (mobile Safari has no mouse wheel). Repeat until the bar shows: under heavy load the first
+  // scroll event can arrive before main.js is listening (seen once in a 6-worker run, 12/12).
+  await expect.poll(async () => {
+    await page.evaluate(() => { window.scrollTo(0, 2000); window.dispatchEvent(new Event('scroll')); });
+    return page.locator('.mobile-bar').getAttribute('class');
+  }).toMatch(/is-shown/);
   await expect(page.locator('.mb-call')).toHaveAttribute('href', /^tel:\d{10}$/);
 });
 
@@ -95,4 +99,21 @@ test('"reduce motion" setting stops the slideshow', async ({ browser }) => {
   await page.waitForTimeout(6500);
   expect(await page.locator('.hero .slide.is-active').getAttribute('aria-label')).toBe(first);
   await ctx.close();
+});
+
+test('reviews sit in one horizontal row that the arrow buttons scroll', async ({ page }) => {
+  await openSite(page);
+  await page.locator('.review').first().waitFor();
+  const grid = page.locator('.review-grid');
+  await grid.scrollIntoViewIfNeeded();
+  const tops = await page.locator('.review').evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
+  expect(new Set(tops).size, 'all review cards on one row').toBe(1);
+  expect(await grid.evaluate((g) => g.scrollWidth > g.clientWidth)).toBe(true);
+  const prev = page.locator('.rv-btn[data-rv="-1"]'), next = page.locator('.rv-btn[data-rv="1"]');
+  await expect(prev).toBeDisabled();
+  await next.click();
+  await expect.poll(() => grid.evaluate((g) => g.scrollLeft)).toBeGreaterThan(50);
+  await expect(prev).toBeEnabled();
+  // no sideways scrolling of the page itself
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
 });

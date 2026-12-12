@@ -33,7 +33,7 @@ Using Claude Code? Open it in the site folder (it reads `CLAUDE.md` automaticall
 | Change phone or email | `data/site.json` | `phone`, `email` (updates footer, phone bar and estimator) |
 | Add a project photo | `data/projects.json` | Copy one `{ … }` block, change title, caption, photo |
 | Add or update a review | `data/reviews.json` | Copy one review block; update `reviewCount` to match Google |
-| Add a project photo or a before/after pair | `data/projects.json` + the file in `assets/img/projects/` | Shrink to ~1000 × 1250 px first; see README |
+| Add or swap a project photo | `data/projects.json` + the file in `assets/img/projects/` | Shrink to ~1000 × 1250 px first; 7 tiles fill the grid; see README |
 | Change the Facebook / Instagram links | `data/site.json` | `"facebook"`, `"instagram"`; empty hides the button |
 | Change the first photo visitors see | `index.html` | First `class="slide"` in the hero **and** the `<link rel="preload">` near the top (same address) |
 | Change where requests go | `apps-script/Code.gs` (at script.google.com) | `SEND_TO`, then Deploy → Manage deployments → New version |

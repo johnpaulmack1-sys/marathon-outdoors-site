@@ -18,8 +18,8 @@ One long page, top to bottom:
 1. **Welcome** – rotating project photos (starting with the lit steps at night), "Enhanced Outdoor Living", and buttons to get a quote or see work
 2. **Services** – Hardscapes and Outdoor Lighting
 3. **The Open-Graded Method** – an animated diagram showing why Tom's patios drain instead of trapping water
-4. **Reviews** – Tom's 5.0 Google rating and six real customer reviews
-5. **Projects** – 8 photos of finished work, then a **Before & After** pair (the front walkway)
+4. **Reviews** – Tom's 5.0 Google rating and six real customer reviews in a sideways carousel (arrows or swipe)
+5. **Projects** – 7 photos of finished work in an interlocking grid
 6. **Meet the Owner** – Tom's story, with links to his Facebook and Instagram
 7. **Request a Quote** – the final call to action, then contact details
 
@@ -103,11 +103,11 @@ Only use real Google reviews Tom has approved.
 a `"caption"` (short description, also read aloud by screen readers), a `"photo"` and an optional `"position"` (which
 part of the photo to keep when it's cropped, e.g. `"center 70%"` keeps the lower part). Photos live in
 `assets/img/projects/`: shrink them to about 1000 × 1250 pixels first (phone photos are much too big) and use a plain
-name like `stone-patio-night.jpg`. Tiles go in groups of four; each group fills one staggered block.
-**Before & after:** `"beforeAfter"` in the same file holds pairs (`"before"` and `"after"` photos taken from the same spot).
+name like `stone-patio-night.jpg`. The first 7 tiles have fixed spots in the grid; an 8th
+gets a plain half-width spot (ask for a layout update if you add more).
 
 **Social links.** Facebook and Instagram addresses are in `data/site.json` (`"facebook"`, `"instagram"`). Leave one
-empty (`""`) to hide its button.
+empty (`""`) to hide its buttons (footer, Meet the Owner and the small icons by the hero rating).
 
 **Swap a hero (top of page) photo.** These are still in `index.html`; look for `class="slide"` and change the address
 inside `--img:url('...')` and the `aria-label` description next to it. The **first** slide is the photo visitors see when

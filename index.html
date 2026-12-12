@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Marathon Outdoors | Hardscaping &amp; Outdoor Lighting in Cary, NC</title>
   <meta name="description" content="Marathon Outdoors builds patios, retaining walls, walkways, steps, fire pits and outdoor lighting on an open-graded stone base in Cary, Apex, Raleigh, Durham and Chapel Hill, NC. Get a ballpark price online.">
-  <link rel="stylesheet" href="css/styles.css?v=19">
+  <link rel="stylesheet" href="css/styles.css?v=20">
   <!-- The first hero photo (lit steps at night, from above) starts downloading right away. Keep in sync with the first .slide. -->
   <link rel="preload" as="image" fetchpriority="high" href="https://images.squarespace-cdn.com/content/v1/65f473b0e1353c75dc67d899/5833d094-7065-40bc-8297-84f05008bb3a/Pam+Steps+Lighting.jpg?format=2500w">
   <!-- Turns on the scroll animations only when JavaScript runs.
@@ -63,7 +63,13 @@
             <a data-quote href="#quote" class="link-underline">Request a Quote</a>
             <a href="#projects" class="link-underline">See Our Work</a>
           </div>
-          <p class="hero-rating intro" style="--d:6"><span class="stars" aria-hidden="true">★★★★★</span> 5.0 on Google</p>
+          <div class="hero-rating-row intro" style="--d:6">
+            <p class="hero-rating"><span class="stars" aria-hidden="true">★★★★★</span> 5.0 on Google</p>
+            <span class="hero-social">
+              <a data-site="facebook-link" href="https://www.facebook.com/TomNoblesLawn/" target="_blank" rel="noopener" aria-label="Marathon Outdoors on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1z"/></svg></a>
+              <a data-site="instagram-link" href="https://www.instagram.com/marathonoutdoors/" target="_blank" rel="noopener" aria-label="Marathon Outdoors on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM21 8.1c-.1-1.5-.4-2.8-1.5-3.9S17.1 2.8 15.6 2.7c-1.5-.1-6.1-.1-7.6 0-1.5.1-2.8.4-3.9 1.5S2.8 6.6 2.7 8.1c-.1 1.5-.1 6.1 0 7.6.1 1.5.4 2.8 1.5 3.9s2.4 1.4 3.9 1.5c1.5.1 6.1.1 7.6 0 1.5-.1 2.8-.4 3.9-1.5s1.4-2.4 1.5-3.9c.1-1.5.1-6.1 0-7.6zm-2.1 9.3a3 3 0 0 1-1.7 1.7c-1.2.5-4 .4-5.2.4s-4 .1-5.2-.4a3 3 0 0 1-1.7-1.7c-.5-1.2-.4-4-.4-5.2s-.1-4 .4-5.2a3 3 0 0 1 1.7-1.7c1.2-.5 4-.4 5.2-.4s4-.1 5.2.4a3 3 0 0 1 1.7 1.7c.5 1.2.4 4 .4 5.2s.1 4-.4 5.2z"/></svg></a>
+            </span>
+          </div>
         </div>
       </div>
 
@@ -94,14 +100,13 @@
         </article>
 
         <article class="service-card reveal" style="--d:1">
-          <div class="photo dark" role="img" aria-label="Gravel path lined with lights leading to a fire pit at night" style="--img:url('assets/img/projects/gravel-path-lighting-night.jpg');--pos:center 55%; --pos:center 70%"></div>
+          <div class="photo dark" role="img" aria-label="Gravel path lined with lights leading to a fire pit at night" style="--img:url('assets/img/projects/gravel-path-lighting-night.jpg');--pos:center 70%"></div>
           <div class="service-body">
             <h3 class="card-title">Outdoor Lighting</h3>
             <p>Landscape and patio lighting that shows off the stonework at night and makes your outdoor space usable after sunset.</p>
             <ul class="tag-list">
               <li>Paths</li><li>Walls</li><li>Steps</li><li>Accents</li>
             </ul>
-            <a data-quote href="#quote" class="link-underline dark">Price Your Lighting</a>
           </div>
         </article>
       </div>
@@ -179,6 +184,10 @@
       </section>
 
       <div class="reviews-foot reveal">
+        <div class="review-nav">
+          <button type="button" class="rv-btn" data-rv="-1" aria-label="Previous reviews"><span aria-hidden="true">&larr;</span></button>
+          <button type="button" class="rv-btn" data-rv="1" aria-label="Next reviews"><span aria-hidden="true">&rarr;</span></button>
+        </div>
         <a data-reviews="link" href="https://www.google.com/search?q=Marathon+Outdoors+LLC+Apex+NC+reviews" class="link-underline dark" target="_blank" rel="noopener">Read All Reviews on Google</a>
       </div>
     </section>
@@ -189,13 +198,9 @@
         <h2 class="section-title">Projects</h2>
       </div>
 
-      <!-- Project tiles and before/after pairs are filled in from data/projects.json by js/content.js. -->
+      <!-- Project tiles are filled in from data/projects.json by js/content.js. -->
       <div class="project-grid">
       </div>
-      <div class="section-head reveal ba-head">
-        <h2 class="section-title">Before &amp; After</h2>
-      </div>
-      <div class="before-after"></div>
     </section>
 
     <!-- ============ 6. MEET THE OWNER ============ -->
@@ -285,6 +290,6 @@
   </dialog>
 
   <!-- content.js reads the files in /data, fills the page, then loads estimator.js and main.js. -->
-  <script src="js/content.js?v=19"></script>
+  <script src="js/content.js?v=20"></script>
 </body>
 </html>

@@ -165,4 +165,23 @@
     const h = layer.offsetHeight || 120;
     layer.style.backgroundImage = stoneTile({ ...textures[kind], h: Math.max(h, 20) });
   });
+
+  // ---------- reviews carousel: the ← → buttons scroll one card at a time ----------
+  const rv = document.querySelector('.review-grid');
+  const rvBtns = document.querySelectorAll('.rv-btn');
+  if (rv && rvBtns.length) {
+    const update = () => {
+      const max = rv.scrollWidth - rv.clientWidth - 2;
+      rvBtns.forEach((b) => { b.disabled = b.dataset.rv === '-1' ? rv.scrollLeft <= 2 : rv.scrollLeft >= max; });
+      document.querySelector('.review-nav').hidden = max <= 0;   // everything fits: no arrows needed
+    };
+    rvBtns.forEach((b) => b.addEventListener('click', () => {
+      const card = rv.querySelector('.review');
+      const step = card ? card.getBoundingClientRect().width + parseFloat(getComputedStyle(rv).columnGap || 24) : rv.clientWidth;
+      rv.scrollBy({ left: Number(b.dataset.rv) * step, behavior: reduceMotion ? 'auto' : 'smooth' });
+    }));
+    rv.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
 }

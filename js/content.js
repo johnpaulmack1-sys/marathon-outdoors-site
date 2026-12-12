@@ -76,30 +76,14 @@
   // ---------- projects ----------
   const tiles = document.querySelector('.project-grid');
   if (projects) {
-    const delay = [0, 1, 1, 2];   // stagger used by the 4-tile layout
+    const delay = [0, 1, 1, 2];   // fade-in stagger, repeating every 4 tiles
     const pos = (p) => (p.position ? `;--pos:${esc(p.position)}` : '');
-    const tile = (p, i) =>
-      `<div class="tile t${(i % 4) + 1} reveal" style="--d:${delay[i % 4]}">
+    // Tiles 1–7 have fixed spots in one interlocking grid (.t1–.t7 in styles.css); later tiles get .t-extra.
+    tiles.innerHTML = projects.projects.map((p, i) =>
+      `<div class="tile ${i < 7 ? `t${i + 1}` : 't-extra'} reveal" style="--d:${delay[i % 4]}">
          <div class="photo dark" role="img" aria-label="${esc(p.caption)}" style="--img:url('${esc(p.photo)}')${pos(p)}"></div>
          <div class="tile-caption"><h3>${esc(p.title)}</h3><span>${esc(p.caption)}</span></div>
-       </div>`;
-    // Every 4 tiles fill one staggered block; extra blocks go right after the first one.
-    const groups = [];
-    for (let i = 0; i < projects.projects.length; i += 4) groups.push(projects.projects.slice(i, i + 4));
-    tiles.innerHTML = (groups[0] || []).map(tile).join('');
-    groups.slice(1).reverse().forEach((g) => tiles.insertAdjacentHTML('afterend', `<div class="project-grid more">${g.map(tile).join('')}</div>`));
-    // Before & after pairs, under the tiles.
-    const ba = document.querySelector('.before-after');
-    if (ba && projects.beforeAfter && projects.beforeAfter.length) {
-      ba.innerHTML = projects.beforeAfter.map((p) =>
-        `<figure class="ba reveal">
-           <div class="ba-pair">
-             <div class="ba-side"><div class="photo dark" role="img" aria-label="${esc(p.title)}, before" style="--img:url('${esc(p.before)}')"></div><span class="ba-tag">Before</span></div>
-             <div class="ba-side"><div class="photo dark" role="img" aria-label="${esc(p.title)}, after: ${esc(p.caption)}" style="--img:url('${esc(p.after)}')"></div><span class="ba-tag ba-after">After</span></div>
-           </div>
-           <figcaption><h3>${esc(p.title)}</h3><span>${esc(p.caption)}</span></figcaption>
-         </figure>`).join('');
-    } else if (ba) ba.hidden = true;
+       </div>`).join('');
   } else problem(tiles, 'project photos');
 
   // ---------- local photo paths ----------

@@ -3,6 +3,16 @@
 All notable changes to the Marathon Outdoors website. Newest first.
 Entries before 2026-12-03 were rebuilt from the git history.
 
+## 2026-12-12 (afternoon) — Reviews carousel, tidier projects
+- **Reviews** are one horizontal carousel on every screen (3 visible on desktop) with ← → buttons; swipe still works.
+- **Projects:** removed Natural Stone Steps; Seating Walls is now **Outdoor Patios**; removed the Before & After
+  section; the 7 tiles now interlock in one grid (new spots `.t5`–`.t7`) instead of a second, gappy block.
+- **Sharper photos:** fire pit at dusk and the lit path to the fire pit replaced with John Paul's higher-quality edits
+  (tile, hero slide 2, lighting card).
+- **Hero:** small Facebook and Instagram icons next to "5.0 on Google".
+- Removed the **Price Your Lighting** button from the Outdoor Lighting card.
+- Tests: reviews in one row + arrow buttons; 7 tiles, none overlapping; hero icons; removed items gone. Cache-buster `v=20`.
+
 ## 2026-12-12 — Tom's photos, social links, "not final" checkbox, bigger callback message
 - **Photos:** 16 of the photos from John Paul's `marathonoutdoorspics` folder are now in `assets/img/projects/` (resized,
   camera/GPS data stripped). Used for 8 project tiles (now two staggered blocks), a new **Before & After** pair (front

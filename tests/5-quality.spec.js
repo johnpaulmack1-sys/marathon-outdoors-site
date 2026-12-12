@@ -172,6 +172,32 @@ test('Facebook and Instagram links come from site.json and open in a new tab', a
   }
 });
 
+test('hero has small Facebook and Instagram icons next to the rating', async ({ page }, info) => {
+  once(info);
+  await openSite(page);
+  const row = page.locator('.hero-rating-row');
+  await expect(row).toContainText('5.0 on Google');
+  await expect(row.locator('[data-site="facebook-link"]')).toHaveAccessibleName(/facebook/i);
+  await expect(row.locator('[data-site="instagram-link"]')).toHaveAccessibleName(/instagram/i);
+});
+
+test('projects: 7 interlocking tiles, no natural stone steps, no before & after, no "Price Your Lighting"', async ({ page }, info) => {
+  once(info);
+  await openSite(page);
+  const tiles = page.locator('#projects .tile');
+  await expect(tiles).toHaveCount(7);
+  await expect(page.locator('#projects')).not.toContainText(/natural stone steps|before & after/i);
+  await expect(page.locator('#projects')).toContainText(/outdoor patios/i);
+  await expect(page.getByText('Price Your Lighting')).toHaveCount(0);
+  // No two tiles overlap.
+  const boxes = await tiles.evaluateAll((els) => els.map((e) => e.getBoundingClientRect().toJSON()));
+  for (let a = 0; a < boxes.length; a++) for (let b = a + 1; b < boxes.length; b++) {
+    const A = boxes[a], B = boxes[b];
+    const overlap = A.left < B.right - 1 && B.left < A.right - 1 && A.top < B.bottom - 1 && B.top < A.bottom - 1;
+    expect(overlap, `tiles ${a + 1} and ${b + 1} overlap`).toBe(false);
+  }
+});
+
 test('an empty social link in site.json hides that button', async ({ page }, info) => {
   once(info);
   await openSite(page, { site: { instagram: '' } });
