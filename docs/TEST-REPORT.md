@@ -133,6 +133,7 @@ now pauses while the estimator is open, so nothing moves (or costs CPU) behind i
 **Note on speed:** this session's test machine had 2 CPU cores, and 6 parallel workers pushed the load to ~19, so slow
 tests (25 personas, 4000 px photo shrink) hit the 30 s limit, on the old code as well as the new. Run with
 `--workers=2` on small machines; GitHub's runners are the reference.
+Local run with `--workers=2`: **261 passed, 0 failed** (18 min).
 
 ## Known gaps (not built yet, from the spec)
 
