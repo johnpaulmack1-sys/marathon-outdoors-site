@@ -198,6 +198,23 @@ test('projects: 7 interlocking tiles, no natural stone steps, no before & after,
   }
 });
 
+test("Tom's 12/14 notes: dense grade, geotextile fabric, #57/#78 stone, no license claim", async ({ page }, info) => {
+  once(info);
+  await openSite(page);
+  const method = page.locator('#method');
+  await expect(method.locator('.traditional .layer.gravel')).toHaveText(/compacted dense grade/i);
+  await expect(method).not.toContainText(/compacted gravel/i);
+  // fabric sits between the open-graded stone and the soil
+  const order = await method.locator('.marathon .layer').evaluateAll((els) => els.map((e) => e.className.replace('layer ', '')));
+  expect(order.slice(-3)).toEqual(['stone', 'fabric', 'soil']);
+  await expect(method.locator('.marathon .layer.fabric')).toHaveText(/geotextile fabric/i);
+  await expect(method.locator('.marathon .layer.chips')).toContainText('#78');
+  await expect(method.locator('.marathon .layer.stone')).toContainText('#57');
+  await expect(page.locator('body')).not.toContainText(/licensed/i);
+  // both service cards end with a link, so they balance
+  await expect(page.locator('.service-card .link-underline')).toHaveCount(2);
+});
+
 test('an empty social link in site.json hides that button', async ({ page }, info) => {
   once(info);
   await openSite(page, { site: { instagram: '' } });

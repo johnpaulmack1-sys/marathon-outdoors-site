@@ -122,6 +122,18 @@ Lighting" are gone; hero has labeled Facebook/Instagram icons.
 Local run: **251 passed, 1 failed** — the failure was the phone call-bar test timing out once under load (passed 4/4 on
 rerun). Made that test retry its scroll so it isn't flaky.
 
+## 12/14: Tom's notes, endless reviews, design pass
+New tests: section view says "compacted dense grade", has geotextile fabric between the stone and soil, #78/#57 labels;
+no "licensed" anywhere; both service cards end in a link; the estimator's first-screen button is centred; visit facts
+show on the payment step; "Tom will text you" panel; reviews row has hidden, inert copies, drifts on its own, stops when
+paused, stays still with reduced motion, and ← from the first card wraps around.
+**Bug found by the new carousel test:** pressing ← on the first review jumped back to the start instead of wrapping
+(the scroll handler re-wrapped the row mid-glide). Fixed with a "busy" flag while an arrow glide runs. The drift also
+now pauses while the estimator is open, so nothing moves (or costs CPU) behind it.
+**Note on speed:** this session's test machine had 2 CPU cores, and 6 parallel workers pushed the load to ~19, so slow
+tests (25 personas, 4000 px photo shrink) hit the 30 s limit, on the old code as well as the new. Run with
+`--workers=2` on small machines; GitHub's runners are the reference.
+
 ## Known gaps (not built yet, from the spec)
 
 Request address and timeline (spec §6), the real Stripe test-mode Payment Link (C-9), gallery page/lightbox (P-2; the dead-end links were removed 12/6), budget

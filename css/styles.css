@@ -249,7 +249,7 @@ p { margin: 0; }
   font-size: 18px;
   margin-bottom: 36px;
 }
-.hero-links { display: flex; gap: 40px; flex-wrap: wrap; margin-bottom: 44px; }
+.hero-links { display: flex; align-items: center; gap: 40px; flex-wrap: wrap; margin-bottom: 44px; }
 .hero-rating {
   font: 700 15px/1 var(--label);
   letter-spacing: 0.1em;
@@ -339,7 +339,7 @@ p { margin: 0; }
 /* the cross-section drawing */
 .cut {
   position: relative;
-  height: 250px;
+  height: 272px;
   display: flex;
   flex-direction: column;
   padding-top: 48px;              /* open air above the patio where the rain falls */
@@ -388,6 +388,12 @@ p { margin: 0; }
   height: 116px;
   background-color: #141312;
 }
+.fabric {                         /* geotextile fabric between the soil and the open-graded stone (Tom, 12/14) */
+  height: 8px;
+  background: repeating-linear-gradient(45deg, #e4e0d6 0 2px, #b9b4a8 2px 4px), #d3cec3;
+  box-shadow: 0 1px 0 rgba(0,0,0,.4);
+}
+.fabric span { right: auto; left: 10px; }   /* label on the left so it doesn't cover the soil label */
 .soil {
   flex: 1;
   background-color: #4a3727;
@@ -426,7 +432,7 @@ p { margin: 0; }
   0%   { transform: translateY(0);     opacity: 0; }
   8%   { opacity: .7; }
   80%  { opacity: .7; }
-  100% { transform: translateY(225px); opacity: 0; }
+  100% { transform: translateY(247px); opacity: 0; }
 }
 @keyframes trapped {              /* stops at the sand and gravel and sits there */
   0%   { transform: translateY(0);     opacity: 0; }
@@ -888,15 +894,13 @@ textarea.q-input { resize: vertical; }
     overflow-y: hidden;               /* no vertical movement inside the row */
     overscroll-behavior-x: contain;   /* swiping past the end doesn't drag the page */
     touch-action: pan-x pan-y;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: var(--pad-x);
     -webkit-overflow-scrolling: touch;
     margin: 0 calc(var(--pad-x) * -1);
     padding: 0 var(--pad-x) 6px;
     scrollbar-width: none;
   }
   .review-grid::-webkit-scrollbar { display: none; }
-  .review { flex: 0 0 84%; scroll-snap-align: start; scroll-snap-stop: always; min-height: 240px; padding: 22px; }
+  .review { flex: 0 0 84%; min-height: 240px; padding: 22px; }
   /* cards in the swipe row never move up/down: no fade-up, no hover lift */
   .js .review-grid .review.reveal { opacity: 1; transform: none; transition: none; }
   .review:hover { transform: none; box-shadow: none; }
@@ -1018,30 +1022,29 @@ textarea.q-input { resize: vertical; }
 }
 @media (max-width: 420px) { .t5, .t6, .t7, .t-extra { grid-column: 1; } }
 
-/* ---------- reviews: one horizontal carousel on every screen size (12/12) ---------- */
+/* ---------- reviews: one endless sideways row on every screen size (12/12, endless 12/14; motion in main.js) ---------- */
 .review-grid {
   display: flex; align-items: stretch; gap: 24px;
   overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none;
-  padding-bottom: 6px;
+  scrollbar-width: none; padding-bottom: 6px;
 }
 .review-grid::-webkit-scrollbar { display: none; }
-.review { flex: 0 0 calc((100% - 48px) / 3); scroll-snap-align: start; }
+.review { flex: 0 0 calc((100% - 48px) / 3); }
 .review:hover { transform: none; box-shadow: none; }
 .js .review-grid .review.reveal { opacity: 1; transform: none; transition: none; }
 .reviews-foot { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
 .review-nav { display: flex; gap: 10px; }
-.review-nav[hidden] { display: none; }
-@media (prefers-reduced-motion: reduce) { .review-grid { scroll-behavior: auto; } }
 .rv-btn { width: 52px; height: 52px; display: grid; place-items: center; background: var(--white); color: var(--ink);
   border: 1px solid var(--ink); font-size: 22px; cursor: pointer; transition: background .2s, color .2s; }
-.rv-btn:hover:not(:disabled), .rv-btn:focus-visible { background: var(--ink); color: var(--white); }
-.rv-btn:disabled { opacity: .3; cursor: default; }
+.rv-btn:hover, .rv-btn:focus-visible { background: var(--ink); color: var(--white); }
+.rv-btn svg { width: 20px; height: 20px; }
+.rv-play .i-play, .rv-play.is-paused .i-pause { display: none; }
+.rv-play.is-paused .i-play { display: block; }
 @media (max-width: 1100px) { .review { flex-basis: calc((100% - 24px) / 2); } }
 @media (max-width: 900px) {
   .review-grid { gap: 16px; }
   .review { flex: 0 0 84%; }
-  .review-nav { order: 2; }
+  .reviews-foot { justify-content: center; }
 }
 
 /* ---------- hero: Facebook / Instagram icons beside the rating (12/12) ---------- */
@@ -1068,6 +1071,41 @@ textarea.q-input { resize: vertical; }
 .q-next-big { font: 900 clamp(26px, 4vw, 38px)/1.1 var(--display); text-transform: uppercase; margin-bottom: 10px !important; }
 .q-next-text { font-size: 18px; line-height: 1.5; }
 @media (max-width: 420px) { .q-next-up { flex-direction: column; gap: 10px; padding: 20px; } .q-next-icon { width: 32px; height: 32px; } }
+
+/* ---------- estimator: visit facts on the payment step (Tom's answers, 12/14) ---------- */
+.q-facts { list-style: none; margin: 4px 0 22px; padding: 0; display: grid; gap: 10px; }
+.q-facts li { display: grid; grid-template-columns: 120px 1fr; gap: 12px; font-size: 16px; line-height: 1.45; }
+.q-facts span { font: 700 14px/1.6 var(--label); letter-spacing: .1em; text-transform: uppercase; color: var(--grey-light); }
+@media (max-width: 420px) { .q-facts li { grid-template-columns: 1fr; gap: 2px; } }
+
+/* ---------- estimator: first screen (12/14) ----------
+   Content sits in the middle of the screen instead of at the top with empty space below, and the only button is
+   centred (there's no Back button on this screen to balance it). */
+.q-how { list-style: none; margin: 30px 0 0; padding: 0; display: grid; gap: 14px; counter-reset: none; }
+.q-how li { display: flex; gap: 16px; align-items: center; padding: 18px; border: 1px solid rgba(255,255,255,.14); }
+.q-how b { flex: none; width: 44px; height: 44px; display: grid; place-items: center; background: var(--accent); color: var(--black);
+  font: 700 20px/1 var(--label); }
+.q-how strong { display: block; font: 700 18px/1.2 var(--label); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 4px; }
+.q-how span { color: var(--grey-light); font-size: 16px; line-height: 1.4; }
+.quote[data-step="intro"] .q-body { display: flex; flex-direction: column; justify-content: center; }
+.quote[data-step="intro"] .q-back,
+.quote[data-step="done"] .q-back { display: none; }
+.quote[data-step="intro"] .q-next,
+.quote[data-step="done"] .q-next { margin: 0 auto; flex: 0 1 360px; max-width: 360px; }
+@media (max-width: 900px) {
+  .quote[data-step="intro"] .q-next,
+  .quote[data-step="done"] .q-next { flex: 1 1 auto; max-width: none; }
+}
+
+/* ---------- primary buttons (12/14): the main "get a quote" actions are solid accent-blue everywhere ---------- */
+.btn-accent {
+  display: inline-block; text-align: center;
+  font: 700 16px/1 var(--label); letter-spacing: 0.1em; text-transform: uppercase;
+  background: var(--accent); color: var(--black); padding: 18px 30px; min-width: 200px;
+  border: 2px solid var(--accent); transition: background .2s, color .2s;
+}
+.btn-accent:hover, .btn-accent:focus-visible { background: transparent; color: var(--accent); }
+.band-light .btn-accent:hover, .band-light .btn-accent:focus-visible { color: var(--ink); border-color: var(--ink); }
 
 /* ---------- social links (footer + Meet the Owner) ---------- */
 .social { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }

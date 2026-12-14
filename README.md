@@ -18,7 +18,7 @@ One long page, top to bottom:
 1. **Welcome** – rotating project photos (starting with the lit steps at night), "Enhanced Outdoor Living", and buttons to get a quote or see work
 2. **Services** – Hardscapes and Outdoor Lighting
 3. **The Open-Graded Method** – an animated diagram showing why Tom's patios drain instead of trapping water
-4. **Reviews** – Tom's 5.0 Google rating and six real customer reviews in a sideways carousel (arrows or swipe)
+4. **Reviews** – Tom's 5.0 Google rating and six real customer reviews in an endless, slowly drifting row (pause button, arrows, or swipe; it stays still for people who turn off motion)
 5. **Projects** – 7 photos of finished work in an interlocking grid
 6. **Meet the Owner** – Tom's story, with links to his Facebook and Instagram
 7. **Request a Quote** – the final call to action, then contact details
@@ -38,7 +38,7 @@ with the photos attached and a reference number that also appears on the Stripe 
 | `index.html` | The page itself: all the words, photos and reviews |
 | `css/styles.css` | How it looks: colors, fonts, layout, phone version |
 | `data/rates.json` | **All the prices** for the estimator. Safe to edit. |
-| `data/site.json` | Phone, email, towns served, $150 fee, payment and email settings. Safe to edit. |
+| `data/site.json` | Phone, email, towns served, $150 fee, Tom's visit days/length/cancel policy, social links, payment and email settings. Safe to edit. |
 | `data/reviews.json` | The Google rating and the review cards. Safe to edit. |
 | `data/projects.json` | The project photo tiles. Safe to edit. |
 | `js/content.js` | Reads the `data` files and puts them on the page |

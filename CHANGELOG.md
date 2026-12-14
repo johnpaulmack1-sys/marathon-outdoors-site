@@ -3,6 +3,20 @@
 All notable changes to the Marathon Outdoors website. Newest first.
 Entries before 2026-12-03 were rebuilt from the git history.
 
+## 2026-12-14 — Tom's answers and notes, endless reviews, design pass
+- **Tom's answers** (final questions doc): visits Tue & Thu 2–4 pm, 30 min–1 hr; he **texts first** to set up a call,
+  so the done panel now says "Tom will text you within one business day"; the payment step lists visit days, length
+  and the cancel policy (free reschedule, refund if cancelled 24+ hours ahead). New `site.json` keys `consultDays`,
+  `visitLength`, `cancelPolicy`. Phone box says "Mobile phone (Tom texts first)". Removed "Licensed & insured".
+- **Section view (Tom's notes):** "Compacted gravel" → **compacted dense grade**; new **geotextile fabric** layer between
+  the soil and the open-graded stone; stone labels now say **#78** bedding and **#57** base.
+- **Reviews** drift sideways endlessly (seamless loop), with a pause button; arrows wrap around; still for reduced motion.
+- **Estimator first screen (mobile):** fills the space with a 3-step "how it works" list, centred, and the Start button
+  is centred (it was pushed right by an invisible Back button). Same centring on the last screen.
+- **Design pass:** main CTAs (hero Request a Quote, closing Get Your Estimate) are solid accent buttons instead of thin
+  underline links; Outdoor Lighting card gets a "See Our Work" link so both service cards end the same way.
+- Tests added for all of the above. Cache-buster `v=23`.
+
 ## 2026-12-12 (afternoon) — Reviews carousel, tidier projects
 - **Reviews** are one horizontal carousel on every screen (3 visible on desktop) with ← → buttons; swipe still works.
 - **Projects:** removed Natural Stone Steps; Seating Walls is now **Outdoor Patios**; removed the Before & After

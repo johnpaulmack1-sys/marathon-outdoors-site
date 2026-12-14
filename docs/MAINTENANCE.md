@@ -58,15 +58,17 @@ Someone with the Stripe login does this (it takes about 10 minutes):
    in the request email, so you can match a payment to its request.
 6. Going live later: Tom creates the same link with test mode **off**, using his own verified business account.
 
-## Scheduling visits (Tom calls the customer)
+## Scheduling visits (Tom texts, then calls)
 
-There is no booking calendar on the site (decided 12/8: a phone call is more personal, and Tom can group visits by town
-on his two consultation days). After paying, the customer sees "Tom has your project details and will call you within one
-business day to set up his visit."
+There is no booking calendar on the site (decided 12/8: a personal call is better, and Tom can group visits by town
+on his consultation days). Tom's answers (12/14): he **texts first** to set up a quick call, visits are **Tuesdays and
+Thursdays, 2–4 pm**, take **30 minutes to an hour**, and the policy is **free reschedule, full refund if cancelled 24+
+hours ahead**. After paying, the customer sees a big panel: "Tom will text you within one business day". The visit days,
+length and policy show on the payment step; they live in `data/site.json` (`consultDays`, `visitLength`, `cancelPolicy`).
 
 1. Each paid request arrives by email with a reference like `MO-ABC123`, the customer's phone, and their photos. The same
    reference is on the Stripe payment.
-2. Tom calls within one business day and offers a slot on one of his consultation days. The project address is in the request email.
+2. Tom texts within one business day to set up a quick call, then offers a slot on a Tuesday or Thursday afternoon. The project address is in the request email.
 3. If Tom changes the "one business day" promise, update it in `js/estimator.js` (the `done` and `pay` steps) and in
    `tests/8-callback.spec.js`.
 

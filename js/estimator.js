@@ -148,7 +148,12 @@
   // ---------- steps ----------
   const STEPS = {
     intro: {
-      render: () => head('Get a ballpark price', 'Answer a few quick questions (about 2 minutes). If the price works for you, Tom will call to set up a visit.'),
+      render: () => head('Get a ballpark price', 'A few quick questions, about 2 minutes.') +
+        `<ol class="q-how">
+           <li><b>1</b><span><strong>Describe your project</strong>What you want built and roughly how big</span></li>
+           <li><b>2</b><span><strong>See a price range</strong>Based on Tom's real prices</span></li>
+           <li><b>3</b><span><strong>Book Tom's visit</strong>${money(P.consultFee)}, credited if you hire him</span></li>
+         </ol>`,
       valid: () => true,
     },
     type: {
@@ -270,7 +275,7 @@
       render: () => head('Your contact info', S.sendAnyway ? 'Tom will reach out if he can fit your budget.' : 'So Tom can confirm your consultation.') +
         `<div class="q-form">
           ${input('name', 'Full name', 'text', 'name')}
-          ${input('phone', 'Phone', 'tel', 'tel')}
+          ${input('phone', 'Mobile phone (Tom texts first)', 'tel', 'tel')}
           ${input('email', 'Email', 'email', 'email')}
           ${input('address', 'Project address (street and town)', 'text', 'street-address', 'full')}
           <div class="q-hp" aria-hidden="true"><label>Leave this empty <input type="text" name="_honey" tabindex="-1" autocomplete="off" data-text="hp"></label></div>
@@ -294,7 +299,12 @@
       render: () => head('Book your consultation') +
         `<div class="q-pay">
            <div class="q-pay-row"><span>On-site consultation with Tom</span><strong>${money(P.consultFee)}</strong></div>
-           <p class="q-sub">Credited toward your project if you hire Marathon Outdoors. After you pay, Tom calls you to pick a day for his visit. He measures, checks drainage and access, and gives you a written quote.</p>
+           <p class="q-sub">Credited toward your project if you hire Marathon Outdoors. After you pay, Tom texts you to set up a quick call and pick a day for his visit. He measures, checks drainage and access, and gives you a written quote.</p>
+           ${P.consultDays || P.visitLength || P.cancelPolicy ? `<ul class="q-facts">
+             ${P.consultDays ? `<li><span>Visit days</span>${esc(P.consultDays)}</li>` : ''}
+             ${P.visitLength ? `<li><span>Visit length</span>${esc(P.visitLength)}</li>` : ''}
+             ${P.cancelPolicy ? `<li><span>Changes</span>${esc(P.cancelPolicy)}</li>` : ''}
+           </ul>` : ''}
            ${P.stripePaymentLink
              ? `<a class="q-primary" href="${esc(stripeUrl())}" data-stripe>Pay ${money(P.consultFee)} securely</a>
                 <p class="q-hint">You'll pay on Stripe's secure checkout page, then come right back here.${P.stripePaymentLink.includes('/test_') ? ' <strong>Test mode:</strong> use card 4242 4242 4242 4242, any future date, any CVC.' : ''}</p>`
@@ -311,8 +321,8 @@
            <svg class="q-next-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
            <div>
              <p class="q-next-kicker">What happens next</p>
-             <p class="q-next-big">Tom will call you within one business day</p>
-             <p class="q-next-text">He’ll call${S.c.phone ? ` <strong>${esc(S.c.phone)}</strong>` : ''} to pick a day for his visit to your yard. The call will come from <strong>${esc(P.phone)}</strong>.</p>
+             <p class="q-next-big">Tom will text you within one business day</p>
+             <p class="q-next-text">He’ll text${S.c.phone ? ` <strong>${esc(S.c.phone)}</strong>` : ''} to set up a quick call and pick a day for his visit to your yard${P.consultDays ? ` (${esc(P.consultDays)})` : ''}. Texts come from <strong>${esc(P.phone)}</strong>.</p>
            </div>
          </div>`) +
         `<div class="q-summary"><div><span>Your estimate</span><strong>${money(S.est.low)} – ${money(S.est.high)}</strong></div>
@@ -399,6 +409,7 @@
     bar.style.width = (step === 'intro' ? 0 : qi >= 0 ? (qi + 1) / (qs.length + 1) : 1) * 100 + '%';
     body.innerHTML = STEPS[step].render() + '<p class="q-error" role="alert"></p>';
     body.scrollTop = 0;
+    dlg.dataset.step = step;   // lets the CSS lay out the first and last screens differently
     // footer buttons
     const i = f.indexOf(step);
     backBtn.hidden = i === 0 || step === 'done';

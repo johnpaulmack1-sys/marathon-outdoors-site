@@ -101,19 +101,49 @@ test('"reduce motion" setting stops the slideshow', async ({ browser }) => {
   await ctx.close();
 });
 
-test('reviews sit in one horizontal row that the arrow buttons scroll', async ({ page }) => {
+test('reviews: one endless row that drifts, pauses, and wraps around', async ({ page }) => {
   await openSite(page);
-  await page.locator('.review').first().waitFor();
   const grid = page.locator('.review-grid');
+  await page.locator('.review.is-copy').first().waitFor({ state: 'attached' });
   await grid.scrollIntoViewIfNeeded();
-  const tops = await page.locator('.review').evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
+  const cards = page.locator('.review');
+  const tops = await cards.evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
   expect(new Set(tops).size, 'all review cards on one row').toBe(1);
-  expect(await grid.evaluate((g) => g.scrollWidth > g.clientWidth)).toBe(true);
-  const prev = page.locator('.rv-btn[data-rv="-1"]'), next = page.locator('.rv-btn[data-rv="1"]');
-  await expect(prev).toBeDisabled();
-  await next.click();
+  // The copies that make the loop are hidden from screen readers and the keyboard.
+  const real = await page.locator('.review:not(.is-copy)').count();
+  await expect(page.locator('.review.is-copy')).toHaveCount(real);
+  for (const c of await page.locator('.review.is-copy').all()) {
+    await expect(c).toHaveAttribute('aria-hidden', 'true');
+    expect(await c.evaluate((el) => el.inert)).toBe(true);
+  }
+  // It drifts on its own (the pointer is parked away from it)…
+  await page.mouse.move(1, 1);
+  const a = await grid.evaluate((g) => g.scrollLeft);
+  await expect.poll(() => grid.evaluate((g) => g.scrollLeft), { timeout: 8000 }).toBeGreaterThan(a + 10);
+  // …and stops when paused.
+  const play = page.locator('[data-rv-play]');
+  await play.click();
+  await expect(play).toHaveAttribute('aria-pressed', 'true');
+  const b = await grid.evaluate((g) => g.scrollLeft);
+  await page.waitForTimeout(800);
+  expect(Math.abs((await grid.evaluate((g) => g.scrollLeft)) - b)).toBeLessThanOrEqual(1);
+  // ← from the very first card wraps around instead of stopping.
+  await grid.evaluate((g) => { g.scrollLeft = 0; });
+  await page.locator('.rv-btn[data-rv="-1"]').click();
   await expect.poll(() => grid.evaluate((g) => g.scrollLeft)).toBeGreaterThan(50);
-  await expect(prev).toBeEnabled();
+  // It never runs out: the row always has more to show.
+  expect(await grid.evaluate((g) => g.scrollWidth > g.clientWidth * 1.5)).toBe(true);
   // no sideways scrolling of the page itself
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+});
+
+test('reviews stay still with reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await openSite(page);
+  const grid = page.locator('.review-grid');
+  await page.locator('.review.is-copy').first().waitFor({ state: 'attached' });
+  await grid.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(1500);
+  expect(await grid.evaluate((g) => g.scrollLeft)).toBe(0);
+  await expect(page.locator('[data-rv-play]')).toHaveAttribute('aria-pressed', 'true');
 });

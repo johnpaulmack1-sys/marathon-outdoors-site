@@ -30,8 +30,9 @@ The full requirements live in the project's Solution Specification (`solution-sp
   History: FormSubmit was tried 12/5–12/6 but its activation kept failing (server down, Cloudflare 521); Formspree's
   free plan can't attach photos.
 - Payment: **Stripe Payment Link** in test mode ($150). Paste the link into `site.json` → `stripePaymentLink`.
-- Visit scheduling: **no booking calendar** (decided 12/8). After paying, the site says Tom will call within one business
-  day to set up the visit; Tom groups visits on his two consultation days. A Calendly `book.html` page was built 12/8 and
+- Visit scheduling: **no booking calendar** (decided 12/8). After paying, the site says Tom will **text** within one business
+  day to set up a quick call and the visit (Tom's preference, 12/14). Visits: Tue & Thu 2–4 pm, 30 min–1 hr; free
+  reschedule, refund if cancelled 24+ h ahead (`site.json` → `consultDays`, `visitLength`, `cancelPolicy`). A Calendly `book.html` page was built 12/8 and
   removed the same day (it's in git history, commit 04ce702, if ever wanted back).
 
 ## File map
@@ -84,13 +85,13 @@ The data files need a web server — opening `index.html` from disk (`file://`) 
 
 | # | id | Content |
 |---|----|---------|
-| 1 | (hero) | 3-photo slideshow (**first = lit steps at night from above**, preloaded in `<head>`; 2–3 are local: lit path to fire pit, dusk patio with water features), black panel, logo, "Enhanced Outdoor Living", Request a Quote / See Our Work, 5.0 on Google + small Facebook/Instagram icons |
-| 2 | `#services` | Two cards: Hardscapes (tags = Tom's services; "How We Build" → #method), Outdoor Lighting (no button; "Price Your Lighting" removed 12/12) |
-| 3 | `#method` | "The Open-Graded Method": intro + animated cross-sections (traditional vs. Marathon) with 3 notes each |
-| 4 | `#reviews` | 5.0 badge, "21 reviews on Google", 6 real Google reviews (copied Nov 2026) in one horizontal carousel (3 cards visible on desktop, 2 on tablet, 1 + a peek on phones; ← → buttons in `main.js`, swipe/scroll-snap) |
+| 1 | (hero) | 3-photo slideshow (**first = lit steps at night from above**, preloaded in `<head>`; 2–3 are local: lit path to fire pit, dusk patio with water features), black panel, logo, "Enhanced Outdoor Living", Request a Quote (solid `.btn-accent`) / See Our Work, 5.0 on Google + small Facebook/Instagram icons |
+| 2 | `#services` | Two cards: Hardscapes (tags = Tom's services; "How We Build" → #method), Outdoor Lighting ("See Our Work" → #projects; "Price Your Lighting" removed 12/12) |
+| 3 | `#method` | "The Open-Graded Method": intro + animated cross-sections with 3 notes each. Traditional: pavers, bedding sand, **compacted dense grade**, soil. Marathon: pavers, **#78** stone bedding, **#57** open-graded stone, **geotextile fabric**, soil (Tom's wording, 12/14) |
+| 4 | `#reviews` | 5.0 badge, "21 reviews on Google", 6 real Google reviews (copied Nov 2026) in one **endless** row (3 visible on desktop, 2 tablet, 1 + a peek on phones). `main.js` copies the cards once (copies `aria-hidden` + `inert`), drifts ~28 px/s and jumps back one set when it passes it; pauses on hover, focus, off-screen, and with the ⏸ button; no drift with reduced motion; ← → step one card and wrap. No scroll-snap (it fights the drift) |
 | 5 | `#projects` | 7 interlocking project tiles (not links; no gallery page yet). Natural Stone Steps and Before & After removed 12/12 |
 | 6 | `#owner` | Meet the Owner: Tom's bio (3 paragraphs), family photo, Olympic Trials bib, Request a Quote, Facebook/Instagram buttons |
-| 7 | `#quote` | Closing call to action ($150 fee, credited if hired), one "Get Your Estimate" button |
+| 7 | `#quote` | Closing call to action ($150 fee, credited if hired), one solid "Get Your Estimate" button (`.btn-accent`) |
 
 Nav: Projects · Services · Reviews · Meet the Owner · Request a Quote. Footer repeats nav + Tom's phone/email/towns and
 Facebook/Instagram buttons. The hero rating row has icon-only versions. All from site.json; an empty social link hides
@@ -109,7 +110,9 @@ On phones (≤900px) a hamburger menu and a sticky "Call Tom / Request a Quote" 
 - Steps: `intro → type → details → material* → site → estimate → [options | over] → understand* → contact → pay → done`
   - `understand` (12/12, only when the budget answer is yes/close): a required checkbox, "I understand this price range is
     an estimate, not a final quote…" (`S.agreed`). Not shown on the "send my info, no fee" path. Not sent to the mailer.
-  - `intro` is one short line (kept brief on purpose). Every size box says what to measure and the unit (`num(key, val, what, unit)`).
+  - `intro` is one short line + a 3-step "how it works" list (`.q-how`), vertically centred; on `intro` and `done` the Back
+    button is removed and the main button is centred (`dlg.dataset.step` drives this in CSS; fixed 12/14 after Tom saw
+    empty space and an off-centre button on his phone). Every size box says what to measure and the unit (`num(key, val, what, unit)`).
   - `contact` asks name, phone, email and **project address** (required since 12/10: ≥5 characters with a letter;
     sent as `address`), then "Anything else?" notes + up to 5 photos. Photos are shrunk in the browser to ≤1600 px JPEG (`shrink()`).
   - `material` only if Patio or Walkway is chosen. `site` = slope, machine access, ZIP (service-area check).
@@ -142,9 +145,10 @@ On phones (≤900px) a hamburger menu and a sticky "Call Tom / Request a Quote" 
   `client_reference_id`, after saving the summary in `sessionStorage` (`mo-booking`). The Payment Link must redirect to
   `<site>/?paid=1&session_id={CHECKOUT_SESSION_ID}`; on load, `?paid=1` opens the "You're all set · $150 paid" screen
   and tidies the URL. Without a link, a "(demo)" button is shown. Test-mode links show the 4242 test card hint.
-- **Done:** "You're all set" shows a big accent-blue **"What happens next: Tom will call you within one business day"**
-  panel (`.q-next-up`) with the customer's phone (kept through the Stripe round trip in `mo-booking`) and Tom's number.
-  The pay step says the same ("After you pay, Tom calls you to pick a day"). The "send my info, no fee" path makes no
+- **Done:** "You're all set" shows a big accent-blue **"What happens next: Tom will text you within one business day"**
+  panel (`.q-next-up`) with the customer's phone (kept through the Stripe round trip in `mo-booking`), Tom's visit days
+  and Tom's number. The pay step says the same and lists visit days, length and the cancel policy (`.q-facts`, from
+  site.json; each line hides if empty). The phone box is labelled "Mobile phone (Tom texts first)". The "send my info, no fee" path makes no
   visit promise ("Tom will reach out if he can help"). No calendar or booking link anywhere (tested).
 
 ## Run locally
@@ -159,7 +163,7 @@ python3 -m http.server 8000     # then visit http://localhost:8000
 
 Commit and push to `main`; GitHub Pages republishes automatically (once Pages is enabled on `main` / root).
 **Bump the cache-buster** `?v=N` on `css/styles.css` and `js/content.js` in `index.html` whenever CSS or JS changes
-(currently `v=20`). content.js passes the same version to the scripts and data files it loads.
+(currently `v=23`). content.js passes the same version to the scripts and data files it loads.
 
 ## Testing
 
@@ -170,11 +174,11 @@ Tests live in `tests/` (Playwright). Every push to GitHub runs them all (Actions
 | `1-estimator.spec.js` | Hand-worked price table, **Tom's 4 real jobs** (estimate must overlap his price, middle within 25%), bad-input checks. **Update expected numbers if rates.json changes.** |
 | `2-fuzz.spec.js` | 5,000 random projects vs. rules that must always hold |
 | `3-personas.spec.js` + `personas.json` | 25 simulated customers through the whole journey |
-| `4-devices.spec.js` | Opens at top on the night-steps photo, no #hash after nav clicks, no sideways scroll, menu, phone bar, reduced motion, reviews in one row + arrows scroll, screenshots per size |
-| `5-quality.spec.js` | SEO basics, alt text, links (no dead ends), ARIA, labels, data-file sanity, axe (if installed), outside links (Facebook/Instagram skipped: they block bots), social links from site.json, hero icons, 7 non-overlapping project tiles |
+| `4-devices.spec.js` | Opens at top on the night-steps photo, no #hash after nav clicks, no sideways scroll, menu, phone bar, reduced motion, endless reviews row (copies hidden, drifts, pauses, ← wraps, still with reduced motion), screenshots per size |
+| `5-quality.spec.js` | SEO basics, alt text, links (no dead ends), ARIA, labels, data-file sanity, axe (if installed), outside links (Facebook/Instagram skipped: they block bots), social links from site.json, hero icons, 7 non-overlapping project tiles, Tom's 12/14 section-view wording, no "licensed" |
 | `6-form.spec.js` | Required fields, send-once, form-service-down, honeypot, injection, huge input, photos, Stripe redirect/return |
 | `7-mailer.spec.js` | Runs `apps-script/Code.gs` with stand-ins for Gmail/Sheets: email + attachments, reply-to, sheet log, honeypot, bad input |
-| `8-callback.spec.js` | "Not final" checkbox required (yes and close paths); after paying, the big "Tom will call you" panel (≥24px, both numbers); no calendar links; nothing on the no-fee path; survives Stripe return |
+| `8-callback.spec.js` | First screen's button centred; "not final" checkbox required (yes and close paths); visit facts on the pay step; after paying, the big "Tom will text you" panel (≥24px, both numbers); no calendar links; nothing on the no-fee path; survives Stripe return |
 
 Run: `npm install && npx playwright install && npx playwright test`. Without internet set `OFFLINE=1`
 (skips outside-link checks). With only a system Chrome: `CHROME_PATH=/path/to/chrome npx playwright test`.
@@ -186,6 +190,8 @@ When you fix a bug, add a test that would have caught it, and log it in `docs/TE
 
 - Plain-English comments at the top of each file and section; keep that style.
 - Black & white design (Mulder Outdoors layout reference), square corners, accent blue `#8ab8fe` from the logo.
+  Buttons: the main "get a quote" action is a solid accent `.btn-accent` (`.btn-solid` black on light bands); secondary
+  links are `.link-underline`. Each service card ends with one link so the two cards balance.
   Colors and fonts are CSS variables in `:root` — use them, don't hard-code new colors.
 - Fonts: HiJO Black for titles (lacks curly apostrophe, "·", "©", dashes — Antonio covers them), Antonio for labels, Satoshi for body.
 - Photos are set with a CSS variable: `style="--img:url('...')"` (optional `--pos` for focal point) on `.photo` / `.slide`,
@@ -213,13 +219,13 @@ When you fix a bug, add a test that would have caught it, and log it in `docs/TE
 - Never add a review that isn't a real Google review Tom approved.
 - Never remove the "estimate, not a quote" framing from the estimator.
 
-## Not built yet / known issues (as of 2026-12-12)
+## Not built yet / known issues (as of 2026-12-14)
 
 The site is mid-build (prototype review 12/7, final 12/14), so many spec items are simply **not built yet** —
 most are scheduled for Phase 7 "Must-haves" (12/8–12/12). Remove each item here when it's done.
 
-1. **Tom's consultation days and callback time** are not confirmed yet (questions doc sent 12/8). The site promises a call
-   "within one business day".
+1. **Tom's final questions answered 12/14** (Tue/Thu 2–4 pm, 30–60 min visits, texts first, 24 h refund policy, #57 base,
+   #78 bedding, no license claim, busy spring–fall). All applied. Tom is setting up his own Stripe account.
 2. **Timeline is never asked** (spec section 6). `S.timeline`, `S.removal`, `S.water` exist in state but no step collects
    them. (The address is asked since 12/10.)
 2b. **Code.gs redeployed 12/10** with the address row (same /exec URL); live test email with an address not checked yet.
