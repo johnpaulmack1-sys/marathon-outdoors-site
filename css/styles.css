@@ -1024,6 +1024,31 @@ textarea.q-input { resize: vertical; }
 }
 @media (max-width: 420px) { .t5, .t6, .t7, .t-extra { grid-column: 1; } }
 
+/* ---------- reviews: a looping row (12/14 evening) ----------
+   Computers: one row, 3 cards visible, ← → arrows step one card and never reach an end.
+   Phones (≤900px, the swipe styles further up): no arrows, swipe with a finger, also never reaches an end.
+   Nothing moves on its own. The loop is made in main.js by copying the cards. */
+.review-grid {
+  display: flex; align-items: stretch; gap: 24px;
+  overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 6px;
+}
+.review-grid::-webkit-scrollbar { display: none; }
+.review { flex: 0 0 calc((100% - 48px) / 3); scroll-snap-align: start; }
+.review:hover { transform: none; box-shadow: none; }
+.js .review-grid .review.reveal { opacity: 1; transform: none; transition: none; }
+.reviews-foot { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.review-nav { display: flex; gap: 10px; }
+.rv-btn { width: 52px; height: 52px; display: grid; place-items: center; background: var(--white); color: var(--ink);
+  border: 1px solid var(--ink); font-size: 22px; cursor: pointer; transition: background .2s, color .2s; }
+.rv-btn:hover, .rv-btn:focus-visible { background: var(--ink); color: var(--white); }
+@media (max-width: 1100px) { .review { flex-basis: calc((100% - 24px) / 2); } }
+@media (max-width: 900px) {
+  .review-nav { display: none; }                 /* phones swipe instead */
+  .review-grid { gap: 16px; }
+  .review { flex: 0 0 84%; }
+}
+
 /* ---------- hero: Facebook / Instagram icons beside the rating (12/12) ---------- */
 .hero-rating-row { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
 .hero-rating-row .hero-rating { margin: 0; }

@@ -3,6 +3,13 @@
 All notable changes to the Marathon Outdoors website. Newest first.
 Entries before 2026-12-03 were rebuilt from the git history.
 
+## 2026-12-14 (later evening) — Reviews loop forever
+- Computers: reviews are one row again with ← → arrows; you can click either way forever without reaching an end.
+- Phones: no arrows; swipe with a finger, and that loops too.
+- Nothing moves on its own. Done by copying the cards on both sides and quietly jumping one set when the row rests.
+- Test: copies hidden from screen readers/keyboard; arrows keep moving for 13 clicks each way; phone swipes to
+  either end recentre; no auto-movement. Cache-buster `v=25`.
+
 ## 2026-12-14 (evening) — Reviews: swipe on phones, still grid elsewhere
 - Removed the drifting endless reviews row, its arrows and pause button (John Paul: no slideshow movement).
 - Phones: one row of reviews you swipe sideways with a finger; each swipe settles on a card (scroll-snap).

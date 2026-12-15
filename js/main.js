@@ -165,4 +165,54 @@
     const h = layer.offsetHeight || 120;
     layer.style.backgroundImage = stoneTile({ ...textures[kind], h: Math.max(h, 20) });
   });
+
+  // ---------- reviews: a row that loops forever ----------
+  // The cards are copied twice: [copies][real cards][copies]. The copies are hidden from screen readers and the
+  // keyboard. Whenever the row comes to rest more than half a set away from the real cards, it jumps by exactly one
+  // set, which looks identical, so neither the arrows (computers) nor a finger swipe (phones) ever reach an end.
+  // Nothing moves on its own.
+  const rv = document.querySelector('.review-grid');
+  const originals = rv ? [...rv.querySelectorAll('.review')] : [];
+  if (rv && originals.length > 1) {
+    const copy = (card) => {
+      const c = card.cloneNode(true);
+      c.classList.add('is-copy');
+      c.setAttribute('aria-hidden', 'true');
+      c.inert = true;
+      return c;
+    };
+    const before = originals.map(copy);
+    rv.prepend(...before);
+    rv.append(...originals.map(copy));
+    const setW = () => originals[0].offsetLeft - before[0].offsetLeft;   // width of one full set of cards
+    const jump = (d) => {
+      rv.style.scrollSnapType = 'none';            // jump instantly, without snapping or gliding
+      rv.style.scrollBehavior = 'auto';
+      rv.scrollLeft += d;
+      requestAnimationFrame(() => { rv.style.scrollSnapType = ''; rv.style.scrollBehavior = ''; });
+    };
+    const recentre = () => {
+      const w = setW();
+      if (w <= 0) return;
+      if (rv.scrollLeft < w * 0.5) jump(w);
+      else if (rv.scrollLeft >= w * 1.5) jump(-w);
+    };
+    const home = () => { jump(setW() - rv.scrollLeft); };   // show the real first card
+    home();
+    let touched = false, idle;
+    rv.addEventListener('scroll', () => {
+      touched = true;
+      clearTimeout(idle);
+      idle = setTimeout(recentre, 140);           // once a swipe or glide has come to rest
+    }, { passive: true });
+    window.addEventListener('load', () => { if (!touched) home(); });   // fonts/photos can change card widths
+    window.addEventListener('resize', home);
+
+    const stepW = () => originals[0].getBoundingClientRect().width + (parseFloat(getComputedStyle(rv).columnGap) || 24);
+    document.querySelectorAll('.rv-btn[data-rv]').forEach((b) => b.addEventListener('click', () => {
+      clearTimeout(idle);
+      recentre();                                  // always room to move either way
+      rv.scrollBy({ left: Number(b.dataset.rv) * stepW(), behavior: reduceMotion ? 'auto' : 'smooth' });
+    }));
+  }
 }

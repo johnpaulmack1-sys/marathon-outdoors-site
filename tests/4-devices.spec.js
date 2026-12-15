@@ -101,24 +101,56 @@ test('"reduce motion" setting stops the slideshow', async ({ browser }) => {
   await ctx.close();
 });
 
-test('reviews never move on their own and have no arrows; phones swipe them sideways', async ({ page }, info) => {
+test('reviews loop forever: arrows on computers, swipe on phones, nothing moves on its own', async ({ page }) => {
   await openSite(page);
   const grid = page.locator('.review-grid');
-  await page.locator('.review').first().waitFor();
+  await page.locator('.review.is-copy').first().waitFor({ state: 'attached' });
   await grid.scrollIntoViewIfNeeded();
-  await expect(page.locator('.rv-btn, .review-nav, .review.is-copy')).toHaveCount(0);
-  const start = await grid.evaluate((g) => g.scrollLeft);
-  await page.waitForTimeout(1500);
-  expect(await grid.evaluate((g) => g.scrollLeft), 'no automatic movement').toBe(start);
-  const phone = (page.viewportSize().width <= 900);
+  // copies that make the loop are hidden from screen readers and the keyboard
+  const real = await page.locator('.review:not(.is-copy)').count();
+  await expect(page.locator('.review.is-copy')).toHaveCount(real * 2);
+  for (const c of await page.locator('.review.is-copy').all()) {
+    await expect(c).toHaveAttribute('aria-hidden', 'true');
+    expect(await c.evaluate((el) => el.inert)).toBe(true);
+  }
   const tops = await page.locator('.review').evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
-  if (phone) {
-    expect(new Set(tops).size, 'one swipeable row on phones').toBe(1);
-    expect(await grid.evaluate((g) => g.scrollWidth > g.clientWidth)).toBe(true);
-    expect(await grid.evaluate((g) => getComputedStyle(g).scrollSnapType)).toContain('x');
+  expect(new Set(tops).size, 'all review cards in one row').toBe(1);
+  // the real first card is the one showing at the start
+  const firstReal = page.locator('.review:not(.is-copy)').first();
+  const gridBox = await grid.boundingBox();
+  expect(Math.abs((await firstReal.boundingBox()).x - gridBox.x)).toBeLessThan(40);
+  // nothing moves on its own
+  const s0 = await grid.evaluate((g) => g.scrollLeft);
+  await page.waitForTimeout(1200);
+  expect(await grid.evaluate((g) => g.scrollLeft)).toBe(s0);
+
+  const phone = page.viewportSize().width <= 900;
+  const next = page.locator('.rv-btn[data-rv="1"]'), prev = page.locator('.rv-btn[data-rv="-1"]');
+  if (!phone) {
+    await expect(next).toBeVisible();
+    // click → twice as many times as there are reviews: it must keep moving every time (never hits an end)
+    for (let k = 0; k < real * 2 + 1; k++) {
+      const before = await grid.evaluate((g) => g.scrollLeft);
+      await next.click();
+      await expect.poll(() => grid.evaluate((g) => g.scrollLeft)).not.toBe(before);
+      await page.waitForTimeout(250);
+    }
+    for (let k = 0; k < real * 2 + 1; k++) {
+      const before = await grid.evaluate((g) => g.scrollLeft);
+      await prev.click();
+      await expect.poll(() => grid.evaluate((g) => g.scrollLeft)).not.toBe(before);
+      await page.waitForTimeout(250);
+    }
   } else {
-    expect(new Set(tops).size, 'a still grid with more than one row on bigger screens').toBeGreaterThan(1);
-    expect(await grid.evaluate((g) => g.scrollWidth <= g.clientWidth + 1)).toBe(true);
+    await expect(next).toBeHidden();
+    // a swipe all the way to either end lands back in the middle once it comes to rest, so there's always more
+    for (const end of ['right', 'left']) {
+      await grid.evaluate((g, e) => { g.scrollLeft = e === 'right' ? g.scrollWidth : 0; }, end);
+      await expect.poll(async () => grid.evaluate((g) => {
+        const room = g.scrollWidth - g.clientWidth;
+        return g.scrollLeft > room * 0.15 && g.scrollLeft < room * 0.85;
+      })).toBe(true);
+    }
   }
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
 });

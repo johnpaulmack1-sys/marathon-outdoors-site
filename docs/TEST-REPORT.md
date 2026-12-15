@@ -140,6 +140,10 @@ The endless drifting row was removed at John Paul's request. The carousel tests 
 never move on their own, no arrows exist, phones get one swipeable row that snaps to cards, bigger screens get a
 multi-row grid, and the page never scrolls sideways. Device + quality tests: **52 passed, 0 failed**.
 
+## 12/14 (later evening): looping reviews
+Reviews loop: arrows on computers (13 clicks each way always move), finger swipe on phones (scrolling to either end
+recentres once it rests), copies hidden and inert, nothing moves on its own. Device + quality tests: **52 passed, 0 failed**.
+
 ## Known gaps (not built yet, from the spec)
 
 Request address and timeline (spec §6), the real Stripe test-mode Payment Link (C-9), gallery page/lightbox (P-2; the dead-end links were removed 12/6), budget

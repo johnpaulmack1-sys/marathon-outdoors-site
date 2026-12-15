@@ -18,7 +18,7 @@ One long page, top to bottom:
 1. **Welcome** – rotating project photos (starting with the lit steps at night), "Enhanced Outdoor Living", and buttons to get a quote or see work
 2. **Services** – Hardscapes and Outdoor Lighting
 3. **The Open-Graded Method** – an animated diagram showing why Tom's patios drain instead of trapping water
-4. **Reviews** – Tom's 5.0 Google rating and six real customer reviews (a still grid on computers; on phones you swipe through them sideways)
+4. **Reviews** – Tom's 5.0 Google rating and six real customer reviews in a row that loops forever: arrows on computers, finger swipe on phones
 5. **Projects** – 7 photos of finished work in an interlocking grid
 6. **Meet the Owner** – Tom's story, with links to his Facebook and Instagram
 7. **Request a Quote** – the final call to action, then contact details
