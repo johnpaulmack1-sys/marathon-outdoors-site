@@ -232,6 +232,9 @@ most are scheduled for Phase 7 "Must-haves" (12/8–12/12). Remove each item her
    The sheet's header row updates itself; test rows logged before the change sit one column off.
 2c. **More photos coming from Tom** (12/12). 11 are in `assets/img/projects/`. A Before & After section was built and
    removed the same day at John Paul's request (in git history, commit 54cc7d1).
+2d. **~9 more Google reviews wanted (12/14, John Paul).** Site shows 6 of Tom's ~21. Google blocks automated reading
+   of its review pages, so John Paul is pasting the review text in; then pick the best ~9, add them to
+   `data/reviews.json` (name, project, stars, text, optional photos) and get Tom's OK. The looping row handles any count.
 3. Stripe is **test mode** only (verified 12/6). Real payments need Tom's own Stripe account and a live Payment Link.
 4. **Some photos are still hot-linked** from Tom's Squarespace site (hero slide 1, family photo, bib) and Google (review photos). If either changes, those break.
 5. **No gallery page or lightbox yet** (spec P-2). Project tiles aren't clickable; dead-end "Learn More"/"View All" links were removed 12/6.

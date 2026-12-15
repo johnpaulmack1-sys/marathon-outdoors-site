@@ -3,6 +3,10 @@
 All notable changes to the Marathon Outdoors website. Newest first.
 Entries before 2026-12-03 were rebuilt from the git history.
 
+## 2026-12-14 (night) — More reviews requested (pending)
+- John Paul asked for ~9 more of Tom's Google reviews (site shows 6 of ~21). Google blocks automated reading of its
+  review pages, so the review text is coming from John Paul by copy-paste. Logged in CLAUDE.md known issues (2d).
+
 ## 2026-12-14 (later evening) — Reviews loop forever
 - Computers: reviews are one row again with ← → arrows; you can click either way forever without reaching an end.
 - Phones: no arrows; swipe with a finger, and that loops too.
