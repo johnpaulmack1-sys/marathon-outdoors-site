@@ -155,6 +155,12 @@ Hero photos now sit only right of the black panel (computers) / top 70% (phones)
 1920 and phone size. The review-loop test timed out with 12 reviews (25 clicks each way); it now clicks once around the
 set + 2 with a 90 s limit. Device + quality tests: **56 passed, 0 failed**.
 
+## Final result (12/14, hand-in)
+- **Local:** 261 tests, **261 passed, 0 failed** (12 min, 2 workers).
+- **GitHub Actions** (same code): 431 passing runs across Chrome, Firefox and Safari at phone, tablet and laptop
+  sizes; HTML validator passed; Lighthouse **performance 99 · accessibility 100 · best practices 96 · SEO 100**.
+- Live checks done by hand: quote email with photo received (12/6), address row (12/10), Stripe test payment and return (12/6).
+
 ## Known gaps (not built yet, from the spec)
 
 Request address and timeline (spec §6), the real Stripe test-mode Payment Link (C-9), gallery page/lightbox (P-2; the dead-end links were removed 12/6), budget

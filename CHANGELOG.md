@@ -3,6 +3,18 @@
 All notable changes to the Marathon Outdoors website. Newest first.
 Entries before 2026-12-03 were rebuilt from the git history.
 
+## 2026-12-14 — Hand-in to Mr. Govert
+- **Final spec v2.0** added: `docs/Marathon Outdoors - Final Solution Specification.docx` and `.pdf`. Every requirement
+  from the 11/24 draft with its status (done / changed and why / not built), Tom's real prices and answers, the
+  actual build timeline and test results. Also saved to the class project.
+- **README**: new "How to use it" section (step by step for a customer, with the Stripe test card, and for Tom);
+  folder table now lists the mailer, project photos, spec and test settings; "Tom calls" → "Tom texts"; test count
+  261; photo note updated; Tom's email filled in.
+- **CLAUDE.md**: marked handed in; "mid-build" wording replaced; spec location; Lighthouse 12/14 scores.
+- Full test run: **261 passed, 0 failed** locally; GitHub: 431 passing runs (Chrome, Firefox, Safari), Lighthouse
+  performance 99 · accessibility 100 · best practices 96 · SEO 100.
+- The Desktop project folder (last synced 12/5) was replaced with this final version for zipping.
+
 ## 2026-12-14 (late night) — Sharper, looser hero photos
 - Hero photos now fill only the part of the hero you can see: right of the black panel on computers, the top 70% on
   phones (text sits on black below). They used to stretch under the panel too, zooming them ~1.6× (pixelated, tight

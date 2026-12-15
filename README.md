@@ -26,10 +26,37 @@ One long page, top to bottom:
 Every **Request a Quote** button opens the **quote estimator**: a short questionnaire that gives the visitor a
 ballpark price range and asks whether it fits their budget. If it does, they tick a box saying they understand the
 range is an estimate, not a final quote (Tom sets the price on site). Then it collects their contact info and project address, optional photos of
-their yard, and the $150 consultation fee (credited to the project if they hire Tom). After paying, Tom calls
-them within one business day to set up his visit (no online calendar, on purpose: it keeps it personal); the last
-screen says so in a big blue "What happens next" panel. Each request is emailed to Tom
+their yard, and the $150 consultation fee (credited to the project if they hire Tom). After paying, Tom texts
+them within one business day to set up a quick call and his visit (no online calendar, on purpose: it keeps it
+personal); the last screen says so in a big blue "What happens next" panel. Each request is emailed to Tom
 with the photos attached and a reference number that also appears on the Stripe payment.
+
+## How to use it
+
+### As a customer (try it on the live site)
+
+1. Open the [live site](https://johnpaulmack1-sys.github.io/marathon-outdoors-site/) on a phone or computer.
+2. Tap **Request a Quote** (top right, in the big photo, or the bar at the bottom of a phone screen).
+3. Read the 3 steps and tap **Start**. Pick one or more projects (patio, walkway, retaining wall, seating wall,
+   steps, fire pit, lighting) and enter the sizes. Each box says what to measure and in what unit.
+4. Pick a material (patios and walkways), the slope of the yard, whether a small machine can reach it, and your ZIP code.
+5. See your **price range**, then answer "Does this work for your budget?":
+   - **Yes** → tick the box that says the range isn't a final quote → contact details → pay.
+   - **Close** → choose a cheaper material, a smaller size, or building in phases → continue.
+   - **No** → say your budget, then send your info to Tom with **no fee**, or start smaller.
+6. Enter your name, mobile phone, email and the project address. Notes and up to 5 photos of the yard are optional.
+7. Pay the $150 fee. The demo uses Stripe's **test mode**: card number `4242 4242 4242 4242`, any future date, any
+   3-digit code. No real money moves.
+8. You land on **"You're all set"**: Tom will text you within one business day.
+
+### As Tom (getting requests)
+
+- Each request arrives by **email** with everything the customer entered and their photos attached. Reply to the
+  email to reach the customer.
+- The same request is added as a row to the **"Marathon Outdoors – Quote Requests"** Google Sheet.
+- Each request has a reference like **MO-AB12CD**. The same reference is on the Stripe payment, so you can tell who paid.
+- Text the customer, set up a short call, and pick a Tuesday or Thursday afternoon for the visit.
+- To change prices, visit days, reviews or photos, see **Common updates** below. You don't need to touch code.
 
 ## What's in the folder
 
@@ -45,13 +72,16 @@ with the photos attached and a reference number that also appears on the Stripe 
 | `js/estimator.js` | How the estimator works (questions and math). Don't edit unless you know JavaScript. |
 | `js/main.js` | Animations, slideshow and phone menu |
 | `assets/fonts/` | The three fonts the site uses |
-| `assets/img/` | The logo |
+| `assets/img/` | The logo; `assets/img/projects/` holds Tom's project photos |
+| `apps-script/Code.gs` | The small Google program that emails each request and logs it in a Google Sheet |
 | `CLAUDE.md` | Detailed notes for Claude Code (the AI tool used to build this) |
 | `CHANGELOG.md` | A dated list of every change |
+| `docs/Marathon Outdoors - Final Solution Specification.docx` (and `.pdf`) | The final spec: requirements and what was built |
 | `docs/MAINTENANCE.md` | **Start here if you're taking over the site:** hosting, accounts, rollback, who to call |
 | `docs/TEST-REPORT.md` | What's been tested, what broke, what was fixed |
 | `docs/USER-TEST-CARD.md` | Task card for testing the site with real people |
 | `tests/` | Automated tests (run on GitHub after every change) |
+| `.github/workflows/tests.yml`, `playwright.config.js`, `package.json` | Settings for the automated tests (the site itself needs no installing) |
 | `.claude/commands/wrap-up.md` | The `/wrap-up` command to run at the end of every Claude Code session |
 
 ## How to look at it on your own computer
@@ -116,20 +146,21 @@ in the `<link rel="preload" …>` line near the top of `index.html`, so it keeps
 
 ## Tests
 
-Every time a change is pushed to GitHub, about 170 automated tests run in Chrome, Firefox and Safari at phone,
+Every time a change is pushed to GitHub, 261 automated tests run in Chrome, Firefox and Safari at phone,
 tablet and laptop sizes (repo → **Actions** tab). They check the estimator's math, walk 25 pretend customers
 through the whole quote-and-pay process, look for layout, accessibility and link problems, and make sure each
 request reaches Tom exactly once. A green check means the change is safe. To run them yourself, see `docs/MAINTENANCE.md`.
 
 ## Good to know
 
-- Most photos are loaded straight from Tom's current Squarespace website and from Google. If that site ever
-  goes away, the photos will disappear here too. Download them into `assets/img/` to be safe.
+- Tom's project photos are stored in this folder (`assets/img/projects/`). Three photos (the first hero photo, the
+  family photo and the race bib) and the review photos still load from Tom's old Squarespace site and from Google.
+  If those ever go away, download them into `assets/img/`.
 - Fonts: HiJO Black (titles), Antonio Bold (labels and buttons), Satoshi (body text), all free from Fontshare.
 - The look is black and white with one accent blue (`#8ab8fe`) taken from the logo.
 - Everything that moves on the page switches off for visitors who turn on "reduce motion" on their device.
 
 ## Who to contact
 
-- **Tom Nobles**, owner, Marathon Outdoors – [add Tom's business email]
+- **Tom Nobles**, owner, Marathon Outdoors – MarathonOutdoorsNC@gmail.com · (919) 665-7652
 - **John Paul Mack**, built the site – johnpaulmack1@gmail.com

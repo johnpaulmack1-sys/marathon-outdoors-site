@@ -17,7 +17,8 @@ Status: **class demo with Tom's real data.** Prices, phone (919) 665-7652, email
 Quote requests go through a Google Apps Script mailer (`apps-script/Code.gs`) to John Paul's test inbox (Tom wants them at MarathonOutdoorsNC@gmail.com once testing is done); deployed 12/6, set in `site.json` → `formEndpoint`, and verified live (test email with photo received 12/6); Stripe **test-mode** Payment Link is live and verified end to end (John Paul's Stripe account, 12/6); Tom will need his own account to take real payments.
 
 Key dates: prototype review with Tom **12/7/2026** · final site **12/14/2026** · Tom's feedback **12/15/2026**.
-The full requirements live in the project's Solution Specification (`solution-spec.md`, not in this repo).
+**Final site handed in 12/14/2026.** The final spec (v2.0: every requirement with its status) is in
+`docs/Marathon Outdoors - Final Solution Specification.docx` (+ `.pdf`); the v1.0 draft (11/24) is in the class project.
 
 ## Stack
 
@@ -70,7 +71,8 @@ tests/              Playwright tests for testing layers 1–6 of the Maintenance
 playwright.config.js  Test browsers/sizes. package.json  Test packages only (the site needs no install).
 .github/workflows/tests.yml  Runs all tests on GitHub on every push (Chrome, Firefox, Safari) + Lighthouse + HTML validator.
 lighthouserc.json, .htmlvalidate.json   Settings for those two scans.
-docs/MAINTENANCE.md   Handoff runbook.  docs/TEST-REPORT.md  Test results (due 12/14).
+docs/MAINTENANCE.md   Handoff runbook.  docs/TEST-REPORT.md  Test results.
+docs/Marathon Outdoors - Final Solution Specification.docx/.pdf   Final spec v2.0 (12/14), requirement-by-requirement status.
 docs/USER-TEST-CARD.md  Task card + observer sheet for real-person tests.
 apps-script/Code.gs  The quote-request mailer (Google Apps Script). Setup steps are at the top of the file.
 README.md           Human-facing guide.  CHANGELOG.md  Dated history.  CLAUDE.md  This file.
@@ -222,8 +224,8 @@ When you fix a bug, add a test that would have caught it, and log it in `docs/TE
 
 ## Not built yet / known issues (as of 2026-12-14)
 
-The site is mid-build (prototype review 12/7, final 12/14), so many spec items are simply **not built yet** —
-most are scheduled for Phase 7 "Must-haves" (12/8–12/12). Remove each item here when it's done.
+The final site was handed in on 12/14. These are the spec items not built (or not finished) and the open loose ends,
+also listed in Section 12 of the final spec. Remove each item here when it's done.
 
 1. **Tom's final questions answered 12/14** (Tue/Thu 2–4 pm, 30–60 min visits, texts first, 24 h refund policy, #57 base,
    #78 bedding, no license claim, busy spring–fall). All applied. Tom is setting up his own Stripe account.
@@ -244,7 +246,7 @@ most are scheduled for Phase 7 "Must-haves" (12/8–12/12). Remove each item her
 7. Hero photos, the two service-card photos and the "5.0 on Google" hero line are still in index.html (not data files).
 8. Tom's brick-walkway job (400 sq ft, $12–16k) prices lower than his brick rate + 15% walkway premium gives ($15.5–17.5k).
    Ask Tom which is right before 12/14.
-9. Lighthouse is report-only (12/6: performance 98–100, accessibility 100, best practices 96, SEO 100; scores print in the Actions log under "Print Lighthouse scores"; full report in the
+9. Lighthouse is report-only (12/14: performance 99, accessibility 100, best practices 96, SEO 100; scores print in the Actions log under "Print Lighthouse scores"; full report in the
    `lighthouse-report` artifact). The HTML validator is a required check: keep `index.html` passing.
 10. "Remove old patio" has a price but no question asks it (`S.removal` is always "no").
 11. A second, older repo `johnpaulmack1-sys/Marathon-Outdoors` exists (last pushed 11/23). This repo is the live one.
