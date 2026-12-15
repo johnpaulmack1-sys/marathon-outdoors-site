@@ -144,6 +144,12 @@ multi-row grid, and the page never scrolls sideways. Device + quality tests: **5
 Reviews loop: arrows on computers (13 clicks each way always move), finger swipe on phones (scrolling to either end
 recentres once it rests), copies hidden and inert, nothing moves on its own. Device + quality tests: **52 passed, 0 failed**.
 
+## 12/14 (late night): 12 reviews + resize bug
+**Bug found while checking screenshots:** any resize (including the height-only resizes phones make when the address
+bar moves) reset the reviews row to the first card. Fixed to re-centre only on width changes; new test "a height-only
+resize does not throw the reviews back to the start". Data check covers the 12 reviews (name, project, text, stars).
+Device + quality tests: **56 passed, 0 failed**.
+
 ## Known gaps (not built yet, from the spec)
 
 Request address and timeline (spec §6), the real Stripe test-mode Payment Link (C-9), gallery page/lightbox (P-2; the dead-end links were removed 12/6), budget

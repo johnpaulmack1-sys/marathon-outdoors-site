@@ -3,6 +3,15 @@
 All notable changes to the Marathon Outdoors website. Newest first.
 Entries before 2026-12-03 were rebuilt from the git history.
 
+## 2026-12-14 (late night) — 6 more Google reviews
+- Added Pavan S., Keith C., Molly G., Kevin K., Marty T. and K. P. from John Paul's screenshots and paste of Tom's
+  Google listing (Raki P. was already on the site). Now 12 reviews. Long reviews trimmed with "…" using the
+  reviewers' own words; Marty T. and K. P. end where Google's "More" cut them off. Tom's OK still needed.
+- Cards without a photo get a big accent quote mark and larger text, so they don't look empty beside photo cards.
+- **Bug fixed:** the reviews row snapped back to the first review on any window resize. Phones fire resizes when the
+  address bar hides/shows while scrolling, so phone visitors would lose their place. Now it only re-centres when the
+  width changes. New test for it. Cache-buster `v=27`.
+
 ## 2026-12-14 (night) — More reviews requested (pending)
 - John Paul asked for ~9 more of Tom's Google reviews (site shows 6 of ~21). Google blocks automated reading of its
   review pages, so the review text is coming from John Paul by copy-paste. Logged in CLAUDE.md known issues (2d).

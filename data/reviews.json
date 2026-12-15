@@ -1,5 +1,5 @@
 {
-  "_note": "Real Google reviews only, with Tom's OK. Copied Nov 2026. Each review: name, project, stars, text, optional photos (1 photo, or 2 with captions Before/After).",
+  "_note": "Real Google reviews only, with Tom's OK. First 6 copied Nov 2026; 6 more added 12/14 from John Paul's screenshots of Tom's Google listing (long ones trimmed with … using the reviewer's own words; Marty T. and K. P. end where Google's 'More' cut them off). Each review: name, project, stars, text, optional photos (1 photo, or 2 with captions Before/After).",
   "rating": "5.0",
   "reviewCount": 21,
   "googleLink": "https://www.google.com/search?q=Marathon+Outdoors+LLC+Apex+NC+reviews",
@@ -15,6 +15,13 @@
           "alt": "Backyard fire pit area (photo posted by Megan F. on Google)"
         }
       ]
+    },
+    {
+      "name": "Pavan S.",
+      "project": "Grading, drainage & yard transformation",
+      "stars": 5,
+      "text": "The first thing that struck me about him was that he is a very good listener. … Rain or shine, Tom would show up at 8 AM in the morning. He met the costs and the project timeline estimates exactly as stated. … You can be confident that he will deliver what was promised or agreed upon, you do not need to follow up or send him reminders.",
+      "photos": []
     },
     {
       "name": "Monica S.",
@@ -35,6 +42,20 @@
       ]
     },
     {
+      "name": "Keith C.",
+      "project": "Paver patio, retaining wall & lighting",
+      "stars": 5,
+      "text": "We couldn't be more thrilled with the work Tom did on our patio. … The paver patio, complete with a small retaining wall and grill prep station, turned out even better than we imagined. The lighting he installed really sets the space apart, creating a warm and inviting atmosphere that we absolutely love.",
+      "photos": []
+    },
+    {
+      "name": "Molly G.",
+      "project": "Retaining wall, grading & lighting",
+      "stars": 5,
+      "text": "Tom transformed our backyard beyond our highest expectations. From building a retaining wall to removing a large tree and grading the entire yard and installing lighting, the change in appearance was astonishing. … He returned several times to check things out and make sure that we were satisfied.",
+      "photos": []
+    },
+    {
       "name": "Dan B.",
       "project": "Drainage, fire pit & lighting",
       "stars": 5,
@@ -47,6 +68,13 @@
       ]
     },
     {
+      "name": "Kevin K.",
+      "project": "Full backyard renovation",
+      "stars": 5,
+      "text": "Tom did an amazing job on a total backyard renovation. I asked a ton of questions and he explained the entire process in tons of detail and made sure that I understood the process completely. … I would recommend Tom for all your hardscaping needs!",
+      "photos": []
+    },
+    {
       "name": "Raki P.",
       "project": "Hardscape, outdoor island & seating wall",
       "stars": 5,
@@ -57,6 +85,20 @@
           "alt": "Outdoor island (photo posted by Raki P. on Google)"
         }
       ]
+    },
+    {
+      "name": "Marty T.",
+      "project": "Backyard retaining wall",
+      "stars": 5,
+      "text": "Tom designed and built a retaining wall in our backyard. While ours was a relatively small project, Tom ticked all the boxes when you evaluate great customer service: prompt response, detailed proposal, timely delivery, and quality …",
+      "photos": []
+    },
+    {
+      "name": "K. P.",
+      "project": "Parking area, block wall & brick walkway",
+      "stars": 5,
+      "text": "We are so glad that we engaged Tom to install a parking area with a block retaining wall in addition to a tumbled brick walkway. He was prompt in providing a quote with options that we wanted to consider …",
+      "photos": []
     },
     {
       "name": "Jonathan B.",

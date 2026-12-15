@@ -155,3 +155,16 @@ test('reviews loop forever: arrows on computers, swipe on phones, nothing moves 
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
 });
 
+test('a height-only resize (phone address bar) does not throw the reviews back to the start', async ({ page }) => {
+  await openSite(page);
+  const grid = page.locator('.review-grid');
+  await page.locator('.review.is-copy').first().waitFor({ state: 'attached' });
+  await grid.scrollIntoViewIfNeeded();
+  await grid.evaluate((g) => { g.style.scrollSnapType = 'none'; g.scrollLeft += 300; });
+  const moved = await grid.evaluate((g) => g.scrollLeft);
+  const vp = page.viewportSize();
+  await page.setViewportSize({ width: vp.width, height: vp.height - 60 });
+  await page.waitForTimeout(300);
+  expect(Math.abs((await grid.evaluate((g) => g.scrollLeft)) - moved)).toBeLessThan(5);
+});
+

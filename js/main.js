@@ -206,7 +206,10 @@
       idle = setTimeout(recentre, 140);           // once a swipe or glide has come to rest
     }, { passive: true });
     window.addEventListener('load', () => { if (!touched) home(); });   // fonts/photos can change card widths
-    window.addEventListener('resize', home);
+    // Re-centre only when the width really changes (e.g. rotating a phone). Phones also fire "resize" when the address
+    // bar hides or shows during scrolling; resetting then would throw the visitor back to the first review.
+    let lastW = window.innerWidth;
+    window.addEventListener('resize', () => { if (window.innerWidth !== lastW) { lastW = window.innerWidth; home(); } });
 
     const stepW = () => originals[0].getBoundingClientRect().width + (parseFloat(getComputedStyle(rv).columnGap) || 24);
     document.querySelectorAll('.rv-btn[data-rv]').forEach((b) => b.addEventListener('click', () => {

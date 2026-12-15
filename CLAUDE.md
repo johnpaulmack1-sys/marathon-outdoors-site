@@ -88,7 +88,7 @@ The data files need a web server — opening `index.html` from disk (`file://`) 
 | 1 | (hero) | 3-photo slideshow (**first = lit steps at night from above**, preloaded in `<head>`; 2–3 are local: lit path to fire pit, dusk patio with water features), black panel, logo, "Enhanced Outdoor Living", Request a Quote (solid `.btn-accent`) / See Our Work, 5.0 on Google + small Facebook/Instagram icons |
 | 2 | `#services` | Two cards: Hardscapes (tags = Tom's services; "How We Build" → #method), Outdoor Lighting ("See Our Work" → #projects; "Price Your Lighting" removed 12/12) |
 | 3 | `#method` | "The Open-Graded Method": intro + animated cross-sections with 3 notes each. Traditional: pavers, bedding sand, **compacted dense grade**, soil. Marathon: pavers, **#78** stone bedding, **#57** open-graded stone, **geotextile fabric**, soil (Tom's wording, 12/14) |
-| 4 | `#reviews` | 5.0 badge, "21 reviews on Google", 6 real Google reviews (copied Nov 2026) in one **looping** row. Computers: 3 visible, ← → arrows step one card and never hit an end. Phones (≤900px): no arrows, finger swipe, also loops. `main.js` copies the cards on both sides (copies `aria-hidden` + `inert`) and, once the row comes to rest more than half a set from the real cards, jumps by exactly one set (looks identical). **Nothing moves on its own** (an auto-drifting version was tried and removed 12/14) |
+| 4 | `#reviews` | 5.0 badge, "21 reviews on Google", **12** real Google reviews (6 copied Nov 2026, 6 added 12/14) in one **looping** row. Cards without a photo get a big accent quote mark and larger text so the row reads evenly. Computers: 3 visible, ← → arrows step one card and never hit an end. Phones (≤900px): no arrows, finger swipe, also loops. `main.js` copies the cards on both sides (copies `aria-hidden` + `inert`) and, once the row comes to rest more than half a set from the real cards, jumps by exactly one set (looks identical). It re-centres on resize only when the **width** changes (phones fire height-only resizes as the address bar moves; resetting then threw people back to review 1 — fixed 12/14). **Nothing moves on its own** (an auto-drifting version was tried and removed 12/14) |
 | 5 | `#projects` | 7 interlocking project tiles (not links; no gallery page yet). Natural Stone Steps and Before & After removed 12/12 |
 | 6 | `#owner` | Meet the Owner: Tom's bio (3 paragraphs), family photo, Olympic Trials bib, Request a Quote, Facebook/Instagram buttons |
 | 7 | `#quote` | Closing call to action ($150 fee, credited if hired), one solid "Get Your Estimate" button (`.btn-accent`) |
@@ -163,7 +163,7 @@ python3 -m http.server 8000     # then visit http://localhost:8000
 
 Commit and push to `main`; GitHub Pages republishes automatically (once Pages is enabled on `main` / root).
 **Bump the cache-buster** `?v=N` on `css/styles.css` and `js/content.js` in `index.html` whenever CSS or JS changes
-(currently `v=25`). content.js passes the same version to the scripts and data files it loads.
+(currently `v=27`). content.js passes the same version to the scripts and data files it loads.
 
 ## Testing
 
@@ -174,7 +174,7 @@ Tests live in `tests/` (Playwright). Every push to GitHub runs them all (Actions
 | `1-estimator.spec.js` | Hand-worked price table, **Tom's 4 real jobs** (estimate must overlap his price, middle within 25%), bad-input checks. **Update expected numbers if rates.json changes.** |
 | `2-fuzz.spec.js` | 5,000 random projects vs. rules that must always hold |
 | `3-personas.spec.js` + `personas.json` | 25 simulated customers through the whole journey |
-| `4-devices.spec.js` | Opens at top on the night-steps photo, no #hash after nav clicks, no sideways scroll, menu, phone bar, reduced motion, reviews loop (copies hidden; arrows never hit an end on computers; swipes to either end recentre on phones; no auto-movement), screenshots per size |
+| `4-devices.spec.js` | Opens at top on the night-steps photo, no #hash after nav clicks, no sideways scroll, menu, phone bar, reduced motion, reviews loop (copies hidden; arrows never hit an end on computers; swipes to either end recentre on phones; no auto-movement; a height-only resize keeps the position), screenshots per size |
 | `5-quality.spec.js` | SEO basics, alt text, links (no dead ends), ARIA, labels, data-file sanity, axe (if installed), outside links (Facebook/Instagram skipped: they block bots), social links from site.json, hero icons, 7 non-overlapping project tiles, Tom's 12/14 section-view wording, no "licensed" |
 | `6-form.spec.js` | Required fields, send-once, form-service-down, honeypot, injection, huge input, photos, Stripe redirect/return |
 | `7-mailer.spec.js` | Runs `apps-script/Code.gs` with stand-ins for Gmail/Sheets: email + attachments, reply-to, sheet log, honeypot, bad input |
@@ -232,9 +232,10 @@ most are scheduled for Phase 7 "Must-haves" (12/8–12/12). Remove each item her
    The sheet's header row updates itself; test rows logged before the change sit one column off.
 2c. **More photos coming from Tom** (12/12). 11 are in `assets/img/projects/`. A Before & After section was built and
    removed the same day at John Paul's request (in git history, commit 54cc7d1).
-2d. **~9 more Google reviews wanted (12/14, John Paul).** Site shows 6 of Tom's ~21. Google blocks automated reading
-   of its review pages, so John Paul is pasting the review text in; then pick the best ~9, add them to
-   `data/reviews.json` (name, project, stars, text, optional photos) and get Tom's OK. The looping row handles any count.
+2d. **Reviews: 12 of Tom's ~21 on the site (12/14).** 6 added from John Paul's screenshots/paste of Tom's Google listing
+   (Pavan S., Keith C., Molly G., Kevin K., Marty T., K. P.; long ones trimmed with … in the reviewer's own words).
+   Still to do: **Tom's OK** for the 6 new ones; full text for Marty T. and K. P. (cut off at Google's "More");
+   ~3 more if John Paul sends them (target was ~9 new). Google blocks automated reading of its review pages.
 3. Stripe is **test mode** only (verified 12/6). Real payments need Tom's own Stripe account and a live Payment Link.
 4. **Some photos are still hot-linked** from Tom's Squarespace site (hero slide 1, family photo, bib) and Google (review photos). If either changes, those break.
 5. **No gallery page or lightbox yet** (spec P-2). Project tiles aren't clickable; dead-end "Learn More"/"View All" links were removed 12/6.

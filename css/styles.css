@@ -1049,6 +1049,18 @@ textarea.q-input { resize: vertical; }
   .review { flex: 0 0 84%; }
 }
 
+/* ---------- reviews without a photo (12/14) ----------
+   A big quote mark and larger text fill the space a photo takes in the other cards, so the row reads evenly. */
+.review:not(.has-photo)::before {
+  content: '“'; display: block; height: 64px; margin: -6px 0 -10px;
+  font: 700 150px/1 var(--label); color: var(--accent);
+}
+.review:not(.has-photo) .review-text { font-size: 19px; line-height: 1.55; flex: 1; }
+@media (max-width: 900px) {
+  .review:not(.has-photo)::before { height: 52px; font-size: 120px; }
+  .review:not(.has-photo) .review-text { font-size: 18px; }
+}
+
 /* ---------- hero: Facebook / Instagram icons beside the rating (12/12) ---------- */
 .hero-rating-row { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
 .hero-rating-row .hero-rating { margin: 0; }
