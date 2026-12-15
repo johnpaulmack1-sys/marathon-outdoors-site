@@ -135,6 +135,11 @@ tests (25 personas, 4000 px photo shrink) hit the 30 s limit, on the old code as
 `--workers=2` on small machines; GitHub's runners are the reference.
 Local run with `--workers=2`: **261 passed, 0 failed** (18 min).
 
+## 12/14 (evening): reviews back to still
+The endless drifting row was removed at John Paul's request. The carousel tests were replaced by one test: reviews
+never move on their own, no arrows exist, phones get one swipeable row that snaps to cards, bigger screens get a
+multi-row grid, and the page never scrolls sideways. Device + quality tests: **52 passed, 0 failed**.
+
 ## Known gaps (not built yet, from the spec)
 
 Request address and timeline (spec §6), the real Stripe test-mode Payment Link (C-9), gallery page/lightbox (P-2; the dead-end links were removed 12/6), budget

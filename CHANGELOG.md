@@ -3,6 +3,13 @@
 All notable changes to the Marathon Outdoors website. Newest first.
 Entries before 2026-12-03 were rebuilt from the git history.
 
+## 2026-12-14 (evening) — Reviews: swipe on phones, still grid elsewhere
+- Removed the drifting endless reviews row, its arrows and pause button (John Paul: no slideshow movement).
+- Phones: one row of reviews you swipe sideways with a finger; each swipe settles on a card (scroll-snap).
+- Computers and tablets: the reviews are a still 3-column grid again.
+- Test rewritten: nothing moves on its own, no arrows, swipeable row on phones, multi-row grid on bigger screens.
+  Cache-buster `v=24`.
+
 ## 2026-12-14 — Tom's answers and notes, endless reviews, design pass
 - **Tom's answers** (final questions doc): visits Tue & Thu 2–4 pm, 30 min–1 hr; he **texts first** to set up a call,
   so the done panel now says "Tom will text you within one business day"; the payment step lists visit days, length

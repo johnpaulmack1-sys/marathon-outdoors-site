@@ -88,7 +88,7 @@ The data files need a web server — opening `index.html` from disk (`file://`) 
 | 1 | (hero) | 3-photo slideshow (**first = lit steps at night from above**, preloaded in `<head>`; 2–3 are local: lit path to fire pit, dusk patio with water features), black panel, logo, "Enhanced Outdoor Living", Request a Quote (solid `.btn-accent`) / See Our Work, 5.0 on Google + small Facebook/Instagram icons |
 | 2 | `#services` | Two cards: Hardscapes (tags = Tom's services; "How We Build" → #method), Outdoor Lighting ("See Our Work" → #projects; "Price Your Lighting" removed 12/12) |
 | 3 | `#method` | "The Open-Graded Method": intro + animated cross-sections with 3 notes each. Traditional: pavers, bedding sand, **compacted dense grade**, soil. Marathon: pavers, **#78** stone bedding, **#57** open-graded stone, **geotextile fabric**, soil (Tom's wording, 12/14) |
-| 4 | `#reviews` | 5.0 badge, "21 reviews on Google", 6 real Google reviews (copied Nov 2026) in one **endless** row (3 visible on desktop, 2 tablet, 1 + a peek on phones). `main.js` copies the cards once (copies `aria-hidden` + `inert`), drifts ~28 px/s and jumps back one set when it passes it; pauses on hover, focus, off-screen, and with the ⏸ button; no drift with reduced motion; ← → step one card and wrap. No scroll-snap (it fights the drift) |
+| 4 | `#reviews` | 5.0 badge, "21 reviews on Google", 6 real Google reviews (copied Nov 2026). Computers: a still 3-column grid. Phones (≤900px): one row you swipe sideways with a finger (scroll-snap, no arrows). Nothing moves on its own: an auto-drifting endless row with arrows was tried 12/14 and removed the same day at John Paul's request |
 | 5 | `#projects` | 7 interlocking project tiles (not links; no gallery page yet). Natural Stone Steps and Before & After removed 12/12 |
 | 6 | `#owner` | Meet the Owner: Tom's bio (3 paragraphs), family photo, Olympic Trials bib, Request a Quote, Facebook/Instagram buttons |
 | 7 | `#quote` | Closing call to action ($150 fee, credited if hired), one solid "Get Your Estimate" button (`.btn-accent`) |
@@ -163,7 +163,7 @@ python3 -m http.server 8000     # then visit http://localhost:8000
 
 Commit and push to `main`; GitHub Pages republishes automatically (once Pages is enabled on `main` / root).
 **Bump the cache-buster** `?v=N` on `css/styles.css` and `js/content.js` in `index.html` whenever CSS or JS changes
-(currently `v=23`). content.js passes the same version to the scripts and data files it loads.
+(currently `v=24`). content.js passes the same version to the scripts and data files it loads.
 
 ## Testing
 
@@ -174,7 +174,7 @@ Tests live in `tests/` (Playwright). Every push to GitHub runs them all (Actions
 | `1-estimator.spec.js` | Hand-worked price table, **Tom's 4 real jobs** (estimate must overlap his price, middle within 25%), bad-input checks. **Update expected numbers if rates.json changes.** |
 | `2-fuzz.spec.js` | 5,000 random projects vs. rules that must always hold |
 | `3-personas.spec.js` + `personas.json` | 25 simulated customers through the whole journey |
-| `4-devices.spec.js` | Opens at top on the night-steps photo, no #hash after nav clicks, no sideways scroll, menu, phone bar, reduced motion, endless reviews row (copies hidden, drifts, pauses, ← wraps, still with reduced motion), screenshots per size |
+| `4-devices.spec.js` | Opens at top on the night-steps photo, no #hash after nav clicks, no sideways scroll, menu, phone bar, reduced motion, reviews: no movement or arrows; one swipeable row on phones, still grid on bigger screens, screenshots per size |
 | `5-quality.spec.js` | SEO basics, alt text, links (no dead ends), ARIA, labels, data-file sanity, axe (if installed), outside links (Facebook/Instagram skipped: they block bots), social links from site.json, hero icons, 7 non-overlapping project tiles, Tom's 12/14 section-view wording, no "licensed" |
 | `6-form.spec.js` | Required fields, send-once, form-service-down, honeypot, injection, huge input, photos, Stripe redirect/return |
 | `7-mailer.spec.js` | Runs `apps-script/Code.gs` with stand-ins for Gmail/Sheets: email + attachments, reply-to, sheet log, honeypot, bad input |
