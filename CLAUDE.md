@@ -63,7 +63,8 @@ assets/img/         logo.png (transparent), logo.webp (original).
 assets/img/projects/  Tom's project photos (from John Paul's marathonoutdoorspics folder, 12/12), resized to ≤1000×1250,
                     JPEG q72, camera/GPS data stripped. Used by projects.json, hero slides 2–3 and the service cards.
                     fire-pit-night, fire-pit-path-lighting-night and gravel-path-lighting-night were replaced 12/12 with
-                    sharper edited versions John Paul supplied (912×1136).
+                    sharper edited versions John Paul supplied (912×1136). patio-water-features-dusk is a 5× upscale
+                    (1501×2000, q90): hero photos keep their full resolution, never resize them down.
 .claude/commands/wrap-up.md   The /wrap-up end-of-session command.
 tests/              Playwright tests for testing layers 1–6 of the Maintenance & Testing Plan + the mailer (see "Testing").
 playwright.config.js  Test browsers/sizes. package.json  Test packages only (the site needs no install).
@@ -85,7 +86,7 @@ The data files need a web server — opening `index.html` from disk (`file://`) 
 
 | # | id | Content |
 |---|----|---------|
-| 1 | (hero) | 3-photo slideshow (**first = lit steps at night from above**, preloaded in `<head>`; 2–3 are local: lit path to fire pit, dusk patio with water features), black panel, logo, "Enhanced Outdoor Living", Request a Quote (solid `.btn-accent`) / See Our Work, 5.0 on Google + small Facebook/Instagram icons |
+| 1 | (hero) | 3-photo slideshow (**first = lit steps at night from above**, preloaded in `<head>`; 2–3 are local: lit path to fire pit, dusk patio with water features — slide 3 is John Paul's 5× upscale, kept at full 1501×2000, JPEG q90). Photos fill only the visible area: right of the black panel on computers (`left: max(40%, 460px)`), top 70% on phones. Filling the whole hero under the panel zoomed them ~1.6× and pixelated them (fixed 12/14). **Don't shrink hero photos' resolution**, black panel, logo, "Enhanced Outdoor Living", Request a Quote (solid `.btn-accent`) / See Our Work, 5.0 on Google + small Facebook/Instagram icons |
 | 2 | `#services` | Two cards: Hardscapes (tags = Tom's services; "How We Build" → #method), Outdoor Lighting ("See Our Work" → #projects; "Price Your Lighting" removed 12/12) |
 | 3 | `#method` | "The Open-Graded Method": intro + animated cross-sections with 3 notes each. Traditional: pavers, bedding sand, **compacted dense grade**, soil. Marathon: pavers, **#78** stone bedding, **#57** open-graded stone, **geotextile fabric**, soil (Tom's wording, 12/14) |
 | 4 | `#reviews` | 5.0 badge, "21 reviews on Google", **12** real Google reviews (6 copied Nov 2026, 6 added 12/14) in one **looping** row. Cards without a photo get a big accent quote mark and larger text so the row reads evenly. Computers: 3 visible, ← → arrows step one card and never hit an end. Phones (≤900px): no arrows, finger swipe, also loops. `main.js` copies the cards on both sides (copies `aria-hidden` + `inert`) and, once the row comes to rest more than half a set from the real cards, jumps by exactly one set (looks identical). It re-centres on resize only when the **width** changes (phones fire height-only resizes as the address bar moves; resetting then threw people back to review 1 — fixed 12/14). **Nothing moves on its own** (an auto-drifting version was tried and removed 12/14) |
@@ -163,7 +164,7 @@ python3 -m http.server 8000     # then visit http://localhost:8000
 
 Commit and push to `main`; GitHub Pages republishes automatically (once Pages is enabled on `main` / root).
 **Bump the cache-buster** `?v=N` on `css/styles.css` and `js/content.js` in `index.html` whenever CSS or JS changes
-(currently `v=27`). content.js passes the same version to the scripts and data files it loads.
+(currently `v=28`). content.js passes the same version to the scripts and data files it loads.
 
 ## Testing
 

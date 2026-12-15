@@ -150,6 +150,11 @@ bar moves) reset the reviews row to the first card. Fixed to re-centre only on w
 resize does not throw the reviews back to the start". Data check covers the 12 reviews (name, project, text, stars).
 Device + quality tests: **56 passed, 0 failed**.
 
+## 12/14 (late night): hero photos
+Hero photos now sit only right of the black panel (computers) / top 70% (phones). Checked by screenshots at 1440,
+1920 and phone size. The review-loop test timed out with 12 reviews (25 clicks each way); it now clicks once around the
+set + 2 with a 90 s limit. Device + quality tests: **56 passed, 0 failed**.
+
 ## Known gaps (not built yet, from the spec)
 
 Request address and timeline (spec §6), the real Stripe test-mode Payment Link (C-9), gallery page/lightbox (P-2; the dead-end links were removed 12/6), budget

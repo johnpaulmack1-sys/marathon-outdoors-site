@@ -198,6 +198,10 @@ p { margin: 0; }
   overflow: hidden;
 }
 .hero-slides, .hero-overlay { position: absolute; inset: 0; }
+/* The photos fill only the part of the hero you can see, to the right of the black panel (12/14). Stretching them
+   under the panel too zoomed portrait photos ~1.6×, which pixelated them and cropped away most of the picture. */
+.hero { background: var(--panel); }
+@media (min-width: 901px) { .hero-slides, .hero-overlay { left: max(40%, 460px); } }
 .slide {
   position: absolute;
   inset: 0;
@@ -851,6 +855,8 @@ textarea.q-input { resize: vertical; }
 
   /* --- hero: photo fills the screen, black fades up from the bottom --- */
   .hero { height: 100svh; min-height: 620px; }
+  /* phones: photos fill the top of the screen; the text sits on black below, so less of each photo is cropped */
+  .hero-slides, .hero-overlay { bottom: 30%; }
   .hero-panel {
     width: 100%;
     min-width: 0;

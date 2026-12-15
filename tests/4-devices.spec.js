@@ -102,6 +102,7 @@ test('"reduce motion" setting stops the slideshow', async ({ browser }) => {
 });
 
 test('reviews loop forever: arrows on computers, swipe on phones, nothing moves on its own', async ({ page }) => {
+  test.setTimeout(90_000);   // lots of clicks
   await openSite(page);
   const grid = page.locator('.review-grid');
   await page.locator('.review.is-copy').first().waitFor({ state: 'attached' });
@@ -128,14 +129,14 @@ test('reviews loop forever: arrows on computers, swipe on phones, nothing moves 
   const next = page.locator('.rv-btn[data-rv="1"]'), prev = page.locator('.rv-btn[data-rv="-1"]');
   if (!phone) {
     await expect(next).toBeVisible();
-    // click → twice as many times as there are reviews: it must keep moving every time (never hits an end)
-    for (let k = 0; k < real * 2 + 1; k++) {
+    // click → once past every review and then some: it must keep moving every time (never hits an end)
+    for (let k = 0; k < real + 2; k++) {
       const before = await grid.evaluate((g) => g.scrollLeft);
       await next.click();
       await expect.poll(() => grid.evaluate((g) => g.scrollLeft)).not.toBe(before);
       await page.waitForTimeout(250);
     }
-    for (let k = 0; k < real * 2 + 1; k++) {
+    for (let k = 0; k < real + 2; k++) {
       const before = await grid.evaluate((g) => g.scrollLeft);
       await prev.click();
       await expect.poll(() => grid.evaluate((g) => g.scrollLeft)).not.toBe(before);

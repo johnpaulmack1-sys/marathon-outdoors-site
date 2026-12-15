@@ -3,6 +3,13 @@
 All notable changes to the Marathon Outdoors website. Newest first.
 Entries before 2026-12-03 were rebuilt from the git history.
 
+## 2026-12-14 (late night) — Sharper, looser hero photos
+- Hero photos now fill only the part of the hero you can see: right of the black panel on computers, the top 70% on
+  phones (text sits on black below). They used to stretch under the panel too, zooming them ~1.6× (pixelated, tight
+  crop). Now they show at or near their real size with much more of each photo visible.
+- Slide 3 (patio with water features at dusk) replaced with John Paul's 5× upscale, saved at full 1501×2000.
+- Review loop test adjusted for 12 reviews (clicks once around the set + 2, longer time limit). Cache-buster `v=28`.
+
 ## 2026-12-14 (late night) — 6 more Google reviews
 - Added Pavan S., Keith C., Molly G., Kevin K., Marty T. and K. P. from John Paul's screenshots and paste of Tom's
   Google listing (Raki P. was already on the site). Now 12 reviews. Long reviews trimmed with "…" using the
